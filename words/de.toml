@@ -102,7 +102,7 @@ maps-line3 = "**Karten wiederholen**, Seite an Seite: Aus einer Karte für 4 wir
 
 lab-title = "Kluge Gegner"
 lab-text = "Du hast viele Computerspieler zur Auswahl und einen Editor, um einen eigenen zu bauen. Wer von ihnen schummelt, sagt es immer."
-lab-line = "**Produktionsketten** zeigen, wer was woraus macht, immer nach den Regeln deiner Partie"
+lab-line = "**Warenketten** zeigen, wer was woraus macht, immer nach den Regeln deiner Partie"
 lab-line2 = "**Werkstätten, die sich erklären**: wie gut sie arbeiten und warum sie stillstehen"
 lab-line3 = "**Eigene Zahlen** für Gebäude und Einheiten, geteilt als kurzer Text"
 
@@ -178,14 +178,14 @@ Entfernen kannst du es wie jedes andere Programm: Einstellungen → Apps. Deine 
 steps-windows = """
 Entpacke die Datei in einen eigenen Ordner und starte `wusel-engine.exe`.
 Windows sagt, das Programm sei unbekannt: Das tut es bei jedem Programm ohne bezahltes Zertifikat. Wähle **Weitere Informationen**, dann **Trotzdem ausführen**.
-Die Engine sucht deine Spiele selbst. Fehlt eines, wähle seinen Ordner auf der Seite **Spiele und Erweiterungen**."""
+Die Engine sucht deine Spiele selbst. Fehlt eines, wähle seinen Ordner auf der Seite **Spiele und Zusätze**."""
 steps-linux = """
 Entpacke die Datei und starte `wusel-engine`. Es läuft aus jedem Ordner.
-Die Engine sucht deine Spiele selbst. Fehlt eines, wähle seinen Ordner auf der Seite **Spiele und Erweiterungen**."""
+Die Engine sucht deine Spiele selbst. Fehlt eines, wähle seinen Ordner auf der Seite **Spiele und Zusätze**."""
 steps-linux-setup = """
 Entpacke die Datei und starte `wusel-engine`. Es läuft aus jedem Ordner.
 Möchtest du es im Startmenü haben? Dann starte stattdessen einmal `wusel-engine-setup`. Administratorrechte braucht es nicht.
-Die Engine sucht deine Spiele selbst. Fehlt eines, wähle seinen Ordner auf der Seite **Spiele und Erweiterungen**."""
+Die Engine sucht deine Spiele selbst. Fehlt eines, wähle seinen Ordner auf der Seite **Spiele und Zusätze**."""
 steps-deck = """
 Entpacke die Datei im Desktop-Modus.
 Wähle in Steam **Spiele → Steam-fremdes Spiel zu meiner Bibliothek hinzufügen …** und nimm `wusel-engine`.
@@ -289,7 +289,7 @@ ct-lead = "Was Spieler in mehr als 25 Jahren gemacht haben. Hier geht es zu den 
 ct-how = "So kommt es ins Spiel"
 ct-how-steps = """
 Öffne die Seite des Machers und lade die Datei. Lass sie gepackt: ZIP und 7z sind in Ordnung.
-Öffne in der Engine **Spiele und Erweiterungen** und zieh die Datei auf das Fenster, oder lass die Engine in deinen Downloads nachsehen.
+Öffne in der Engine **Spiele und Zusätze** und zieh die Datei auf das Fenster, oder lass die Engine in deinen Downloads nachsehen.
 Karten und Missionen stehen dann neben denen des Spiels."""
 ct-all = "Alle"
 ct-game = "Spiel"
@@ -339,7 +339,7 @@ ld-placing-other = "{n} Spieler sind auf dem Weg dorthin."
 ld-how = "So machst du mit"
 ld-how-steps = """
 Installiere die Engine über [Warpzone](https://warpzone.gg) und wähle einen Namen.
-Öffne in der Engine die Ranglistenspiele. Sie sucht dir jemanden, der ähnlich stark ist.
+Öffne in der Engine **Ranglistenspiel**. Sie sucht dir jemanden, der ähnlich stark ist.
 Nach fünf Partien stehst du hier. Jede Partie zählt für die laufende Saison; jedes Vierteljahr beginnt eine neue."""
 ld-fair = "Die Regeln sind für beide gleich, und wer eine Partie verlässt, macht sie damit nicht ungeschehen."
 ld-top = "Ganz oben"
@@ -413,7 +413,7 @@ wt-watch = "Zuschauen"
 wt-open = "Offene Spiele"
 wt-running = "Partien zum Zuschauen"
 wt-none = "Gerade hat niemand ein offenes Spiel"
-wt-none-text = "Mach selbst eins auf: Wähle in der Engine **Freies Spiel** und stelle **Offen für** auf **Warpzone**. Es erscheint sofort hier, und andere können mit einem Klick mitspielen."
+wt-none-text = "Mach selbst eins auf: Wähle in der Engine **Freies Spiel** und stelle **Offen für** auf **Alle**. Es erscheint sofort hier, und andere können mit einem Klick mitspielen."
 wt-watch-none = "Im Moment gibt es keine Partie zum Zuschauen."
 wt-map = "Karte"
 wt-players = "{a} von {b} Spielern"
@@ -435,7 +435,7 @@ rp-how = "So siehst du dir eine an"
 rp-how-steps = """
 Lade die Datei und öffne sie mit der Engine, oder zieh sie auf ihr Fenster.
 Auf der Zeitleiste geht es vor und zurück. Marken zeigen, wo gekämpft wurde und Häuser fielen.
-**Ab hier weiterspielen** macht eine Partie daraus: allein oder mit Freunden."""
+**Von hier weiterspielen** macht eine Partie daraus: allein oder mit Freunden."""
 rp-get = "Wiederholung laden"
 rp-length = "{n} Minuten"
 rp-version = "Version {v}"

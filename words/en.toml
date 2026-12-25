@@ -341,7 +341,7 @@ ld-placing-other = "{n} players are on the way there."
 ld-how = "How to take part"
 ld-how-steps = """
 Install the engine through [Warpzone](https://warpzone.gg) and choose a name.
-In the engine, open the ranked matches. It finds somebody of your strength.
+In the engine, open **Ranked match**. It finds somebody of your strength.
 After five matches you stand here. A match counts for the current season; every quarter of a year a new one begins."""
 ld-fair = "The rules are the same for both, and an unfinished match cannot be undone by leaving it."
 ld-top = "At the top"
@@ -415,7 +415,7 @@ wt-watch = "Look on"
 wt-open = "Open games"
 wt-running = "Matches to look on at"
 wt-none = "Nobody has an open game at the moment"
-wt-none-text = "Open one yourself: in the engine choose **Free play** and set **Open to** to **Warpzone**. It appears here at once, and others can join with one click."
+wt-none-text = "Open one yourself: in the engine choose **Free play** and set **Open to** to **Everybody**. It appears here at once, and others can join with one click."
 wt-watch-none = "No match can be watched at the moment."
 wt-map = "Map"
 wt-players = "{a} of {b} players"

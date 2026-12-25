@@ -1,1 +1,486 @@
-# to come
+# Los textos del sitio en español. La medida es en.toml; allí se explica también cómo se escriben los textos.
+
+# ---- en todas las páginas
+months = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre"
+date = "{d} de {month} de {y}"
+tagline = "The Settlers I a IV y Widelands en un solo motor libre y de código abierto. Para Windows, Linux, macOS y Android, con tus propias copias de los juegos."
+skip = "Ir al texto"
+menu = "Menú"
+home = "Inicio"
+nav-games = "Juegos"
+nav-content = "Mapas y más"
+nav-news = "Novedades"
+nav-ladder = "Clasificación"
+nav-achievements = "Logros"
+nav-tournaments = "Torneos"
+nav-watch = "Mirar"
+nav-replays = "Repeticiones"
+nav-play = "Pruébalo aquí"
+nav-download = "Descargar"
+nav-players = "Jugadores"
+language = "Idioma"
+daytime = "Día o noche"
+more = "Más"
+demo = "DEMO: todos los nombres y números de esta página son inventados"
+stale = "Warpzone no responde en este momento. Así estaba el {when}."
+new-tab = "lleva a otro sitio"
+by = "de {who}"
+and-others = "y otros"
+
+s1 = "The Settlers"
+s2 = "The Settlers II"
+s3 = "The Settlers III"
+s4 = "The Settlers IV"
+wl = "Widelands"
+
+# ---- el final de cada página
+foot-project = "El proyecto"
+foot-play = "Jugar"
+foot-know = "Conviene saber"
+foot-source = "Código fuente"
+foot-wiki = "Manual (wiki, en inglés)"
+foot-report = "Avisar de un error"
+foot-warpzone = "Warpzone"
+foot-thanks = "Gracias"
+foot-privacy = "Privacidad"
+foot-legal = "Aviso legal"
+foot-feed = "Novedades como feed"
+foot-site = "Código fuente de este sitio"
+foot-fan = "Wusel Engine es un proyecto independiente de aficionados. No está afiliado a Ubisoft ni a Blue Byte, ni cuenta con su respaldo o aprobación. «The Settlers» es una marca de Ubisoft Entertainment. El motor no contiene datos de los juegos: necesitas tus propias copias. Las imágenes de los juegos se tomaron con copias de ese tipo."
+foot-free = "Software libre bajo la GNU General Public License, versión 3 o posterior."
+
+# ---- inicio
+home-title = "Wusel Engine: The Settlers I a IV en los ordenadores y móviles de hoy"
+home-claim = "The Settlers I a IV, en casa en los ordenadores y móviles de hoy"
+home-lead = "Un solo motor para los cuatro juegos y para Widelands: cada uno como lo recuerdas, o mezclados a tu gusto. Gratis y de código abierto. Solo necesitas tu propia copia."
+get-for = "Descargar para {os}"
+get-any = "Descargar"
+get-phone = "Consíguelo para tu ordenador"
+get-ios = "No hay versión para iPhone ni iPad. En un ordenador o un dispositivo Android puedes empezar ahora mismo."
+get-others = "Windows, Linux, Steam Deck, macOS, Android"
+get-version = "Versión {v}, {date}"
+news-new = "Nuevo"
+
+see-title = "Echa un vistazo"
+see-text = "Carga los mapas, imágenes, sonidos y vídeos de tu propia copia y los pone en marcha sin el programa antiguo: en una ventana de cualquier tamaño, en una pantalla grande, un móvil o una consola portátil, con ratón, dedos o mando."
+see-more = "Todas las imágenes están tomadas en el propio motor."
+shot-town = "The Settlers IV: una ciudad romana"
+shot-two-games = "Una partida, dos juegos: romanos de The Settlers II contra mayas de The Settlers IV"
+shot-two-styles = "Una ciudad, dos estilos: The Settlers II con sus propias imágenes y con las de The Settlers IV"
+shot-settlers-3 = "The Settlers III con su propia interfaz, en cualquier resolución"
+shot-split-screen = "Cuatro amigos, una pantalla: cada uno con su mando o su ratón"
+shot-hd = "The Settlers IV con el parche HD de WizzardMaker y Cydra, muy de cerca"
+shot-island = "Una isla vista desde muy arriba"
+shot-campaigns = "Las campañas de todos tus juegos en un solo lugar"
+shot-campaign = "Una campaña y sus misiones"
+shot-map-editor = "Un editor de mapas para The Settlers II, III y IV"
+shot-sketch = "Un boceto rápido y el mapa que sale de él"
+shot-settlers-1 = "The Settlers: un castillo y las señales que muestran dónde hay sitio para construir"
+shot-widelands = "Widelands: una ciudad después de cuarenta minutos"
+shot-menu = "El menú principal: una aldea en la que cada casa es una parte del juego"
+shot-mixed = "Pueblos de varios juegos en un mismo mapa"
+
+games-title = "Cinco juegos bajo un mismo techo"
+games-text = "Cada juego conserva sus reglas, imágenes, sonidos e interfaz. Si tienes varios, también puedes mezclarlos: pueblo contra pueblo, de un juego a otro."
+games-all = "Qué funciona en cada juego"
+state-full = "completo"
+state-young = "jugable, todavía joven"
+state-good = "jugable"
+
+preset-title = "Como entonces, o un poco mejor"
+preset-text = "Todo lo que los originales no podían hacer es una opción aparte. Tres ajustes eligen por ti, y puedes cambiar cada opción."
+preset-vanilla = "**Vanilla** se juega lo más parecido posible al original."
+preset-plus = "**Vanilla+** se siente igual, con comodidades evidentes y fallos corregidos."
+preset-recommended = "**Recomendado** va un poco más allá, por ejemplo con repeticiones y pantalla dividida, sin cambiar la forma de jugar."
+preset-more = "El primer arranque te pregunta cuál prefieres."
+
+maps-title = "Mapas de tu propia mano"
+maps-text = "Dibuja a grandes rasgos dónde hay tierra, agua y montañas, y se convierte en un mapa de aspecto natural, con costas, colinas y bosques. O pinta cada colina en el editor de mapas y pruébalo al momento."
+maps-line = "**Mapas aleatorios** para The Settlers I a IV: desde pequeños y acogedores hasta 4096 × 4096 puntos"
+maps-line2 = "**Un solo editor** para The Settlers II, III y IV que además comprueba si un mapa es justo"
+maps-line3 = "**Repite un mapa** lado a lado: de uno para 4 sale uno para 16"
+
+lab-title = "Rivales con ingenio"
+lab-text = "Hay muchos jugadores IA para elegir y un editor para construir el tuyo. El que hace trampas siempre lo dice."
+lab-line = "**Las cadenas de producción** muestran quién hace qué y con qué, siempre según las reglas de tu partida"
+lab-line2 = "**Talleres que se explican**: lo bien que trabajan y por qué están parados"
+lab-line3 = "**Tus propios números** para edificios y unidades, compartidos como un texto corto"
+
+inn-title = "Mejor en compañía"
+inn-text = "En una sola pantalla, en tu red local, directamente de dirección a dirección o por Warpzone. Si alguien se cae, vuelve a su propio asentamiento. Si se va el anfitrión, otra persona toma el relevo y la partida sigue."
+inn-now = "Abiertas ahora"
+inn-none = "Ahora mismo nadie tiene una partida abierta. Abre una tú: aparece aquí al instante."
+inn-all = "Todas las partidas abiertas"
+
+arena-title = "La arena"
+arena-text = "Partidas clasificatorias, uno contra uno, por Warpzone. Todo el mundo empieza con cinco partidas de posicionamiento, y cada trimestre comienza una nueva temporada."
+arena-none = "En esta temporada todavía no hay nadie en la clasificación. El primer puesto sigue libre."
+arena-soon = "Las ligas y los torneos son lo siguiente."
+arena-ladder = "A la clasificación"
+arena-tournaments = "A los torneos"
+
+honour-title = "Para la vitrina dorada"
+honour-text = "Gana una campaña, levanta una ciudad de 500 colonos, asalta una torre: por Warpzone el motor recuerda lo que has hecho."
+honour-all = "Todos los logros"
+
+stall-title = "Más de 25 años de mapas"
+stall-text = "Desde los años noventa, los jugadores han creado campañas, colecciones de mapas y nuevas imágenes para estos juegos. Te mostramos dónde encontrarlos, quién los hizo y cómo los recibe el motor."
+stall-all = "Al puesto de mapas"
+stall-count = "{n} sitios donde encontrar más"
+
+lookout-title = "Qué hay de nuevo"
+lookout-text = "Sale una versión nueva cada vez que algo está listo, a menudo varias veces por semana. El motor se actualiza solo."
+lookout-all = "Todas las versiones"
+lookout-more-one = "y una cosa más"
+lookout-more-other = "y {n} cosas más"
+
+coast-title = "Todos a bordo"
+coast-text = "Gratis, sin cuenta y sin publicidad. Descárgalo, ábrelo y elige tus juegos."
+
+play-title = "Pruébalo aquí, en el navegador"
+play-text = "Un pequeño juguete nuestro: un bosque, unas cuantas personas atareadas y tablas por hacer."
+play-go = "Jugar"
+
+# ---- descargar
+dl-title = "Descargar"
+dl-lead = "Gratis, sin cuenta y sin publicidad. Después el motor se mantiene al día por sí mismo; puedes desactivarlo."
+dl-none = "Ahora mismo no se puede leer la lista de archivos. Todos están en GitHub:"
+dl-github = "Todas las versiones en GitHub"
+dl-yours = "Para tu ordenador"
+dl-files = "Todos los archivos"
+dl-file = "Archivo"
+dl-size = "Tamaño"
+dl-check = "Suma de comprobación (SHA-256)"
+dl-check-about = "Nadie tiene que mirar la suma de comprobación. Está para quien quiera asegurarse de que un archivo llegó tal como se hizo."
+dl-copy = "Copiar"
+dl-copied = "Copiado"
+dl-steps = "Cómo se hace"
+dl-kind-setup = "Windows, con instalador"
+dl-kind-windows = "Windows, sin instalar"
+dl-kind-linux = "Linux y Steam Deck"
+dl-kind-macos = "macOS (Apple Silicon e Intel)"
+dl-kind-android = "Android (ARM de 64 bits)"
+dl-kind-portmaster = "Consolas portátiles con PortMaster (experimental)"
+dl-kind-tool-windows = "Para creadores de mapas: una herramienta de terminal (Windows)"
+dl-kind-tool-linux = "Para creadores de mapas: una herramienta de terminal (Linux)"
+dl-kind-sums = "Sumas de comprobación de todos los archivos"
+os-windows = "Windows"
+os-linux = "Linux"
+os-deck = "Steam Deck"
+os-macos = "macOS"
+os-android = "Android"
+os-portmaster = "PortMaster"
+steps-setup = """
+Abre el archivo y pulsa **Instalar**. No hace falta ser administrador.
+Windows dice que el programa es desconocido: lo hace con todo programa sin un certificado de pago. Elige **Más información** y luego **Ejecutar de todas formas**.
+El instalador busca tus juegos por sí mismo. También puede ponerlo todo en una sola carpeta, para una memoria USB, o solo abrir el juego.
+Para quitarlo: Configuración → Aplicaciones, como cualquier otro programa. Tus partidas guardadas se quedan si quieres."""
+steps-windows = """
+Descomprime el archivo en una carpeta propia y abre `wusel-engine.exe`.
+Windows dice que el programa es desconocido: lo hace con todo programa sin un certificado de pago. Elige **Más información** y luego **Ejecutar de todas formas**.
+El motor busca tus juegos por sí mismo. Si le falta alguno, elige su carpeta en la página **Juegos y extras**."""
+steps-linux = """
+Descomprime el archivo y abre `wusel-engine`. Funciona desde cualquier carpeta.
+El motor busca tus juegos por sí mismo. Si le falta alguno, elige su carpeta en la página **Juegos y extras**."""
+steps-linux-setup = """
+Descomprime el archivo y abre `wusel-engine`. Funciona desde cualquier carpeta.
+¿Lo quieres en tu menú? Abre una vez `wusel-engine-setup` en su lugar. No necesita administrador.
+El motor busca tus juegos por sí mismo. Si le falta alguno, elige su carpeta en la página **Juegos y extras**."""
+steps-deck = """
+Descomprime el archivo en el modo Escritorio.
+En Steam elige **Juegos → Añadir un juego que no es de Steam a mi biblioteca…** y selecciona `wusel-engine`.
+De vuelta en el modo Juego arranca a pantalla completa y se juega con los mandos de la Deck."""
+steps-macos = """
+Abre el archivo y mueve **Wusel Engine** a tus Aplicaciones.
+macOS dice que no puede comprobar la app, porque no tiene un certificado de pago. Haz clic derecho sobre ella y elige **Abrir**. Si no aparece: Ajustes del Sistema → Privacidad y seguridad → **Abrir igualmente**.
+Copia las carpetas de tus juegos desde otro ordenador a `Games`, en tu carpeta personal.
+macOS es nuevo aquí: por favor, [cuéntanos](https://github.com/wusel-engine/wusel-engine/issues) qué no funciona."""
+steps-android = """
+Abre el archivo en tu móvil o tableta. Android pregunta si tu navegador puede instalar aplicaciones: permítelo por esta vez.
+Copia las carpetas de tus juegos al dispositivo, mejor en una carpeta llamada `WuselEngine`.
+Necesita Android 8 o posterior, 64 bits y Vulkan: casi todos los dispositivos de los últimos años lo tienen."""
+steps-portmaster = """
+Descomprime el archivo en la carpeta `ports` de tu tarjeta SD y copia tus juegos en `ports/wuselengine/gamedata`.
+Es un experimento: en las consolas sin escritorio, que son la mayoría, **todavía no funciona**."""
+dl-help = "Más sobre la instalación, y ayuda si algo sale mal: [el manual](https://github.com/wusel-engine/wusel-engine/wiki) (en inglés)"
+dl-warpzone = "Con Warpzone"
+dl-warpzone-text = "Warpzone es un lanzador y una plataforma de juegos gratuita. Instala el mismo motor, lo mantiene al día y añade el juego en línea: partidas abiertas, amigos, la clasificación, logros y partidas guardadas que te acompañan. Consigue el lanzador, elige **Wusel Engine** y listo."
+dl-warpzone-go = "A Warpzone"
+dl-own = "Necesitas tus propios juegos"
+dl-own-text = "El motor no contiene nada de los juegos. Necesitas al menos uno de ellos: la History Edition de Ubisoft o la edición de GOG para II, III y IV. Widelands es gratis, y el motor lo descarga por ti."
+dl-own-links = "Dónde comprarlos. Son enlaces sencillos, nadie nos paga por ellos:"
+dl-all = "Todos juntos"
+dl-free = "gratis"
+dl-wl-note = "Basta con pulsar un botón en el motor"
+
+# ---- juegos
+gm-title = "Los juegos"
+gm-lead = "Cinco juegos, cada uno con sus reglas, imágenes, sonidos e interfaz. Aquí está lo que funciona y lo que todavía no."
+gm-works = "Qué funciona"
+gm-not = "Todavía no"
+gm-tribes = "Pueblos"
+gm-get = "Dónde conseguirlo"
+gm-look = "Imágenes"
+gm-other = "Los otros juegos"
+gm-mix = "Mezclar los juegos"
+gm-mix-text = "Necesitas los archivos de cada juego que participa."
+gm-mix-lines = """
+**Pueblos de II, III y IV en un mismo mapa**: cada uno conserva su economía, sus reglas y su pantalla. El equilibrio entre los juegos todavía es joven.
+**Invitados**: los vikingos, mayas, troyanos y romanos de IV como pueblos de III, y los egipcios, asiáticos, amazonas y romanos de III como pueblos de IV. Viven según las reglas del juego que visitan, con edificios, bebidas, máquinas de guerra y hechizos propios.
+**Los pueblos de Widelands en mapas de The Settlers II**.
+**Un juego con las imágenes de otro**: I, II o Widelands con las de III o IV, III con las de IV, y de vuelta en mitad de una partida.
+Cuando a un juego le faltaba un edificio que una mezcla así necesita, lo hemos dibujado nosotros."""
+gm-presets = "Tan cerca del original como quieras"
+
+s1-line = "Donde empezó todo: caminos, banderas y caballeros"
+s1-works = """
+Cada mundo por su número, como en el original
+Las 30 misiones y las partidas de entrenamiento
+Jugadores IA
+La interfaz original, y pantalla dividida para dos o más
+El ritmo pausado del original, o uno más rápido"""
+s1-not = """
+Un editor de mapas
+Pueblos de The Settlers II en el mismo mapa"""
+s1-tribes = "Un pueblo y muchos caballeros"
+s2-line = "Caminos, banderas y todo el ancho mundo"
+s2-works = """
+Partidas libres y todas las campañas, también las creadas por jugadores
+Guerra, navegación y comercio
+Jugadores IA, mapas aleatorios y el editor de mapas
+La interfaz original
+Todos los añadidos que se conocen de Return to the Roots, cada uno como opción"""
+s2-not = ""
+s2-tribes = "Romanos, vikingos, nubios, japoneses; y los babilonios de Return to the Roots"
+s3-line = "Sin caminos, con magia"
+s3-works = """
+Partidas libres y misiones
+Los cuatro pueblos, y los de The Settlers IV como invitados
+Magia, barcos y máquinas de guerra
+Jugadores IA, mapas aleatorios y el editor de mapas
+La interfaz original, y el equilibrio de monoSettlers si quieres"""
+s3-not = "Algunos detalles aún difieren del original. Si encuentras uno, cuéntanoslo."
+s3-tribes = "Romanos, egipcios, asiáticos, amazonas; como invitados: vikingos, mayas, troyanos"
+s4-line = "Con el que empezó este motor"
+s4-works = """
+Todos los pueblos, todas las campañas y todas las expansiones
+Partidas libres y en red, guiones de mapa, mapas aleatorios, el editor de mapas
+El Pueblo Oscuro como pueblo jugable
+Tantos colonos como alimente tu tierra, y grandes grupos de soldados
+Imágenes HD, si tienes el parche HD"""
+s4-not = ""
+s4-tribes = "Romanos, vikingos, mayas, troyanos, el Pueblo Oscuro; como invitados: egipcios, asiáticos, amazonas"
+wl-line = "El juego libre con el espíritu de The Settlers II"
+wl-works = """
+Partidas libres con los cinco pueblos y todas las formas de ganar
+Tutoriales y campañas
+Barcos, transbordadores, expediciones y mercados
+Jugadores IA, sonidos y música, la interfaz original
+Sus datos se descargan con un botón, directamente de la página del proyecto"""
+wl-not = """
+Batallas en el mar
+Jugadores IA que construyan barcos
+Los complementos de Widelands"""
+wl-tribes = "Bárbaros, Imperio, atlantes, frisones, amazonas"
+
+# ---- contenido
+ct-title = "Mapas, campañas e imágenes"
+ct-lead = "Lo que los jugadores han creado en más de 25 años. Estas son las páginas de sus autores: nosotros no repartimos su trabajo. Descárgalo allí, dáselo al motor tal como está, y él sabe qué hacer."
+ct-how = "Cómo llevarlo al juego"
+ct-how-steps = """
+Abre la página del autor y descarga el archivo. Déjalo comprimido: ZIP y 7z sirven.
+En el motor, abre **Juegos y extras** y suelta el archivo en la ventana, o deja que busque en tus descargas.
+Los mapas y las misiones aparecen entonces junto a los del juego."""
+ct-all = "Todo"
+ct-game = "Juego"
+ct-kind = "Tipo"
+ct-pictures = "Imágenes"
+ct-maps = "Mapas"
+ct-campaign = "Campañas"
+ct-add-ons = "Complementos"
+ct-page = "A la página del autor"
+ct-one-press = "Un botón en el motor lo descarga"
+ct-licence = "Licencia: {l}"
+ct-no-licence = "Sin licencia indicada: la página del autor es la única fuente"
+ct-missions-one = "una misión"
+ct-missions-other = "{n} misiones"
+ct-unknown = "Autor desconocido"
+ct-you = "¿Eres uno de los autores y algo no es correcto, o prefieres no aparecer aquí? [Dínoslo](https://github.com/wusel-engine/wusel-engine/issues) y lo cambiamos."
+ct-none = "Todavía no hay nada de este tipo para este juego."
+
+# ---- novedades
+nw-title = "Novedades"
+nw-lead = "Sale una versión nueva cada vez que algo está listo. Después de cada actualización, el motor te muestra qué ha cambiado."
+nw-none = "Ahora mismo no se puede leer la lista de versiones. También está [en GitHub](https://github.com/wusel-engine/wusel-engine/releases)."
+nw-version = "Versión {v}"
+nw-english = "Esta solo está descrita en inglés."
+nw-small = "Pequeñas correcciones."
+nw-feed = "Como feed para tu lector"
+nw-files = "Archivos de esta versión"
+nw-older = "Anterior"
+nw-newer = "Siguiente"
+nw-newest = "la más reciente"
+
+# ---- clasificación
+ld-title = "La clasificación"
+ld-lead = "Partidas clasificatorias por Warpzone, uno contra uno. Cuanto mejor juegas, más alto subes."
+ld-season = "Temporada {s}"
+ld-now = "ahora"
+ld-seasons = "Temporadas"
+ld-place = "Puesto"
+ld-player = "Jugador"
+ld-rating = "Puntos"
+ld-games = "Partidas"
+ld-won = "Ganadas"
+ld-none = "En esta temporada todavía no hay nadie en la clasificación"
+ld-none-text = "Primero cada cual juega cinco partidas, para que la clasificación pueda juzgar con justicia. El primer puesto sigue libre."
+ld-placing-one = "Hay un jugador en camino."
+ld-placing-other = "Hay {n} jugadores en camino."
+ld-how = "Cómo participar"
+ld-how-steps = """
+Instala el motor a través de [Warpzone](https://warpzone.gg) y elige un nombre.
+En el motor, abre **Clasificatoria**. Busca a alguien de tu nivel.
+Después de cinco partidas apareces aquí. Cada partida cuenta para la temporada actual; cada trimestre empieza una nueva."""
+ld-fair = "Las reglas son las mismas para ambos, y abandonar una partida no la deshace."
+ld-top = "En lo más alto"
+ld-off = "La clasificación descansa en este momento."
+
+# ---- logros
+ac-title = "Logros"
+ac-lead = "Lo que el motor recuerda si juegas por Warpzone. Cada uno se puede ganar en uno de los juegos."
+ac-rare = "Lo tiene el {p} % de los jugadores"
+ac-few = "Todavía no lo tiene nadie"
+ac-hidden = "Un secreto"
+ac-hidden-text = "Lo sabrás cuando lo tengas."
+ac-points = "{n} puntos"
+ac-none = "Ahora mismo no se puede leer la lista."
+ac-leaders = "Los mejores coleccionistas"
+ac-players-one = "Contado entre un jugador."
+ac-players-other = "Contado entre {n} jugadores."
+ac-players-zero = "Nadie ha ganado ninguno todavía. Quien juegue hoy por Warpzone puede ser el primero."
+
+# ---- jugadores
+pl-title = "Jugadores"
+pl-lead = "La clasificación y los logros de un jugador, tal como Warpzone se los muestra a todo el mundo."
+pl-find = "Nombre de un jugador"
+pl-go = "Buscar"
+pl-since = "En Warpzone desde el {when}"
+pl-looking = "Buscando a {name} …"
+pl-looking-text = "Estamos preguntando a Warpzone. Esta página se renueva en un momento."
+pl-unknown = "Nadie se llama {name}"
+pl-unknown-text = "Quizá el nombre se escribe de otra forma, o su dueño lo ha cambiado."
+pl-ratings = "Clasificación"
+pl-no-ratings = "Todavía no hay partidas clasificatorias."
+pl-placing = "aún en las partidas de posicionamiento"
+pl-earned = "Conseguidos"
+pl-none = "Todavía no hay logros."
+pl-of = "{a} de {b}"
+pl-replays = "Repeticiones"
+
+# ---- torneos
+tm-title = "Torneos"
+tm-lead = "Una tarde, un cuadro, un ganador: ese es el plan."
+tm-soon = "Todavía no hay ninguno"
+tm-soon-text = "Los torneos son lo siguiente, junto con las ligas. En cuanto se anuncie el primero, estará aquí: con su cuadro, las partidas en curso y una forma de mirarlas."
+tm-soon-until = "Hasta entonces: la [clasificación](/ladder) está abierta, y siempre puedes encontrar [partidas abiertas](/watch)."
+tm-none = "Ahora mismo no hay ningún torneo anunciado."
+tm-upcoming = "Pronto"
+tm-running = "En curso"
+tm-finished = "Terminados"
+tm-cancelled = "Cancelado"
+tm-starts = "Empieza el {when}"
+tm-until = "Inscripción hasta el {when}"
+tm-sign-up = "Inscribirse"
+tm-players = "{a} de {b} jugadores"
+tm-best-of = "Al mejor de {n}"
+tm-bracket = "Cuadro"
+tm-lower = "Segunda oportunidad"
+tm-winner = "Ganador"
+tm-second = "Segundo"
+tm-third = "Tercero"
+tm-open = "por decidir"
+tm-live = "en curso"
+tm-look = "Mirar"
+tm-hosts = "Organiza {who}"
+tm-replay = "Repetición"
+tm-win = "ganó"
+
+# ---- mirar
+wt-title = "¿Quién juega ahora?"
+wt-lead = "Partidas abiertas por Warpzone. Únete a una o mira. Esta página se renueva sola."
+wt-join = "Unirse"
+wt-watch = "Mirar"
+wt-open = "Partidas abiertas"
+wt-running = "Partidas que se pueden mirar"
+wt-none = "Ahora mismo nadie tiene una partida abierta"
+wt-none-text = "Abre una tú: en el motor elige **Partida libre** y pon **Abierta a** en **Todos**. Aparece aquí al instante, y los demás se unen con un clic."
+wt-watch-none = "Ahora mismo no se puede mirar ninguna partida."
+wt-map = "Mapa"
+wt-players = "{a} de {b} jugadores"
+wt-seen-by-one = "mira una persona"
+wt-seen-by-other = "miran {n} personas"
+wt-delay = "Se muestra {s} segundos después, para que nadie pueda dar pistas"
+wt-ranked = "clasificatoria"
+wt-host = "abierta por {who}"
+wt-need = "Para unirte necesitas el motor del lanzador de Warpzone y tu propia copia del juego."
+wt-skill = "Busca"
+wt-with = "Con"
+
+# ---- repeticiones
+rp-title = "Repeticiones"
+rp-lead = "Las partidas clasificatorias las puede volver a ver todo el mundo. Y desde cualquier momento puedes seguir jugando tú."
+rp-none = "Todavía no hay ninguna"
+rp-none-text = "En cuanto termine la primera partida clasificatoria, estará aquí."
+rp-how = "Cómo ver una"
+rp-how-steps = """
+Descarga el archivo y ábrelo con el motor, o suéltalo en su ventana.
+Avanza y retrocede en la línea de tiempo. Las marcas muestran dónde hubo combates y se perdieron casas.
+**Seguir jugando desde aquí** la convierte en una partida: a solas o con amigos."""
+rp-get = "Descargar la repetición"
+rp-length = "{n} minutos"
+rp-version = "Versión {v}"
+rp-against = "contra"
+rp-gone = "Esta repetición no está (o ya no está)"
+rp-gone-text = "Los jugadores pueden borrar sus repeticiones."
+
+# ---- gracias
+th-title = "Gracias"
+th-lead = "Este motor se apoya en años de trabajo de personas que aman estos juegos."
+th-code = "Su código sigue vivo en el nuestro"
+th-learned = "Hemos aprendido de ellos, o usamos lo que han creado"
+th-everybody = "Y a todos los que crean mapas, campañas y gráficos"
+th-everybody-text = "El [puesto de mapas](/content) los nombra y lleva a sus páginas. Nosotros no repartimos su trabajo: lo descargas de ellos."
+th-games = "Y a Blue Byte, por los propios juegos"
+th-games-text = "Si aún no los tienes, [cómpralos](/download)."
+th-forgot = "¿Nos hemos olvidado de ti, o quieres aparecer con otro nombre? [Dínoslo](https://github.com/wusel-engine/wusel-engine/issues)."
+th-rttr = "casi todo lo que sabemos y hacemos sobre The Settlers II"
+th-jsettlers = "lo mismo para The Settlers III"
+th-mono = "jugadores IA con carácter propio para The Settlers III, e ideas para el generador de mapas"
+th-ts = "de Thomas Zeugner: nos abrió los archivos de The Settlers IV"
+th-widelands = "el lector de sus pueblos, mundos y mapas; y un maravilloso juego libre por sí mismo"
+th-freeserf = "enseñó al mundo cómo funciona el primer Settlers"
+th-united = "mantiene vivos The Settlers III y IV con correcciones y una sala de juego"
+th-hd = "de WizzardMaker, Cydra y sus ayudantes: cada colono, cada casa y cada árbol en alta resolución. Si lo tienes, el motor lo dibuja"
+th-wiki = "años de contar y medir de gente que quería saberlo con exactitud"
+th-portmaster = "lleva juegos a las consolas portátiles"
+th-made = "Cómo se hace"
+th-made-text = "Wusel Engine lo desarrolla una IA: agentes enviados y supervisados por una persona escriben el código, lo revisan, lo prueban con los datos de los propios juegos y responden preguntas. El motor está escrito a partir de los formatos de archivo, los datos de los juegos, su comportamiento observado y los proyectos abiertos nombrados arriba. No contiene código de los juegos originales."
+th-site = "Las imágenes de este sitio también son nuestras: la aldea se construyó en Blender para el menú principal del motor. La letra es [Alegreya](https://github.com/huertatipografica/Alegreya), de Juan Pablo del Peral."
+
+# ---- privacidad
+pv-title = "Privacidad"
+pv-lead = "Breve y verdadero."
+pv-lines = """
+**Sin cookies.** Si eliges el día o la noche a mano, tu navegador recuerda esa elección para sí. Nunca se nos envía.
+**Sin seguimiento, sin publicidad, sin contar visitantes.** Nada de estas páginas se carga desde terceros.
+**Lo que ve el servidor**: como todo servidor web, tu dirección y la página que pediste. Responde con la página y no guarda ninguna lista de direcciones de visitantes.
+**Los nombres en la clasificación, en las partidas y en las páginas de jugadores** vienen de Warpzone, que se los muestra a todo el mundo. Quien cambia de nombre o borra allí su cuenta desaparece de aquí en unos minutos.
+**Los enlaces** a GitHub, Warpzone, tiendas y autores llevan a páginas con sus propias reglas."""
+pv-play = "**El pequeño juego** guarda su estado en tu navegador, y solo allí."
+pv-game = "Qué envía el propio motor (actualizaciones, informes de fallos) y cómo desactivarlo está [en el manual](https://github.com/wusel-engine/wusel-engine/wiki/Privacy) (en inglés)."
+pv-who = "Quién es responsable de este sitio: [aviso legal](https://warpzone.gg/legal)"
+
+# ---- no encontrada
+nf-title = "Aquí no hay más que prado"
+nf-lead = "Esta página no existe, o se ha mudado."
+nf-home = "Volver a la aldea"

@@ -1,1 +1,481 @@
-# to come
+# 网站的简体中文文本。以 en.toml 为准，文本的写法也在那里说明。
+
+# ---- 每个页面
+months = "1 2 3 4 5 6 7 8 9 10 11 12"
+date = "{y} 年 {month} 月 {d} 日"
+tagline = "《工人物语》一至四代和 Widelands，同在一个自由开源的引擎里。支持 Windows、Linux、macOS 和 Android，使用你自己的游戏。"
+skip = "跳到正文"
+menu = "菜单"
+home = "首页"
+nav-games = "游戏"
+nav-content = "地图及更多"
+nav-news = "新闻"
+nav-ladder = "天梯"
+nav-achievements = "成就"
+nav-tournaments = "锦标赛"
+nav-watch = "观战"
+nav-replays = "录像"
+nav-play = "在此试玩"
+nav-download = "下载"
+nav-players = "玩家"
+language = "语言"
+daytime = "白天或夜晚"
+more = "更多"
+demo = "演示：本页所有名字和数字都是虚构的"
+stale = "Warpzone 暂时没有回应。这是 {when} 的情况。"
+new-tab = "通往其他网站"
+by = "作者：{who}"
+and-others = "等人"
+
+s1 = "工人物语"
+s2 = "工人物语2"
+s3 = "工人物语3"
+s4 = "工人物语4"
+wl = "Widelands"
+
+# ---- 页尾
+foot-project = "项目"
+foot-play = "游玩"
+foot-know = "须知"
+foot-source = "源代码"
+foot-wiki = "手册（维基，英文）"
+foot-report = "报告错误"
+foot-warpzone = "Warpzone"
+foot-thanks = "致谢"
+foot-privacy = "隐私"
+foot-legal = "法律信息"
+foot-feed = "新闻订阅源"
+foot-site = "本站源代码"
+foot-fan = "Wusel Engine 是爱好者的独立项目，与 Ubisoft 或 Blue Byte 没有关联，也未获其支持或认可。“The Settlers”是 Ubisoft Entertainment 的商标。引擎不包含任何游戏数据：你需要自己的游戏。游戏画面均取自这样的正版游戏。"
+foot-free = "自由软件，采用 GNU 通用公共许可证第 3 版或更新版本。"
+
+# ---- 首页
+home-title = "Wusel Engine：在今天的电脑和手机上玩《工人物语》一至四代"
+home-claim = "《工人物语》一至四代，在今天的电脑和手机上安家"
+home-lead = "一个引擎，容纳全部四代和 Widelands：每一款都如你记忆中的样子，也可以自由混搭。免费且开源。你只需要自己的游戏。"
+get-for = "下载 {os} 版"
+get-any = "下载"
+get-phone = "下载到你的电脑"
+get-ios = "没有 iPhone 和 iPad 版本。在电脑或 Android 设备上马上就能开始。"
+get-others = "Windows、Linux、Steam Deck、macOS、Android"
+get-version = "版本 {v}，{date}"
+news-new = "新"
+
+see-title = "看一看"
+see-text = "引擎从你自己的游戏中读取地图、图像、声音和视频，不需要旧程序就能运行：任意大小的窗口、大屏幕、手机或掌机，鼠标、手指或手柄都行。"
+see-more = "这里的所有画面都取自引擎本身。"
+shot-town = "工人物语4：一座罗马城镇"
+shot-two-games = "一局比赛，两款游戏：工人物语2的罗马人对阵工人物语4的玛雅人"
+shot-two-styles = "一座城镇，两种画风：工人物语2使用自己的图像，以及工人物语4的图像"
+shot-settlers-3 = "工人物语3，保留自己的界面，支持任意分辨率"
+shot-split-screen = "四个朋友，一块屏幕：每人都有自己的手柄或鼠标"
+shot-hd = "工人物语4，使用 WizzardMaker 和 Cydra 的高清补丁，近景"
+shot-island = "从高空俯瞰的岛屿"
+shot-campaigns = "你所有游戏的战役，集中在一处"
+shot-campaign = "一个战役和它的任务"
+shot-map-editor = "一个地图编辑器，适用于工人物语2、3和4"
+shot-sketch = "一张草图，以及由它生成的地图"
+shot-settlers-1 = "工人物语：一座城堡，标记显示哪里可以建造"
+shot-widelands = "Widelands：四十分钟后的城镇"
+shot-menu = "主菜单：一座村庄，每栋房子都是游戏的一部分"
+shot-mixed = "来自多款游戏的民族，同在一张地图"
+
+games-title = "同一屋檐下的五款游戏"
+games-text = "每款游戏都保留自己的规则、图像、声音和界面。如果你有好几款，还可以混搭：跨越游戏，民族对民族。"
+games-all = "各款游戏的支持情况"
+state-full = "完整"
+state-young = "可玩，尚不成熟"
+state-good = "可玩"
+
+preset-title = "原汁原味，或者更方便一点"
+preset-text = "凡是原版做不到的，都是单独的选项。三套预设替你选择，每一项都可以更改。"
+preset-vanilla = "**Vanilla**：尽可能贴近原版。"
+preset-plus = "**Vanilla+**：感觉不变，加上显而易见的便利，并修复了错误。"
+preset-recommended = "**推荐**：再进一步，例如录像和分屏，但不改变游戏的玩法。"
+preset-more = "第一次启动时会询问你喜欢哪一种。"
+
+maps-title = "亲手绘制的地图"
+maps-text = "粗略画出陆地、水面和山脉，它就会变成一张自然的地图，有海岸、丘陵和森林。也可以在地图编辑器里亲手画出每座山丘，并立刻试玩。"
+maps-line = "**随机地图**，适用于工人物语1至4：从小巧温馨到 4096 × 4096 格"
+maps-line2 = "**一个编辑器**，适用于工人物语2、3和4，还会检查地图是否公平"
+maps-line3 = "**重复拼接地图**：4 人地图变成 16 人地图"
+
+lab-title = "聪明的对手"
+lab-text = "有许多电脑玩家可供选择，还有编辑器让你打造自己的。会作弊的，总会如实说明。"
+lab-line = "**生产链**显示谁用什么制造什么，始终按照你这局的规则"
+lab-line2 = "**会自我说明的作坊**：效率如何，为何停工"
+lab-line3 = "**自定义数值**：建筑和单位都可以改，用一小段文字就能分享"
+
+inn-title = "一起玩更好"
+inn-text = "同一块屏幕、本地网络、直接按地址连接，或者通过 Warpzone。有人掉线，可以回到自己的聚落。主机离开，由别人接手，游戏继续。"
+inn-now = "正在开放"
+inn-none = "目前没有人开放游戏。你来开一局吧：它会立刻出现在这里。"
+inn-all = "所有开放的游戏"
+
+arena-title = "竞技场"
+arena-text = "通过 Warpzone 进行一对一排位赛。每个人先打五场定级赛，每个季度开始一个新赛季。"
+arena-none = "本赛季的天梯上还没有人。第一名仍然空着。"
+arena-soon = "接下来是联赛和锦标赛。"
+arena-ladder = "前往天梯"
+arena-tournaments = "前往锦标赛"
+
+honour-title = "金色陈列架"
+honour-text = "赢得一个战役，建起一座 500 居民的城镇，攻下一座塔楼：通过 Warpzone，引擎会记住你的成就。"
+honour-all = "所有成就"
+
+stall-title = "超过 25 年的地图"
+stall-text = "从九十年代起，玩家们就为这些游戏制作战役、地图包和新图像。我们告诉你去哪里找、是谁做的，以及引擎如何使用它们。"
+stall-all = "前往地图摊位"
+stall-count = "{n} 个可以找到更多内容的地方"
+
+lookout-title = "有什么新变化"
+lookout-text = "只要有东西完成，就会发布新版本，往往一周好几次。引擎会自动更新。"
+lookout-all = "所有版本"
+lookout-more-other = "还有 {n} 项"
+
+coast-title = "全体登船"
+coast-text = "免费，无需账号，没有广告。下载，启动，选择你的游戏。"
+
+play-title = "就在浏览器里试一试"
+play-text = "我们自己的小玩具：一片树林，几个忙碌的小人，还有要锯的木板。"
+play-go = "开始玩"
+
+# ---- 下载
+dl-title = "下载"
+dl-lead = "免费，无需账号，没有广告。之后引擎会自动保持最新；你也可以关闭自动更新。"
+dl-none = "目前无法读取文件列表。所有文件都在 GitHub 上："
+dl-github = "GitHub 上的所有版本"
+dl-yours = "适合你的电脑"
+dl-files = "所有文件"
+dl-file = "文件"
+dl-size = "大小"
+dl-check = "校验和（SHA-256）"
+dl-check-about = "不看校验和也没关系。它是给想确认文件完好无损的人准备的。"
+dl-copy = "复制"
+dl-copied = "已复制"
+dl-steps = "操作步骤"
+dl-kind-setup = "Windows，安装版"
+dl-kind-windows = "Windows，免安装版"
+dl-kind-linux = "Linux 和 Steam Deck"
+dl-kind-macos = "macOS（Apple 芯片和 Intel）"
+dl-kind-android = "Android（64 位 ARM）"
+dl-kind-portmaster = "使用 PortMaster 的掌机（实验性）"
+dl-kind-tool-windows = "给地图作者：命令行工具（Windows）"
+dl-kind-tool-linux = "给地图作者：命令行工具（Linux）"
+dl-kind-sums = "所有文件的校验和"
+os-windows = "Windows"
+os-linux = "Linux"
+os-deck = "Steam Deck"
+os-macos = "macOS"
+os-android = "Android"
+os-portmaster = "PortMaster"
+steps-setup = """
+启动文件，点击**安装**。不需要管理员权限。
+Windows 会提示程序未知：凡是没有付费证书的程序都会这样。选择**更多信息**，然后选择**仍要运行**。
+安装程序会自动寻找你的游戏。它也可以把一切放进同一个文件夹（例如 U 盘），或者只启动游戏。
+卸载：设置 → 应用，和其他程序一样。如果你愿意，存档会保留。"""
+steps-windows = """
+把文件解压到单独的文件夹，启动 `wusel-engine.exe`。
+Windows 会提示程序未知：凡是没有付费证书的程序都会这样。选择**更多信息**，然后选择**仍要运行**。
+引擎会自动寻找你的游戏。如果漏了哪一款，请在**游戏与附加内容**页面选择它的文件夹。"""
+steps-linux = """
+解压文件，启动 `wusel-engine`。它可以在任何文件夹中运行。
+引擎会自动寻找你的游戏。如果漏了哪一款，请在**游戏与附加内容**页面选择它的文件夹。"""
+steps-linux-setup = """
+解压文件，启动 `wusel-engine`。它可以在任何文件夹中运行。
+想让它出现在菜单里？改为启动一次 `wusel-engine-setup`。不需要管理员权限。
+引擎会自动寻找你的游戏。如果漏了哪一款，请在**游戏与附加内容**页面选择它的文件夹。"""
+steps-deck = """
+在桌面模式下解压文件。
+在 Steam 中选择**游戏 → 添加非 Steam 游戏到我的库…**，然后选中 `wusel-engine`。
+回到游戏模式，它会全屏启动，用 Deck 的按键操作。"""
+steps-macos = """
+打开文件，把 **Wusel Engine** 移到“应用程序”。
+macOS 会提示无法检查该 App，因为它没有付费证书。右键点击它并选择**打开**。如果没有这一项：系统设置 → 隐私与安全性 → **仍要打开**。
+从另一台电脑把游戏文件夹复制到个人文件夹中的 `Games`。
+macOS 支持还很新：哪里不正常，请[告诉我们](https://github.com/wusel-engine/wusel-engine/issues)。"""
+steps-android = """
+在手机或平板上打开文件。Android 会询问是否允许浏览器安装应用：这一次请允许。
+把游戏文件夹复制到设备上，最好放在名为 `WuselEngine` 的文件夹里。
+需要 Android 8 或更新版本、64 位和 Vulkan：近几年的设备几乎都满足。"""
+steps-portmaster = """
+把文件解压到 SD 卡的 `ports` 文件夹，并把游戏复制到 `ports/wuselengine/gamedata`。
+这是一项实验：在没有桌面环境的掌机（也就是大多数掌机）上**还不能运行**。"""
+dl-help = "更多安装说明，以及遇到问题时的帮助：[手册](https://github.com/wusel-engine/wusel-engine/wiki)（英文）"
+dl-warpzone = "通过 Warpzone"
+dl-warpzone-text = "Warpzone 是免费的游戏启动器和平台。它安装同样的引擎，保持更新，并加入在线游戏：开放的房间、好友、天梯、成就，以及随你同行的存档。获取启动器，选择 **Wusel Engine**，就完成了。"
+dl-warpzone-go = "前往 Warpzone"
+dl-own = "你需要自己的游戏"
+dl-own-text = "引擎不包含任何游戏内容。你至少需要其中一款：Ubisoft 的 History Edition，或者 GOG 的 2、3、4 代版本。Widelands 是免费的，引擎会替你下载。"
+dl-own-links = "在哪里购买。这些只是普通链接，没有人为此付钱给我们："
+dl-all = "合集"
+dl-free = "免费"
+dl-wl-note = "在引擎里点一下就行"
+
+# ---- 游戏
+gm-title = "游戏"
+gm-lead = "五款游戏，各有自己的规则、图像、声音和界面。这里列出哪些已经可用，哪些还不行。"
+gm-works = "可用"
+gm-not = "尚不支持"
+gm-tribes = "民族"
+gm-get = "在哪里获得"
+gm-look = "画面"
+gm-other = "其他游戏"
+gm-mix = "混搭游戏"
+gm-mix-text = "参与混搭的每款游戏，你都需要有它的文件。"
+gm-mix-lines = """
+**2、3、4 代的民族同在一张地图**：各自保留自己的经济、规则和界面。游戏之间的平衡还不成熟。
+**客人**：4 代的维京人、玛雅人、特洛伊人和罗马人可以作为 3 代的民族，3 代的埃及人、亚洲人、亚马逊人和罗马人可以作为 4 代的民族。他们遵守所到游戏的规则，拥有自己的建筑、饮料、战争机器和法术。
+**Widelands 的民族来到工人物语2的地图上**。
+**用一款游戏的图像玩另一款**：1 代、2 代或 Widelands 使用 3 代或 4 代的图像，3 代使用 4 代的图像，而且对局中途就能换回来。
+混搭需要、而原游戏从未有过的建筑，由我们自己绘制。"""
+gm-presets = "想多接近原版，就多接近原版"
+
+s1-line = "一切开始的地方：道路、旗帜和骑士"
+s1-works = """
+和原版一样，每个世界都有自己的编号
+全部 30 个任务和训练关卡
+电脑玩家
+原版界面，以及两人或更多人的分屏
+原版的悠闲节奏，或者更快一些"""
+s1-not = """
+地图编辑器
+工人物语2的民族同在一张地图"""
+s1-tribes = "一个民族，许多骑士"
+s2-line = "道路、旗帜和广阔的世界"
+s2-works = """
+自由游戏和全部战役，包括玩家制作的
+战争、航海和贸易
+电脑玩家、随机地图和地图编辑器
+原版界面
+Return to the Roots 玩家熟悉的全部增补，每一项都可选"""
+s2-not = ""
+s2-tribes = "罗马人、维京人、努比亚人、日本人；以及 Return to the Roots 的巴比伦人"
+s3-line = "没有道路，却有魔法"
+s3-works = """
+自由游戏和任务
+全部四个民族，以及作为客人的工人物语4民族
+魔法、船只和战争机器
+电脑玩家、随机地图和地图编辑器
+原版界面，也可以选用 monoSettlers 的平衡"""
+s3-not = "一些细节仍与原版不同。如果你发现了，请告诉我们。"
+s3-tribes = "罗马人、埃及人、亚洲人、亚马逊人；客人：维京人、玛雅人、特洛伊人"
+s4-line = "这个引擎由它开始"
+s4-works = """
+全部民族、全部战役和全部资料片
+自由游戏和联机游戏、地图脚本、随机地图、地图编辑器
+可以亲自操控的黑暗部族
+土地养得起多少居民就有多少，还有大规模的士兵编队
+高清图像（如果你有高清补丁）"""
+s4-not = ""
+s4-tribes = "罗马人、维京人、玛雅人、特洛伊人、黑暗部族；客人：埃及人、亚洲人、亚马逊人"
+wl-line = "秉承工人物语2精神的自由游戏"
+wl-works = """
+自由游戏，包含全部五个民族和所有获胜方式
+教程和战役
+船只、渡船、远征和市场
+电脑玩家、音效和音乐、原版界面
+点一下即可直接从项目页面下载游戏数据"""
+wl-not = """
+海战
+会造船的电脑玩家
+Widelands 的附加内容"""
+wl-tribes = "野蛮人、帝国、亚特兰蒂斯人、弗里斯兰人、亚马逊人"
+
+# ---- 内容
+ct-title = "地图、战役和图像"
+ct-lead = "玩家们 25 年多来的作品。这些都是作者自己的页面：我们不转发他们的作品。请在那里下载，原样交给引擎，它知道该怎么做。"
+ct-how = "如何放进游戏"
+ct-how-steps = """
+打开作者的页面，下载文件。不用解压：ZIP 和 7z 都可以。
+在引擎中打开**游戏与附加内容**，把文件拖到窗口上，或者让引擎查看你的下载文件夹。
+之后地图和任务就会和游戏自带的排在一起。"""
+ct-all = "全部"
+ct-game = "游戏"
+ct-kind = "类型"
+ct-pictures = "图像"
+ct-maps = "地图"
+ct-campaign = "战役"
+ct-add-ons = "附加内容"
+ct-page = "前往作者页面"
+ct-one-press = "在引擎里点一下即可下载"
+ct-licence = "许可证：{l}"
+ct-no-licence = "未注明许可证：作者页面是唯一来源"
+ct-missions-other = "{n} 个任务"
+ct-unknown = "作者不详"
+ct-you = "你是其中一位作者，发现有误，或者不想被列出？[告诉我们](https://github.com/wusel-engine/wusel-engine/issues)，我们会更改。"
+ct-none = "这款游戏还没有这类内容。"
+
+# ---- 新闻
+nw-title = "新闻"
+nw-lead = "只要有东西完成，就会发布新版本。每次更新后，引擎都会告诉你改了什么。"
+nw-none = "目前无法读取版本列表。它也在 [GitHub](https://github.com/wusel-engine/wusel-engine/releases) 上。"
+nw-version = "版本 {v}"
+nw-english = "这个版本只有英文说明。"
+nw-small = "一些小修复。"
+nw-feed = "用阅读器订阅"
+nw-files = "此版本的文件"
+nw-older = "更早"
+nw-newer = "更新"
+nw-newest = "最新"
+
+# ---- 天梯
+ld-title = "天梯"
+ld-lead = "通过 Warpzone 进行一对一排位赛。打得越好，爬得越高。"
+ld-season = "赛季 {s}"
+ld-now = "当前"
+ld-seasons = "赛季"
+ld-place = "名次"
+ld-player = "玩家"
+ld-rating = "积分"
+ld-games = "场次"
+ld-won = "胜场"
+ld-none = "本赛季的天梯上还没有人"
+ld-none-text = "每个人先打五场，天梯才能公平评判。第一名仍然空着。"
+ld-placing-other = "有 {n} 名玩家正在定级。"
+ld-how = "如何参加"
+ld-how-steps = """
+通过 [Warpzone](https://warpzone.gg) 安装引擎，并取一个名字。
+在引擎中打开**排位赛**。它会找到与你实力相当的人。
+五场之后，你就会出现在这里。比赛计入当前赛季；每个季度开始一个新赛季。"""
+ld-fair = "双方规则相同，中途离开也不会让比赛作废。"
+ld-top = "榜首"
+ld-off = "天梯目前暂停。"
+
+# ---- 成就
+ac-title = "成就"
+ac-lead = "通过 Warpzone 游玩时，引擎会记住的事。每一项都能在其中一款游戏里获得。"
+ac-rare = "{p}% 的玩家已获得"
+ac-few = "还没有人获得"
+ac-hidden = "秘密"
+ac-hidden-text = "获得时你就知道了。"
+ac-points = "{n} 点"
+ac-none = "目前无法读取列表。"
+ac-leaders = "最佳收藏家"
+ac-players-other = "统计范围：{n} 名玩家。"
+ac-players-zero = "还没有人获得过成就。今天通过 Warpzone 游玩的人，可能就是第一个。"
+
+# ---- 玩家
+pl-title = "玩家"
+pl-lead = "一名玩家的天梯和成就，与 Warpzone 向所有人展示的一样。"
+pl-find = "玩家名字"
+pl-go = "查找"
+pl-since = "{when}加入 Warpzone"
+pl-looking = "正在查找 {name} …"
+pl-looking-text = "正在询问 Warpzone。本页稍后会自动刷新。"
+pl-unknown = "没有名叫 {name} 的玩家"
+pl-unknown-text = "也许名字的写法不同，或者主人已经改名。"
+pl-ratings = "天梯"
+pl-no-ratings = "还没有排位赛。"
+pl-placing = "仍在定级赛中"
+pl-earned = "已获得"
+pl-none = "还没有成就。"
+pl-of = "{a} / {b}"
+pl-replays = "录像"
+
+# ---- 锦标赛
+tm-title = "锦标赛"
+tm-lead = "一个晚上，一张对阵表，一位冠军：计划就是这样。"
+tm-soon = "目前还没有"
+tm-soon-text = "接下来就是锦标赛和联赛。第一场一经公布，就会出现在这里：对阵表、正在进行的比赛，以及观战方式。"
+tm-soon-until = "在那之前：[天梯](/ladder)已经开放，随时都能找到[开放的游戏](/watch)。"
+tm-none = "目前没有公布的锦标赛。"
+tm-upcoming = "即将开始"
+tm-running = "进行中"
+tm-finished = "已结束"
+tm-cancelled = "已取消"
+tm-starts = "{when}开始"
+tm-until = "报名截止：{when}"
+tm-sign-up = "报名"
+tm-players = "{a} / {b} 名玩家"
+tm-best-of = "{n} 局胜负制"
+tm-bracket = "对阵表"
+tm-lower = "败者组"
+tm-winner = "冠军"
+tm-second = "亚军"
+tm-third = "季军"
+tm-open = "待定"
+tm-live = "进行中"
+tm-look = "观战"
+tm-hosts = "主办：{who}"
+tm-replay = "录像"
+tm-win = "胜"
+
+# ---- 观战
+wt-title = "现在谁在玩？"
+wt-lead = "通过 Warpzone 开放的游戏。加入或者观战。本页会自动刷新。"
+wt-join = "加入"
+wt-watch = "观战"
+wt-open = "开放的游戏"
+wt-running = "可以观战的比赛"
+wt-none = "目前没有人开放游戏"
+wt-none-text = "你来开一局吧：在引擎中选择**自由游戏**，把**开放范围**设为**所有人**。它会立刻出现在这里，别人点一下就能加入。"
+wt-watch-none = "目前没有可以观战的比赛。"
+wt-map = "地图"
+wt-players = "{a} / {b} 名玩家"
+wt-seen-by-other = "{n} 人观战"
+wt-delay = "延迟 {s} 秒显示，以免有人通风报信"
+wt-ranked = "排位"
+wt-host = "由 {who} 开设"
+wt-need = "加入需要 Warpzone 启动器中的引擎，以及你自己的游戏。"
+wt-skill = "寻找"
+wt-with = "同场"
+
+# ---- 录像
+rp-title = "录像"
+rp-lead = "排位赛可供所有人重看。你还可以从任意时刻自己接着玩。"
+rp-none = "目前还没有"
+rp-none-text = "第一场排位赛一结束，就会出现在这里。"
+rp-how = "如何观看"
+rp-how-steps = """
+下载文件并用引擎打开，或者拖到引擎窗口上。
+在时间线上前后移动。标记显示哪里发生过战斗、哪里失去了房屋。
+**从此继续**会把它变成一局游戏：独自玩，或者和朋友一起。"""
+rp-get = "下载录像"
+rp-length = "{n} 分钟"
+rp-version = "版本 {v}"
+rp-against = "对"
+rp-gone = "这个录像不存在（或已被删除）"
+rp-gone-text = "玩家可以删除自己的录像。"
+
+# ---- 致谢
+th-title = "致谢"
+th-lead = "这个引擎建立在热爱这些游戏的人们多年的努力之上。"
+th-code = "他们的代码在我们的代码中延续"
+th-learned = "我们向他们学习，或使用他们的成果"
+th-everybody = "以及所有制作地图、战役和图像的人"
+th-everybody-text = "[地图摊位](/content)列出他们的名字，并通往他们的页面。我们不转发他们的作品：你直接从他们那里下载。"
+th-games = "还有 Blue Byte，感谢这些游戏本身"
+th-games-text = "如果你还没有，请[购买](/download)。"
+th-forgot = "我们漏掉了你，或者你想用别的署名？[告诉我们](https://github.com/wusel-engine/wusel-engine/issues)。"
+th-rttr = "我们对工人物语2的了解和实现，几乎都来自这里"
+th-jsettlers = "工人物语3也是如此"
+th-mono = "工人物语3中各具性格的电脑玩家，以及地图生成器的灵感"
+th-ts = "作者 Thomas Zeugner：为我们打开了工人物语4的文件"
+th-widelands = "读取其民族、世界和地图；它本身也是一款精彩的自由游戏"
+th-freeserf = "让世界了解了初代工人物语的运作方式"
+th-united = "以修复和联机大厅让工人物语3和4延续至今"
+th-hd = "作者 WizzardMaker、Cydra 及其帮手：每个小人、每栋房子、每棵树都是高分辨率。如果你有它，引擎就会使用"
+th-wiki = "一群想弄个明白的人，多年来的计数与计时"
+th-portmaster = "把游戏带到掌机上"
+th-made = "它是怎样做成的"
+th-made-text = "Wusel Engine 由 AI 主导：由一位人类维护者派出并监督的智能体编写代码、审查代码、用游戏自己的数据测试，并回答问题。引擎依据文件格式、游戏自带的数据文件、观察到的行为以及上述开源项目编写，不包含原版游戏的任何代码。"
+th-site = "本站的图像也是我们自己的：村庄是在 Blender 中为引擎主菜单搭建的。西文字体是 Juan Pablo del Peral 的 [Alegreya](https://github.com/huertatipografica/Alegreya)。"
+
+# ---- 隐私
+pv-title = "隐私"
+pv-lead = "简短而真实。"
+pv-lines = """
+**没有 Cookie。**如果你手动选择白天或夜晚，浏览器会自己记住，绝不会发送给我们。
+**没有跟踪，没有广告，不统计访客。**这些页面上的一切都不从第三方加载。
+**服务器看到什么**：和所有网站服务器一样，你的地址和你请求的页面。它返回页面，不保存访客地址列表。
+**天梯、房间和玩家页面上的名字**来自 Warpzone，那里对所有人公开。在那里改名或删除账号的人，几分钟内就会从这里消失。
+**链接**通往 GitHub、Warpzone、商店和作者的页面，那里有各自的规则。"""
+pv-play = "**小游戏**把进度保存在你的浏览器里，而且只在那里。"
+pv-game = "引擎本身会发送什么（更新、崩溃报告）以及如何关闭，请看[手册](https://github.com/wusel-engine/wusel-engine/wiki/Privacy)（英文）。"
+pv-who = "本站负责人：[法律信息](https://warpzone.gg/legal)"
+
+# ---- 找不到
+nf-title = "这里只有一片草地"
+nf-lead = "这个页面不存在，或者已经搬走。"
+nf-home = "回到村庄"
