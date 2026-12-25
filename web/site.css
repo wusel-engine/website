@@ -21,8 +21,8 @@
   --title:Title,"Noto Serif SC","Songti SC","Source Han Serif SC",Georgia,serif;
   --text:Text,"PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",system-ui,sans-serif;
 }
-@media (prefers-color-scheme:dark){:root:not([data-time=day]){--meadow:url(meadow-night.avif);--road:url(road-night.avif);--wood:url(wood-night.webp);--paper:url(paper-night.webp);--rim:url(sign-sheet-night.webp);--bright:.82}}
-:root[data-time=night]{--meadow:url(meadow-night.avif);--road:url(road-night.avif);--wood:url(wood-night.webp);--paper:url(paper-night.webp);--rim:url(sign-sheet-night.webp);--bright:.82}
+@media (prefers-color-scheme:dark){:root:not([data-time=day]){--meadow:url(meadow-night.avif);--road:url(road-night.avif);--wood:url(wood-night.webp);--paper:url(paper-night.webp);--rim:url(sign-sheet-night.webp);--bright:.82;--dim:.55}}
+:root[data-time=night]{--meadow:url(meadow-night.avif);--road:url(road-night.avif);--wood:url(wood-night.webp);--paper:url(paper-night.webp);--rim:url(sign-sheet-night.webp);--bright:.82;--dim:.55}
 :root[data-time=day]{color-scheme:light}
 :root[data-time=night]{color-scheme:dark}
 /* pictures are there twice, for day and for night, and some twice more, for wide screens and for phones: three are hidden */

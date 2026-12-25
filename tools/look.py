@@ -118,9 +118,11 @@ def look(b, base, page, width, o):
     js("document.fonts.ready.then(()=>1)")
     if o.js:
         js(o.js)
-    ready = "[...document.images].filter(i=>i.offsetParent&&!i.complete).length"
+    js("for(const i of document.images)if(i.offsetParent)i.loading='eager'")
+    ready = "[...document.images].filter(i=>i.offsetParent&&!(i.complete&&i.naturalWidth)).length"
     while time.time() < end and js(ready):
         time.sleep(.05)
+    js("Promise.all([...document.images].filter(i=>i.offsetParent).map(i=>i.decode().catch(()=>0))).then(()=>1)")
     time.sleep(.35)
     wide = js("document.documentElement.scrollWidth") - width
     name = re.sub(r"[^A-Za-z0-9.-]+", "_", page.strip("/")) or "home"
