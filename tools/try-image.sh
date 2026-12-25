@@ -12,12 +12,13 @@ cp deploy/compose.yml deploy/update.py "$d"
 mkdir "$d/state" "$d/release" && sudo chown 10001:10001 "$d/state"
 cp dist/release/* "$d/release"
 python3 -m http.server --directory "$d/release" --bind 127.0.0.1 8699 >/dev/null 2>&1 & web=$!
+update() { sudo --preserve-env=SITE_RELEASE,SITE_PATIENCE python3 "$d/update.py"; }   # (as the server does it: as root)
 trap end EXIT
 sleep 1
 docker image rm "wusel-site:$v" >/dev/null           # it has to come out of the file
 
 echo "== the release"
-python3 "$d/update.py"
+update
 grep -q '"result": "ok"' "$d/update/last.json"
 sleep 3
 curl -fsS http://127.0.0.1:8620/version
@@ -41,7 +42,7 @@ v = json.loads((d / "version.json").read_text())
 v.update(version=sys.argv[2], sha256=hashlib.sha256((d / "wusel-site-image.tar.gz").read_bytes()).hexdigest())
 (d / "version.json").write_text(json.dumps(v))
 PY
-python3 "$d/update.py" && { echo "it was taken"; exit 1; }
+update && { echo "it was taken"; exit 1; }
 curl -fsS http://127.0.0.1:8620/version | tee "$d/after"
 grep -q '"refused"' "$d/after" && grep -q "\"version\": \"$v\"" "$d/after"
 [ "$(docker images -q "wusel-site:$bad")" = "" ]
