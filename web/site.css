@@ -16,7 +16,7 @@
   --ink:light-dark(#2b190c,#f1e2bd);--quiet:light-dark(#59402a,#c9b58c);--link:light-dark(#8c1a10,#ffc857);
   --line:light-dark(#0000002e,#ffffff26);--grass:light-dark(#4f7b22,#1b2a28);
   --gold:#f9bd3a;--dark:#33190b;--cream:#fbefcf;
-  --sea:light-dark(#2f86b5,#17324c);
+  --sea:light-dark(#3c7497,#132755);
   --bright:1;
   --title:Title,"Noto Serif SC","Songti SC","Source Han Serif SC",Georgia,serif;
   --text:Text,"PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",system-ui,sans-serif;
@@ -360,6 +360,7 @@ figcaption{padding-top:.35rem;font-weight:800;line-height:1.3}
 .cols h2{font:1.35rem/1.2 var(--title);color:#ffe08a;margin-bottom:.2rem}
 .sea a{color:#fff;padding:.3rem 0;text-decoration-color:#fff8}
 .fine{line-height:1.4}
+@media (max-width:699.98px){.cols{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem 1.2rem}.cols nav{min-width:0}}
 .sea .fine{max-width:1180px;margin:1.8rem auto 0;font-size:1rem;display:grid;gap:.5rem}
 
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}

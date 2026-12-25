@@ -21,7 +21,7 @@ fn who(c: &Ctx, name: &str) -> Markup {
 
 /// A friendly word where there is nothing yet.
 fn empty(title: &str, text: &Markup) -> Markup {
-    html!(div.empty { h3 { (title) } p { (text) } })
+    html!(div.empty { h3 { (title) } @if !text.0.is_empty() { p { (text) } } })
 }
 
 // ---- ladder ------------------------------------------------------------------------------------------------------------------------
@@ -274,7 +274,7 @@ pub fn tournament_list(c: &Ctx) -> Markup {
 
 fn facts(c: &Ctx, t: &Tournament) -> Markup {
     html! {
-        @if t.starts > 0 { @if t.state == "upcoming" { (words::f(c.l, "tm-starts", &[("when", "")])) } (c.when(t.starts)) " · " }
+        @if t.starts > 0 { @if t.state == "upcoming" { (c.with("tm-starts", "when", &c.at(t.starts))) } @else { (c.when(t.starts)) } " · " }
         (c.f("tm-players", &[("a", &t.players.to_string()), ("b", &t.max_players.to_string())]))
         @if t.best_of > 1 { " · " (c.f("tm-best-of", &[("n", &t.best_of.to_string())])) }
         @if !t.hosts.is_empty() { " · " (c.f("tm-hosts", &[("who", &t.hosts.join(", "))])) }
@@ -286,7 +286,7 @@ pub fn tournament(c: &Ctx, id: &str) -> Page {
     let body = html! {
         (room("armoury", t.title(c.l), &html! {
             p { (facts(c, t)) }
-        }, &html!(@if let Some(u) = t.sign_up.as_deref().filter(|u| t.state == "upcoming" && u.starts_with("https://")) { p.go { (plank(u, c.t("tm-sign-up"))) } @if let Some(until) = t.sign_up_until { p.small { (c.f("tm-until", &[("when", &c.date(&day(until)))])) } } })))
+        }, &html!(@if let Some(u) = t.sign_up.as_deref().filter(|u| t.state == "upcoming" && u.starts_with("https://")) { p.go { (plank(u, c.t("tm-sign-up"))) } @if let Some(until) = t.sign_up_until { p.small { (c.with("tm-until", "when", &c.at(until))) } } })))
         div.yard {
             @if !t.text(c.l).is_empty() { (sheet("", "", &html!(@for s in t.text(c.l).lines().filter(|s| !s.trim().is_empty()) { p { (s) } }))) }
             div data-live=(format!("tournament/{id}")) { (tournament_body(c, t)) }
@@ -329,7 +329,7 @@ fn duel(c: &Ctx, m: &Match) -> Markup {
         div.duel class=[(m.state == "running").then_some("live")] {
             @for s in &m.sides { (side(s)) }
             @if m.state == "running" { p.small { (c.t("tm-live")) @if let Some(r) = &m.room { " · " a href=(c.warpzone(&format!("/join/{r}"))) { (c.t("tm-look")) } } } }
-            @else if m.state != "finished" { @if let Some(t) = m.starts { p.small { (c.when(t)) } } }
+            @else if m.state != "finished" { @if let Some(t) = m.starts { p.small { (c.at(t)) } } }
             @if c.on("replays") { @for r in &m.replays { p.small { a href=(c.to(&format!("/replays/{r}"))) { (c.t("tm-replay")) } } } }
         }
     }

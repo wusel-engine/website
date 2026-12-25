@@ -282,7 +282,11 @@ fn one(job: &str, cfg: &Config, store: &Store, web: &mut Web) -> Result<bool, St
                 // one that is over stays as it is
                 match old.iter().find(|o| o.id == t.id && o.state == "finished") {
                     Some(o) => all.push(o.clone()),
-                    None => all.push(web.json(&format!("{api}/tournaments/{}", t.id))?.unwrap_or(t)),
+                    None => {
+                        let new = web.json(&format!("{api}/tournaments/{}", t.id))?;
+                        // nothing new: the bracket we have
+                        all.push(new.or_else(|| old.iter().find(|o| o.id == t.id).cloned()).unwrap_or(t));
+                    }
                 }
             }
             store.change(|d| d.tournaments = all)

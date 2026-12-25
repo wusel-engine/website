@@ -63,6 +63,7 @@ pub fn page(c: &Ctx) -> Page {
             }
             (place("stall", "right", board("content", c.t("stall-title"), &html! {
                 p { (c.rich("stall-text")) }
+                p.quiet { (c.f("stall-count", &[("n", &info::SOURCES.len().to_string())])) }
                 p.go { (plank(&c.to("/content"), c.t("stall-all"))) }
             })))
             (place("lookout", "left", board("news", c.t("lookout-title"), &html! {
@@ -155,7 +156,7 @@ fn easel(c: &Ctx) -> Markup {
                 }
             }
             (board("look", c.t("see-title"), &html! {
-                p { (c.rich("see-text")) }
+                p { (c.rich("see-text")) " " (c.t("see-more")) }
                 ul.thumbs data-gallery {
                     @for (i, s) in shots.iter().enumerate() {
                         @let w = widths(&format!("shot-{s}"));

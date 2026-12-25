@@ -62,7 +62,16 @@ fn main() {
         return;
     }
     if !cfg.demo {
-        std::thread::Builder::new().name("poll".into()).spawn(move || poll::run(cfg, store)).expect("a thread");
+        std::thread::Builder::new()
+            .name("poll".into())
+            .spawn(move || {
+                // a mistake in there must not be the end of all news
+                loop {
+                    let _ = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| poll::run(cfg.clone(), store.clone())));
+                    std::thread::sleep(Duration::from_secs(30));
+                }
+            })
+            .expect("a thread");
     }
     let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().expect("a runtime");
     if let Err(e) = rt.block_on(serve(site)) {
@@ -141,7 +150,7 @@ async fn serve(site: Arc<Site>) -> std::io::Result<()> {
 
 fn respond(site: &Site, r: &Request<Incoming>) -> Response<Full<Bytes>> {
     let h = |n: header::HeaderName| r.headers().get(n).and_then(|v| v.to_str().ok()).unwrap_or("");
-    let a = site.answer(Ask {
+    let ask = Ask {
         method: r.method().as_str(),
         path: r.uri().path(),
         query: r.uri().query().unwrap_or(""),
@@ -150,7 +159,8 @@ fn respond(site: &Site, r: &Request<Incoming>) -> Response<Full<Bytes>> {
         agent: h(header::USER_AGENT),
         encodings: h(header::ACCEPT_ENCODING),
         tag: h(header::IF_NONE_MATCH),
-    });
+    };
+    let a = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| site.answer(ask))).unwrap_or_else(|_| Site::broken());
     let mut out = Response::builder().status(a.status);
     for (k, v) in &a.headers {
         out = out.header(*k, v);

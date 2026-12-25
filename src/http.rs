@@ -119,6 +119,11 @@ impl Site {
         Site { cfg, store, since: now(), kept: Mutex::default() }
     }
 
+    /// What a visitor gets if a page breaks down while it is made.
+    pub fn broken() -> Answer {
+        text(500, "Something broke here. Please try again in a minute.\n")
+    }
+
     pub fn answer(&self, q: Ask) -> Answer {
         let mut a = if matches!(q.method, "GET" | "HEAD") {
             self.find(q)
@@ -182,7 +187,7 @@ impl Site {
         }
         let os = Os::of(q.agent);
         if let Some(rest) = q.path.strip_prefix("/live/") {
-            let Some((l, part)) = rest.split_once('/').and_then(|(l, p)| Some((Lang::from_tag(l)?, p))) else { return text(404, "404\n") };
+            let Some((l, part)) = rest.split_once('/').and_then(|(l, p)| Some((Lang::from_tag(l)?, p))).filter(|x| x.1.len() < 140) else { return text(404, "404\n") };
             if let Some(n) = part.strip_prefix("player/") {
                 self.wish(n);
             }

@@ -60,6 +60,17 @@ impl Ctx<'_> {
     pub fn when(&self, unix: i64) -> Markup {
         html!(time datetime=(stamp(unix)) data-ago { (self.date(&day(unix))) })
     }
+    /// A moment to come: the day and the hour, which scripts turn into the reader's own.
+    pub fn at(&self, unix: i64) -> Markup {
+        let iso = stamp(unix);
+        html!(time datetime=(iso) data-at { (self.date(&day(unix))) ", " (iso[11..16]) " UTC" })
+    }
+    /// A text with a piece of a page in place of `{name}`.
+    pub fn with(&self, key: &str, name: &str, piece: &Markup) -> Markup {
+        let text = self.t(key);
+        let (a, b) = text.split_once(&format!("{{{name}}}")).unwrap_or((text, ""));
+        html!((a) (piece) (b))
+    }
     /// A size of a file.
     pub fn size(&self, bytes: u64) -> String {
         let unit = |i: usize| match self.l {

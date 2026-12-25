@@ -24,6 +24,7 @@ document.addEventListener("keydown", e => { if (e.key == "Escape") for (const d 
 // ---- "3 minutes ago"
 const ago = new Intl.RelativeTimeFormat(root.lang, { numeric: "auto" });
 const times = (e = document) => {
+  for (const t of all("time[data-at]", e)) t.textContent = new Date(t.dateTime).toLocaleString(root.lang, { dateStyle: "long", timeStyle: "short" });
   for (const t of all("time[data-ago]", e)) {
     const s = (new Date(t.dateTime) - Date.now()) / 1000, a = Math.abs(s);
     if (!t.title) t.title = new Date(t.dateTime).toLocaleString(root.lang);
