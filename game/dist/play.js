@@ -573,7 +573,7 @@ class View {
 /** art: { image, frames: {name: [x, y, w, h, ax, ay, 1 = people]}, scale, folk, land: {image, x, y, w, h}, places }; edges: how many
 pixels are covered above, on the right, below and on the left. */
 constructor(canvas, art, calm, edges) {
-this.canvas = canvas; this.g = canvas.getContext('2d', { alpha: false });
+this.canvas = canvas; this.g = canvas.getContext('2d');
 this.art = art; this.calm = calm; this.edges = edges;
 this.trail = document.createElement('canvas'); this.trail.width = WIDE; this.trail.height = HIGH + 80;
 this.choice = null; this.cursor = -1; this.spots = null; this.spotsAt = 0;
@@ -614,7 +614,7 @@ this.z = z; this.ox = ox; this.oy = oy;
 this.box = [this.x - hw - 90, this.y - hh - 40, this.x + hw + 90, this.y + hh + 130];
 g.setTransform(1, 0, 0, 1, 0, 0);
 g.imageSmoothingEnabled = true; g.imageSmoothingQuality = z < 1.2 ? 'medium' : 'low';
-g.fillStyle = this.back; g.fillRect(0, 0, this.canvas.width, this.canvas.height);
+if (this.back === 'transparent') g.clearRect(0, 0, this.canvas.width, this.canvas.height); else { g.fillStyle = this.back; g.fillRect(0, 0, this.canvas.width, this.canvas.height); }
 const l = art.land;
 g.setTransform(z, 0, 0, z, ox, oy);
 g.drawImage(l.image, l.x, l.y, l.w, l.h);
@@ -961,9 +961,9 @@ woodcutter: 'Лесоруб', forester: 'Лесник', sawmill: 'Лесопил
 does: { woodcutter: 'Рубит взрослые деревья поблизости.', forester: 'Сажает молодые деревья поблизости.', sawmill: 'Делает из каждого бревна две доски.' },
 cost: 'доски: {n}',
 hint: {
-saw: 'Лесоруб уже работает. Построй **лесопилку**, чтобы делать из его брёвен доски.',
-put: 'Коснись зелёной точки.', putMouse: 'Щёлкни по зелёной точке.',
-not: 'Сюда не поместится. Выбери зелёную точку.',
+saw: 'Лесоруб уже работает. Постройте **лесопилку**, чтобы делать из его брёвен доски.',
+put: 'Коснитесь зелёной точки.', putMouse: 'Щёлкните по зелёной точке.',
+not: 'Сюда не поместится. Выберите зелёную точку.',
 boards: 'Не хватает досок: нужно {n}.',
 wait: 'Строители ровняют землю, носильщики несут доски.',
 plant: 'Теперь **лесник**. Без него лес скоро кончится.',
@@ -971,9 +971,9 @@ more: 'Второй **лесоруб** принесёт больше брёве�
 goal: 'Цель: **{goal} досок** на складе. Чем больше лесорубов и лесников, тем быстрее.',
 trees: 'Лесоруб не находит взрослых деревьев. Поможет ещё один **лесник**.',
 },
-won: '**Досок: {goal}!** В The Settlers I–IV больше 200 зданий, и Wusel Engine запускает эти игры на современных компьютерах и телефонах, с твоими собственными копиями.',
+won: '**Досок: {goal}!** В The Settlers I–IV больше 200 зданий, и Wusel Engine запускает эти игры на современных компьютерах и телефонах, с вашими собственными копиями.',
 get: 'Скачать Wusel Engine',
-ready: '{house}: готово.', failed: 'Маленькая игра не загрузилась. Обнови страницу, чтобы попробовать ещё раз.',
+ready: '{house}: готово.', failed: 'Маленькая игра не загрузилась. Обновите страницу, чтобы попробовать ещё раз.',
 },
 'zh-Hans': {
 name: '林中 Wusel',

@@ -26,6 +26,7 @@ await cdp('Emulation.setDeviceMetricsOverride', { width: +w, height: +h, deviceS
 if (touch) await cdp('Emulation.setTouchEmulationEnabled', { enabled: true });
 if (Deno.env.get('LANG_')) await cdp('Emulation.setLocaleOverride', { locale: Deno.env.get('LANG_') });
 if (Deno.env.get('CALM')) await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+if (Deno.env.get('CLEAR')) await cdp('Emulation.setDefaultBackgroundColorOverride', { color: { r: 0, g: 0, b: 0, a: 0 } });
 if (Deno.env.get('NOJS')) await cdp('Emulation.setScriptExecutionDisabled', { value: true });
 if (Deno.env.get('SLOW')) await cdp('Emulation.setCPUThrottlingRate', { rate: +Deno.env.get('SLOW') });
 await cdp('Page.navigate', { url: `http://127.0.0.1:${server.addr.port}/${page}` });

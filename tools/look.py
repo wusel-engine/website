@@ -5,8 +5,9 @@
 
     PAGE    /de/ladder            -d  made-up data (--demo)       -n  by night
     -s      widths; below 700 it is a phone with a finger         --fold  only what one sees first
+    --no-js as somebody without JavaScript sees it
     -b URL  a site that runs already instead of target/debug/wusel-site (or $BIN)
-    -j JS   run this before the picture (for example to open a menu)
+    -j JS   run this before the picture (for example to open a menu) and say what it gives back
 
 It reports errors of scripts, things that were not found and pages that are wider than the screen. Needs a Chromium or
 chrome-headless-shell ($CHROME); nothing else."""
@@ -108,6 +109,8 @@ def look(b, base, page, width, o):
     ask("Network.setUserAgentOverride", userAgent=o.agent or agent)
     if phone:
         ask("Emulation.setTouchEmulationEnabled", enabled=True)
+    if o.no_js:
+        ask("Emulation.setScriptExecutionDisabled", value=True)
     ask("Page.navigate", url=base + page)
     end = time.time() + 15
     while time.time() < end and not js("document.readyState=='complete' && location.href!='about:blank'"):
@@ -116,8 +119,7 @@ def look(b, base, page, width, o):
         high = min(int(js("document.documentElement.scrollHeight")), 16000)
         ask("Emulation.setDeviceMetricsOverride", height=high, **metrics)
     js("document.fonts.ready.then(()=>1)")
-    if o.js:
-        js(o.js)
+    said = js(o.js) if o.js else None
     js("for(const i of document.images)if(i.offsetParent)i.loading='eager'")
     ready = "[...document.images].filter(i=>i.offsetParent&&!(i.complete&&i.naturalWidth)).length"
     while time.time() < end and js(ready):
@@ -136,7 +138,7 @@ def look(b, base, page, width, o):
         elif m["method"] == "Log.entryAdded" and p["entry"]["level"] == "error" and not (page.startswith("/missing") or "/players/" in page):
             faults.append(f"{p['entry']['text'][:200]} {p['entry'].get('url', '')}")
     b.ask("Target.closeTarget", targetId=t)
-    return to, high, faults
+    return to, high, faults, said
 
 
 def main():
@@ -148,6 +150,7 @@ def main():
     a.add_argument("-o", "--out", default=str(ROOT / "work/look"))
     a.add_argument("-b", "--base")
     a.add_argument("-j", "--js")
+    a.add_argument("--no-js", action="store_true")
     a.add_argument("--fold", action="store_true")
     a.add_argument("--height", type=int)
     a.add_argument("--scale", type=float)
@@ -184,8 +187,8 @@ def main():
             except IndexError:
                 return
             try:
-                to, high, faults = look(b, o.base, p, w, o)
-                print(f"{to}  {w}x{high}" + "".join("\n    " + f for f in faults), flush=True)
+                to, high, faults, said = look(b, o.base, p, w, o)
+                print(f"{to}  {w}x{high}" + (f"  {said}" if said is not None else "") + "".join("\n    " + f for f in faults), flush=True)
                 bad += bool(faults)
             except Exception as e:                        # noqa: BLE001
                 bad += 1

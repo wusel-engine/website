@@ -15,7 +15,7 @@ nav-achievements = "Erfolge"
 nav-tournaments = "Turniere"
 nav-watch = "Zuschauen"
 nav-replays = "Wiederholungen"
-nav-play = "Hier probieren"
+nav-play = "Probieren"
 nav-download = "Herunterladen"
 nav-players = "Spieler"
 language = "Sprache"
@@ -485,7 +485,6 @@ pv-lines = """
 **Was der Server sieht**: wie jeder Webserver deine Adresse und welche Seite du aufrufst. Er antwortet mit der Seite und führt keine Liste der Adressen von Besuchern.
 **Namen auf der Rangliste, in Räumen und auf den Seiten der Spieler** kommen von Warpzone, das sie allen zeigt. Wer dort sein Konto umbenennt oder löscht, verschwindet hier innerhalb von Minuten.
 **Links** zu GitHub, Warpzone, Läden und Machern führen auf Seiten mit eigenen Regeln."""
-pv-play = "**Das kleine Spiel** speichert nichts und sendet nichts."
 pv-game = "Was die Engine selbst verschickt (Aktualisierungen, Absturzberichte) und wie du das abschaltest, steht [im Handbuch](https://github.com/wusel-engine/wusel-engine/wiki/Privacy) (englisch)."
 pv-who = "Wer für diese Seite verantwortlich ist: [Impressum und Rechtliches](https://warpzone.gg/legal)"
 

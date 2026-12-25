@@ -35,12 +35,13 @@ The page needs one element. The picture in it is shown until the game is ready, 
 - The addresses are free (names with a mark of the contents are fine): the game reads them from the attributes.
 - `data-get` is the download page in the visitor's language; a button and the end of the game lead there.
 - The language comes from `<html lang>`: en, de, es, fr, ru, zh-Hans. The words of the game are in `words.js`.
-- The page's text in six languages is in `page.toml` (keys `play-how`, `play-own`, `play-still`, `play-nojs`).
+- The page's text is in the site's own `words/*.toml` (`play-…`). The game says du, tu and tú; in Russian вы, as the site does.
 - Privacy: the game keeps nothing and sends nothing. No cookie, no `localStorage`.
 - Content policy: `script-src 'self'; style-src 'self'; img-src 'self'` are enough. No eval, no inline script or style.
 - Layout: held upright, the land is above and the buttons below; in windows wider than high the buttons stand beside it.
 - Height: the game is as high as the window, at most 60rem. `--wg-room: 4rem` on it leaves so much of the window to the page, so
-  that people can scroll past it. `--wg-back` is the colour around the land.
+  that people can scroll past it. `--wg-back` is the colour around the land, or
+  `transparent`: then the page's own `background` of the element is seen (the still pictures are transparent there, too).
 - No time goes by while the tab is hidden or the game is scrolled out of sight. `prefers-reduced-motion` is respected.
 
 ## Working on it

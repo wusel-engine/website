@@ -197,6 +197,12 @@ fn clearing(c: &Ctx) -> Markup {
         section.clearing #play {
             h2 { (c.t("play-title")) }
             p { (c.t("play-text")) }
+            a.island href=(c.to("/play")) tabindex="-1" aria-hidden="true" {
+                picture {
+                    source type="image/avif" srcset=(url("play-still.avif"));
+                    img src=(url("play-still.webp")) width="640" height="940" alt="" loading="lazy" decoding="async";
+                }
+            }
             (red(&c.to("/play"), None, c.t("play-go"), ""))
         }
     }

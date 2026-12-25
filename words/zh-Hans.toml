@@ -15,7 +15,7 @@ nav-achievements = "成就"
 nav-tournaments = "锦标赛"
 nav-watch = "观战"
 nav-replays = "录像"
-nav-play = "在此试玩"
+nav-play = "试玩"
 nav-download = "下载"
 nav-players = "玩家"
 language = "语言"
@@ -480,7 +480,6 @@ pv-lines = """
 **服务器看到什么**：和所有网站服务器一样，你的地址和你请求的页面。它返回页面，不保存访客地址列表。
 **天梯、房间和玩家页面上的名字**来自 Warpzone，那里对所有人公开。在那里改名或删除账号的人，几分钟内就会从这里消失。
 **链接**通往 GitHub、Warpzone、商店和作者的页面，那里有各自的规则。"""
-pv-play = "**小游戏**不保存任何东西，也不发送任何东西。"
 pv-game = "引擎本身会发送什么（更新、崩溃报告）以及如何关闭，请看[手册](https://github.com/wusel-engine/wusel-engine/wiki/Privacy)（英文）。"
 pv-who = "本站负责人：[法律信息](https://warpzone.gg/legal)"
 

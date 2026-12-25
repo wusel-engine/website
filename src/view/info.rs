@@ -426,7 +426,7 @@ pub fn privacy(c: &Ctx) -> Page {
     let body = html! {
         (room("toolmaker", c.t("pv-title"), &html!(p { (c.t("pv-lead")) }), &html!()))
         div.yard { (sheet("", "", &html! {
-            ul.plain { @for s in c.lines("pv-lines") { li { (s) } } @if c.on("play") { li { (c.rich("pv-play")) } } }
+            ul.plain { @for s in c.lines("pv-lines") { li { (s) } } }
             p { (c.rich("pv-game")) }
             p { (c.rich("pv-who")) }
         })) }

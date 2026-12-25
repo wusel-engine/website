@@ -47,6 +47,6 @@ All pictures are the project's own (Blender, `art/`), made from the scripts of t
 - [x] Container, updater, workflows, `AGENTS.md`, `NEEDS.md`
 - [ ] First push, server, online, looked at from outside
 - [ ] One good and one bad release on purpose: the good one comes, the bad one is refused and `/version` says why
-- [ ] `/play`: the little game (branch `game`)
+- [x] `/play`: the little game
 - [ ] Ranked matches: take `soon` out of `site.toml` with the release that has them; tournaments in the form of `kit-cup`
 - [ ] Polish: as somebody who knows nothing, as somebody who plays, on a phone

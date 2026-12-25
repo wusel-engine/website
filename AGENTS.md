@@ -50,6 +50,7 @@ meadow. Texts are short, friendly and plain, for players and not for programmers
 | `assets/` | Pictures and letters. `build.rs` packs them in, each under a name with its checksum (`/a/…`) |
 | `data/sources.json`, `data/engine.json` | Copied from the engine every day: places to find maps, names of its pages. Do not change them here |
 | `art/`, `tools/pictures.py` | The village's Blender scripts and how pictures are made of the renders |
+| `game/` | The little game of `/play`: [its README](game/README.md). The site serves `game/dist/` |
 | `deploy/` | Container, updater, nginx: [its README](deploy/README.md) |
 | `NEEDS.md` | What the site would like Warpzone and the engine to offer |
 

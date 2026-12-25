@@ -296,7 +296,7 @@ fn strangers_cannot_write_html() {
     for r in s.routes().iter().map(Route::path).chain(["/replays/demo-0".into(), "/players/anna".into()]) {
         let page = html(&get(&s, &format!("/en{r}")));
         assert!(!page.contains("<script>alert") && !page.contains("onerror=alert(1)>'") && !page.contains("href=\"javascript"), "{r}");
-        assert_eq!(page.matches("<script").count(), 2, "{r}");
+        assert_eq!(page.matches("<script").count(), if r == "/play" { 3 } else { 2 }, "{r}");
     }
     let feed = html(&get(&s, "/en/news.xml"));
     assert!(!feed.contains("<script"));
@@ -351,7 +351,7 @@ fn requests() {
     assert_eq!((find("name=Anna").status, header(&find("name=Anna"), "location")), (303, "/de/players/Anna"));
     assert_eq!(header(&find("name=%3Cb%3E"), "location"), "/de/players");
     // strange addresses
-    for p in ["//evil.example", "/../../etc/passwd", "/de/%2e%2e/x", "/a/", "/icon/../x.png", "/de/players/<b>", "/de/news/", "/.env", "/wp-login.php", "/en/games/settlers-9", "/de/play"] {
+    for p in ["//evil.example", "/../../etc/passwd", "/de/%2e%2e/x", "/a/", "/icon/../x.png", "/de/players/<b>", "/de/news/", "/.env", "/wp-login.php", "/en/games/settlers-9"] {
         let a = ask("GET", p, "", "", "");
         assert!(a.status == 404 || (a.status == 301 && header(&a, "location").starts_with("/de/")), "{p}: {}", a.status);
     }
@@ -379,7 +379,7 @@ fn for_machines() {
     let s = busy();
     let map = html(&get(&s, "/sitemap.xml"));
     assert!(map.contains("<loc>https://wusel.warpzone.gg/zh-Hans/games/widelands</loc>"));
-    assert!(!map.contains("/play<") && !map.contains("/players/"));
+    assert!(map.contains("/play<") && !map.contains("/players/"));
     let robots = html(&get(&s, "/robots.txt"));
     assert!(robots.contains("Sitemap: https://wusel.warpzone.gg/sitemap.xml"));
     let v: serde_json::Value = serde_json::from_slice(get(&s, "/version").body.bytes()).unwrap();
@@ -485,4 +485,22 @@ fn makers_are_respected() {
         let end = page.to_ascii_lowercase();
         assert!(page.starts_with("http") && ![".zip", ".7z", ".rar", ".exe", ".msi", ".map", ".swd", ".edm"].iter().any(|e| end.ends_with(e)), "{page}");
     }
+}
+
+/// The little game finds everything it wants, its first picture needs no JavaScript, and a site without it says nothing of it.
+#[test]
+fn the_little_game() {
+    let mut s = busy();
+    let page = html(&get(&s, "/de/play"));
+    for name in ["play.js", "play.css", "play-land.avif", "play-land.webp", "play-atlas.avif", "play-atlas.webp", "play-still.avif", "play-still.webp", "play-still-wide.avif", "play-still-wide.webp"] {
+        assert!(page.contains(assets::url(name)), "{name}");
+    }
+    assert!(page.contains("data-get=\"/de/download\"") && page.contains("<noscript>"));
+    let visit: usize = ["play.js", "play.css", "play-land.avif", "play-atlas.avif", "play-still.avif"].iter().map(|n| assets::find(n).unwrap().bytes.len()).sum();
+    assert!(visit < 700_000, "{visit} bytes");
+    assert!(html(&get(&s, "/en/")).contains("href=\"/en/play\""));
+    let mut cfg = config::Config::load().unwrap();
+    cfg.off.push("play".into());
+    s = Site::new(Arc::new(cfg), s.store.clone());
+    assert!(!html(&get(&s, "/en/")).contains("/en/play\"") && get(&s, "/en/play").status == 404);
 }

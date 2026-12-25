@@ -10,7 +10,7 @@ github = "wusel-engine/wusel-engine"
 game = "wusel-engine"
 
 # Parts that are switched off: ladder, achievements, tournaments, watch, replays, players, play (the little game)
-off = ["play"]
+off = []
 
 # Things that do not work yet in the engine one can download: the site says that they come. Take them out with the release
 # that has them. ranked: ranked matches

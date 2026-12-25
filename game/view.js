@@ -14,7 +14,7 @@ export class View {
   /** art: { image, frames: {name: [x, y, w, h, ax, ay, 1 = people]}, scale, folk, land: {image, x, y, w, h}, places }; edges: how many
       pixels are covered above, on the right, below and on the left. */
   constructor(canvas, art, calm, edges) {
-    this.canvas = canvas; this.g = canvas.getContext('2d', { alpha: false });
+    this.canvas = canvas; this.g = canvas.getContext('2d');
     this.art = art; this.calm = calm; this.edges = edges;
     this.trail = document.createElement('canvas'); this.trail.width = WIDE; this.trail.height = HIGH + 80;
     this.choice = null; this.cursor = -1; this.spots = null; this.spotsAt = 0;
@@ -61,7 +61,7 @@ export class View {
     this.box = [this.x - hw - 90, this.y - hh - 40, this.x + hw + 90, this.y + hh + 130];
     g.setTransform(1, 0, 0, 1, 0, 0);
     g.imageSmoothingEnabled = true; g.imageSmoothingQuality = z < 1.2 ? 'medium' : 'low';
-    g.fillStyle = this.back; g.fillRect(0, 0, this.canvas.width, this.canvas.height);
+    if (this.back === 'transparent') g.clearRect(0, 0, this.canvas.width, this.canvas.height); else { g.fillStyle = this.back; g.fillRect(0, 0, this.canvas.width, this.canvas.height); }
     const l = art.land;
     g.setTransform(z, 0, 0, z, ox, oy);
     g.drawImage(l.image, l.x, l.y, l.w, l.h);
