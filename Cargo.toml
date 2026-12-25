@@ -30,6 +30,10 @@ sha2 = "0.10"
 [profile.dev]
 debug = "line-tables-only"
 
+# packing the pages is slow otherwise, and the tests make thousands of them
+[profile.dev.package."*"]
+opt-level = 2
+
 [profile.release]
 opt-level = 3
 lto = "thin"
