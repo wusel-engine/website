@@ -1,7 +1,8 @@
 [Unit]
 Description=Looks for a new release of the Wusel Engine site
 After=docker.service network-online.target
-Requires=docker.service
+# (it never starts docker itself)
+Requisite=docker.service
 
 [Service]
 Type=oneshot
