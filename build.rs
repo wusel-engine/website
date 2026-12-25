@@ -12,12 +12,14 @@ fn main() {
     let out = PathBuf::from(env::var("OUT_DIR").unwrap());
     println!("cargo::rerun-if-changed=assets");
     println!("cargo::rerun-if-changed=web");
+    println!("cargo::rerun-if-changed=data/walkers.json");
     println!("cargo::rerun-if-env-changed=SITE_VERSION");
     println!("cargo::rerun-if-env-changed=SITE_COMMIT");
     let mut files: Vec<(String, Vec<u8>)> = vec![];
     for e in fs::read_dir("assets").unwrap().flatten() {
         let name = e.file_name().to_string_lossy().into_owned();
-        if e.path().is_file() && !name.starts_with('.') && !name.ends_with(".txt") {
+        // (an empty file is one that is being written at this moment)
+        if e.metadata().unwrap().len() > 0 && e.path().is_file() && !name.starts_with('.') && !name.ends_with(".txt") {
             files.push((name, fs::read(e.path()).unwrap()));
         }
     }
@@ -30,6 +32,9 @@ fn main() {
     // styles and scripts name pictures as url(name); they get the names with the contents' mark
     for name in ["site.css", "site.js"] {
         let mut text = fs::read_to_string(Path::new("web").join(name)).unwrap();
+        if name.ends_with("css") {
+            text = squeeze(&text);
+        }
         for (n, u) in &urls {
             text = text.replace(&format!("url({n})"), &format!("url({u})"));
         }
@@ -41,8 +46,17 @@ fn main() {
                 assert!(u.starts_with("/a/"), "web/{name}: no such file in assets/: {u}");
             }
         }
-        let small = if name.ends_with("css") { squeeze(&text) } else { text };
-        add(&out, &mut table, name, small.as_bytes());
+        if name.ends_with("js") {
+            // the people on the road: their sizes (made by tools/pictures.py) and where their pictures are
+            let mut people = fs::read_to_string("data/walkers.json").unwrap();
+            for (n, u) in &urls {
+                if let Some(who) = n.strip_prefix("walk-").and_then(|n| n.strip_suffix(".webp")) {
+                    people = people.replace(&format!("\"{who}\": {{"), &format!("\"{who}\": {{\"u\": \"{u}\", "));
+                }
+            }
+            text = text.replace("WALKERS", people.trim());
+        }
+        add(&out, &mut table, name, text.as_bytes());
     }
     let first = fs::read_to_string("web/first.js").unwrap();
     let first = first.lines().filter(|l| !l.trim_start().starts_with("//")).map(str::trim).collect::<Vec<_>>().join("");

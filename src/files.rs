@@ -1,0 +1,80 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+//! Which file of a release is for whom. Names change now and then, so they are recognised by what they end with; of several
+//! the one that keeps its name from release to release is taken.
+
+use crate::data::{Asset, Data, Release};
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Kind {
+    Setup,
+    Windows,
+    Linux,
+    Mac,
+    Android,
+    PortMaster,
+    ToolWindows,
+    ToolLinux,
+    Sums,
+}
+
+pub const KINDS: [Kind; 9] = [Kind::Setup, Kind::Windows, Kind::Linux, Kind::Mac, Kind::Android, Kind::PortMaster, Kind::ToolWindows, Kind::ToolLinux, Kind::Sums];
+
+impl Kind {
+    /// As in the keys of the words: `dl-kind-setup`.
+    pub fn id(self) -> &'static str {
+        match self {
+            Kind::Setup => "setup",
+            Kind::Windows => "windows",
+            Kind::Linux => "linux",
+            Kind::Mac => "macos",
+            Kind::Android => "android",
+            Kind::PortMaster => "portmaster",
+            Kind::ToolWindows => "tool-windows",
+            Kind::ToolLinux => "tool-linux",
+            Kind::Sums => "sums",
+        }
+    }
+
+    pub fn of(name: &str) -> Option<Kind> {
+        let n = name.to_ascii_lowercase();
+        let tool = n.contains("tool");
+        Some(match () {
+            () if n == "sha256sums" || n == "sha256sums.txt" => Kind::Sums,
+            () if n.ends_with(".sig") || n.ends_with(".asc") || n.ends_with(".json") => return None,
+            () if tool && n.contains("windows") => Kind::ToolWindows,
+            () if tool && n.contains("linux") => Kind::ToolLinux,
+            () if tool => return None,
+            () if n.ends_with("setup.exe") => Kind::Setup,
+            () if n.contains("portmaster") => Kind::PortMaster,
+            () if n.ends_with(".apk") => Kind::Android,
+            () if n.contains("windows") => Kind::Windows,
+            () if n.contains("linux") => Kind::Linux,
+            () if n.contains("macos") => Kind::Mac,
+            () => return None,
+        })
+    }
+}
+
+/// The newest file of this kind, with its release: the one for macOS may come a little later than the others.
+pub fn newest(d: &Data, k: Kind) -> Option<(&Release, &Asset)> {
+    d.releases.iter().filter(|r| !r.prerelease).find_map(|r| {
+        let mut all: Vec<&Asset> = r.assets.iter().filter(|a| Kind::of(&a.name) == Some(k)).collect();
+        all.sort_by_key(|a| a.name.contains(r.version()));
+        all.first().map(|a| (r, *a))
+    })
+}
+
+pub fn all_of(r: &Release) -> Vec<(Kind, &Asset)> {
+    KINDS
+        .into_iter()
+        .filter_map(|k| {
+            let mut all: Vec<&Asset> = r.assets.iter().filter(|a| Kind::of(&a.name) == Some(k)).collect();
+            all.sort_by_key(|a| a.name.contains(r.version()));
+            all.first().map(|a| (k, *a))
+        })
+        .collect()
+}
+
+pub fn checksum(a: &Asset) -> Option<&str> {
+    a.digest.as_deref().and_then(|d| d.strip_prefix("sha256:")).filter(|d| d.len() == 64)
+}

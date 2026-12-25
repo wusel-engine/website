@@ -1,0 +1,486 @@
+# Die Texte der Seite auf Deutsch. Maß ist en.toml, dort steht auch, wie die Texte geschrieben werden.
+
+# ---- überall
+months = "Januar Februar März April Mai Juni Juli August September Oktober November Dezember"
+date = "{d}. {month} {y}"
+tagline = "Die Siedler I bis IV und Widelands in einer freien, quelloffenen Engine. Für Windows, Linux, macOS und Android, mit deinen eigenen Ausgaben der Spiele."
+skip = "Zum Text"
+menu = "Menü"
+home = "Startseite"
+nav-games = "Spiele"
+nav-content = "Karten und mehr"
+nav-news = "Neues"
+nav-ladder = "Rangliste"
+nav-achievements = "Erfolge"
+nav-tournaments = "Turniere"
+nav-watch = "Zuschauen"
+nav-replays = "Wiederholungen"
+nav-play = "Hier probieren"
+nav-download = "Herunterladen"
+nav-players = "Spieler"
+language = "Sprache"
+daytime = "Tag oder Nacht"
+more = "Mehr"
+demo = "DEMO: Alle Namen und Zahlen auf dieser Seite sind erfunden"
+stale = "Warpzone antwortet gerade nicht. So war es am {when}."
+new-tab = "führt auf eine andere Seite"
+by = "von {who}"
+and-others = "und anderen"
+
+s1 = "Die Siedler"
+s2 = "Die Siedler II"
+s3 = "Die Siedler III"
+s4 = "Die Siedler IV"
+wl = "Widelands"
+
+# ---- das Ende jeder Seite
+foot-project = "Das Projekt"
+foot-play = "Spielen"
+foot-know = "Gut zu wissen"
+foot-source = "Quelltext"
+foot-wiki = "Handbuch (Wiki, englisch)"
+foot-report = "Fehler melden"
+foot-warpzone = "Warpzone"
+foot-thanks = "Danke"
+foot-privacy = "Datenschutz"
+foot-legal = "Impressum und Rechtliches"
+foot-feed = "Neues als Feed"
+foot-site = "Quelltext dieser Seite"
+foot-fan = "Wusel Engine ist ein unabhängiges Projekt von Fans. Es gehört nicht zu Ubisoft oder Blue Byte und wird von ihnen weder unterstützt noch empfohlen. „Die Siedler“ ist eine Marke von Ubisoft Entertainment. Die Engine enthält keine Daten der Spiele: Du brauchst deine eigenen Ausgaben. Die Bilder der Spiele wurden mit solchen Ausgaben aufgenommen."
+foot-free = "Freie Software unter der GNU General Public License, Version 3 oder neuer."
+
+# ---- Startseite
+home-title = "Wusel Engine: Die Siedler I bis IV auf heutigen Rechnern und Handys"
+home-claim = "Die Siedler I bis IV, zu Hause auf heutigen Rechnern und Handys"
+home-lead = "Eine Engine für alle vier Spiele und für Widelands: jedes so, wie du es kennst, oder frei gemischt. Kostenlos und quelloffen. Du brauchst nur deine eigene Ausgabe."
+get-for = "Herunterladen für {os}"
+get-any = "Herunterladen"
+get-phone = "Für deinen Rechner holen"
+get-ios = "Für iPhone und iPad gibt es keine Version. Auf einem Rechner oder einem Android-Gerät kannst du sofort loslegen."
+get-others = "Windows, Linux, Steam Deck, macOS, Android"
+get-version = "Version {v}, {date}"
+news-new = "Neu"
+
+see-title = "Schau dich um"
+see-text = "Die Engine lädt Karten, Bilder, Klänge und Videos aus deiner eigenen Ausgabe und spielt sie ohne das alte Programm: in jeder Fenstergröße, auf dem großen Bildschirm, dem Handy oder einem Handheld, mit Maus, Fingern oder Controller."
+see-more = "Alle Bilder hier stammen aus der Engine selbst."
+shot-town = "Die Siedler IV: eine römische Stadt"
+shot-two-games = "Eine Partie, zwei Spiele: Römer aus Die Siedler II gegen Maya aus Die Siedler IV"
+shot-two-styles = "Eine Stadt, zwei Stile: Die Siedler II mit den eigenen Bildern und mit denen von Die Siedler IV"
+shot-settlers-3 = "Die Siedler III mit der eigenen Oberfläche, in jeder Auflösung"
+shot-split-screen = "Vier Freunde, ein Bildschirm: jeder mit eigenem Controller oder eigener Maus"
+shot-hd = "Die Siedler IV mit dem HD-Patch von WizzardMaker und Cydra, ganz nah"
+shot-island = "Eine Insel aus großer Höhe"
+shot-campaigns = "Die Kampagnen all deiner Spiele an einem Ort"
+shot-campaign = "Eine Kampagne und ihre Missionen"
+shot-map-editor = "Ein Karteneditor für Die Siedler II, III und IV"
+shot-sketch = "Eine grobe Skizze und die Karte, die daraus wird"
+shot-settlers-1 = "Die Siedler: ein Schloss, und Zeichen, die zeigen, wo Platz zum Bauen ist"
+shot-widelands = "Widelands: eine Stadt nach vierzig Minuten"
+shot-menu = "Das Hauptmenü: ein Dorf, in dem jedes Haus ein Teil des Spiels ist"
+shot-mixed = "Völker aus mehreren Spielen auf einer Karte"
+
+games-title = "Fünf Spiele unter einem Dach"
+games-text = "Jedes Spiel behält seine Regeln, Bilder, Klänge und seine Oberfläche. Hast du mehrere, kannst du sie auch mischen: Volk gegen Volk, quer durch die Spiele."
+games-all = "Was in welchem Spiel geht"
+state-full = "vollständig"
+state-young = "spielbar, noch jung"
+state-good = "spielbar"
+
+preset-title = "Wie damals, oder etwas bequemer"
+preset-text = "Alles, was die Originale nicht konnten, ist eine eigene Einstellung. Drei Vorgaben wählen für dich, und jede einzelne kannst du ändern."
+preset-vanilla = "**Vanilla** spielt so nah am Original wie möglich."
+preset-plus = "**Vanilla+** fühlt sich genauso an, mit naheliegenden Erleichterungen und behobenen Fehlern."
+preset-recommended = "**Empfohlen** geht ein Stück weiter, zum Beispiel mit Wiederholungen und geteiltem Bildschirm, ohne das Spiel selbst zu verändern."
+preset-more = "Der allererste Start fragt, was dir lieber ist."
+
+maps-title = "Karten aus deiner Hand"
+maps-text = "Zeichne grob, wo Land, Wasser und Berge sein sollen, und daraus wird eine natürliche Karte mit Küsten, Hügeln und Wäldern. Oder male jeden Hügel selbst im Karteneditor und probier sie sofort aus."
+maps-line = "**Zufallskarten** für Die Siedler I bis IV: von klein und gemütlich bis 4096 × 4096 Punkte"
+maps-line2 = "**Ein Editor** für Die Siedler II, III und IV, der auch prüft, ob eine Karte gerecht ist"
+maps-line3 = "**Karten wiederholen**, Seite an Seite: Aus einer Karte für 4 wird eine für 16"
+
+lab-title = "Kluge Gegner"
+lab-text = "Du hast viele Computerspieler zur Auswahl und einen Editor, um einen eigenen zu bauen. Wer von ihnen schummelt, sagt es immer."
+lab-line = "**Produktionsketten** zeigen, wer was woraus macht, immer nach den Regeln deiner Partie"
+lab-line2 = "**Werkstätten, die sich erklären**: wie gut sie arbeiten und warum sie stillstehen"
+lab-line3 = "**Eigene Zahlen** für Gebäude und Einheiten, geteilt als kurzer Text"
+
+inn-title = "Zusammen ist es schöner"
+inn-text = "An einem Bildschirm, im lokalen Netz, direkt von Adresse zu Adresse oder über Warpzone. Fällt jemand aus, geht es für ihn in der eigenen Siedlung weiter. Geht der Gastgeber, übernimmt jemand anders, und das Spiel läuft weiter."
+inn-now = "Jetzt offen"
+inn-none = "Gerade hat niemand ein offenes Spiel. Mach selbst eins auf: Es erscheint sofort hier."
+inn-all = "Alle offenen Spiele"
+
+arena-title = "Die Arena"
+arena-text = "Ranglistenspiele eins gegen eins, über Warpzone. Alle beginnen mit fünf Einstufungsspielen, und jedes Vierteljahr startet eine neue Saison."
+arena-none = "In dieser Saison steht noch niemand auf der Rangliste. Der erste Platz ist noch frei."
+arena-soon = "Ligen und Turniere kommen als Nächstes."
+arena-ladder = "Zur Rangliste"
+arena-tournaments = "Zu den Turnieren"
+
+honour-title = "Für das goldene Regal"
+honour-text = "Eine Kampagne gewinnen, eine Stadt mit 500 Siedlern bauen, einen Turm stürmen: Über Warpzone merkt sich die Engine, was du geschafft hast."
+honour-all = "Alle Erfolge"
+
+stall-title = "Karten aus mehr als 25 Jahren"
+stall-text = "Seit den Neunzigern machen Spieler Kampagnen, Kartenpakete und neue Bilder für diese Spiele. Wir zeigen dir, wo du sie findest, von wem sie sind und wie die Engine sie aufnimmt."
+stall-all = "Zum Kartenstand"
+stall-count = "{n} Orte mit mehr"
+
+lookout-title = "Was gibt es Neues?"
+lookout-text = "Eine neue Version erscheint, sobald etwas fertig ist, oft mehrmals in der Woche. Die Engine aktualisiert sich selbst."
+lookout-all = "Alle Versionen"
+lookout-more-one = "und noch etwas"
+lookout-more-other = "und {n} weitere Dinge"
+
+coast-title = "Alle an Bord"
+coast-text = "Kostenlos, ohne Konto, ohne Werbung. Herunterladen, starten, Spiele auswählen."
+
+play-title = "Probier es hier, direkt im Browser"
+play-text = "Ein kleines Spielzeug von uns: ein Wald, ein paar emsige Leute und Bretter, die gemacht werden wollen."
+play-go = "Spielen"
+
+# ---- Herunterladen
+dl-title = "Herunterladen"
+dl-lead = "Kostenlos, ohne Konto und ohne Werbung. Danach hält sich die Engine selbst aktuell; das kannst du abschalten."
+dl-none = "Die Liste der Dateien lässt sich gerade nicht lesen. Alle liegen auf GitHub:"
+dl-github = "Alle Versionen auf GitHub"
+dl-yours = "Für deinen Rechner"
+dl-files = "Alle Dateien"
+dl-file = "Datei"
+dl-size = "Größe"
+dl-check = "Prüfsumme (SHA-256)"
+dl-check-about = "Die Prüfsumme muss niemand ansehen. Sie ist für alle, die sichergehen wollen, dass eine Datei so angekommen ist, wie sie gemacht wurde."
+dl-copy = "Kopieren"
+dl-copied = "Kopiert"
+dl-steps = "So geht es"
+dl-kind-setup = "Windows, zum Installieren"
+dl-kind-windows = "Windows, ohne Installation"
+dl-kind-linux = "Linux und Steam Deck"
+dl-kind-macos = "macOS (Apple Silicon und Intel)"
+dl-kind-android = "Android (64-Bit-ARM)"
+dl-kind-portmaster = "Handhelds mit PortMaster (Versuch)"
+dl-kind-tool-windows = "Für Kartenbauer: ein Werkzeug fürs Terminal (Windows)"
+dl-kind-tool-linux = "Für Kartenbauer: ein Werkzeug fürs Terminal (Linux)"
+dl-kind-sums = "Prüfsummen aller Dateien"
+os-windows = "Windows"
+os-linux = "Linux"
+os-deck = "Steam Deck"
+os-macos = "macOS"
+os-android = "Android"
+os-portmaster = "PortMaster"
+steps-setup = """
+Starte die Datei und drücke **Installieren**. Administratorrechte braucht es nicht.
+Windows sagt, das Programm sei unbekannt: Das tut es bei jedem Programm ohne bezahltes Zertifikat. Wähle **Weitere Informationen**, dann **Trotzdem ausführen**.
+Das Setup sucht deine Spiele selbst. Es kann auch alles in einen einzigen Ordner legen, etwa für einen Stick, oder das Spiel nur starten.
+Entfernen kannst du es wie jedes andere Programm: Einstellungen → Apps. Deine Spielstände bleiben, wenn du willst."""
+steps-windows = """
+Entpacke die Datei in einen eigenen Ordner und starte `wusel-engine.exe`.
+Windows sagt, das Programm sei unbekannt: Das tut es bei jedem Programm ohne bezahltes Zertifikat. Wähle **Weitere Informationen**, dann **Trotzdem ausführen**.
+Die Engine sucht deine Spiele selbst. Fehlt eines, wähle seinen Ordner auf der Seite **Spiele und Erweiterungen**."""
+steps-linux = """
+Entpacke die Datei und starte `wusel-engine`. Es läuft aus jedem Ordner.
+Die Engine sucht deine Spiele selbst. Fehlt eines, wähle seinen Ordner auf der Seite **Spiele und Erweiterungen**."""
+steps-linux-setup = """
+Entpacke die Datei und starte `wusel-engine`. Es läuft aus jedem Ordner.
+Möchtest du es im Startmenü haben? Dann starte stattdessen einmal `wusel-engine-setup`. Administratorrechte braucht es nicht.
+Die Engine sucht deine Spiele selbst. Fehlt eines, wähle seinen Ordner auf der Seite **Spiele und Erweiterungen**."""
+steps-deck = """
+Entpacke die Datei im Desktop-Modus.
+Wähle in Steam **Spiele → Steam-fremdes Spiel zu meiner Bibliothek hinzufügen …** und nimm `wusel-engine`.
+Zurück im Gaming-Modus startet es im Vollbild und lässt sich mit den Tasten des Decks spielen."""
+steps-macos = """
+Öffne die Datei und verschiebe **Wusel Engine** in deine Programme.
+macOS sagt, es könne die App nicht prüfen, weil sie kein bezahltes Zertifikat hat. Klicke sie mit rechts an und wähle **Öffnen**. Wird das nicht angeboten: Systemeinstellungen → Datenschutz & Sicherheit → **Dennoch öffnen**.
+Kopiere die Ordner deiner Spiele von einem anderen Rechner nach `Games` in deinem Benutzerordner.
+macOS ist hier noch neu: Bitte [sag uns](https://github.com/wusel-engine/wusel-engine/issues), was nicht geht."""
+steps-android = """
+Öffne die Datei auf deinem Handy oder Tablet. Android fragt, ob dein Browser Apps installieren darf: Erlaube es für dieses eine Mal.
+Kopiere die Ordner deiner Spiele auf das Gerät, am besten in einen Ordner namens `WuselEngine`.
+Es braucht Android 8 oder neuer, 64 Bit und Vulkan: Fast jedes Gerät der letzten Jahre hat das."""
+steps-portmaster = """
+Entpacke die Datei in den Ordner `ports` deiner SD-Karte und kopiere deine Spiele nach `ports/wuselengine/gamedata`.
+Das ist ein Versuch: Auf Handhelds ohne Desktop, also auf den meisten, **läuft es noch nicht**."""
+dl-help = "Mehr zum Installieren, und Hilfe, wenn etwas nicht klappt: [das Handbuch](https://github.com/wusel-engine/wusel-engine/wiki) (englisch)"
+dl-warpzone = "Mit Warpzone"
+dl-warpzone-text = "Warpzone ist ein kostenloser Launcher und eine Plattform für Spiele. Es installiert dieselbe Engine, hält sie aktuell und bringt das Spielen im Internet mit: offene Räume, Freunde, die Rangliste, Erfolge und Spielstände, die mit dir umziehen. Launcher holen, **Wusel Engine** wählen, fertig."
+dl-warpzone-go = "Zu Warpzone"
+dl-own = "Du brauchst deine eigenen Spiele"
+dl-own-text = "Die Engine enthält nichts aus den Spielen. Du brauchst mindestens eines davon: die History Edition von Ubisoft, oder für II, III und IV auch die Ausgabe von GOG. Widelands ist frei, die Engine lädt es für dich."
+dl-own-links = "Hier gibt es sie. Das sind einfache Links, niemand bezahlt uns dafür:"
+dl-all = "Alle zusammen"
+dl-free = "kostenlos"
+dl-wl-note = "Ein Knopfdruck in der Engine genügt."
+
+# ---- Spiele
+gm-title = "Die Spiele"
+gm-lead = "Fünf Spiele, jedes mit seinen eigenen Regeln, Bildern, Klängen und seiner Oberfläche. Hier steht, was geht und was noch nicht."
+gm-works = "Was geht"
+gm-not = "Noch nicht"
+gm-tribes = "Völker"
+gm-get = "Wo du es bekommst"
+gm-look = "Bilder"
+gm-other = "Die anderen Spiele"
+gm-mix = "Die Spiele mischen"
+gm-mix-text = "Du brauchst die Dateien jedes Spiels, das mitmacht."
+gm-mix-lines = """
+**Völker aus II, III und IV auf einer Karte**: Jedes behält seine eigene Wirtschaft, seine Regeln und seine Oberfläche. Das Gleichgewicht zwischen den Spielen ist noch jung.
+**Gäste**: Wikinger, Maya, Trojaner und Römer aus IV als Völker in III, und Ägypter, Asiaten, Amazonen und Römer aus III als Völker in IV. Sie leben nach den Regeln des Spiels, das sie besuchen, mit eigenen Gebäuden, Getränken, Kriegsmaschinen und Zaubern.
+**Die Stämme von Widelands auf Karten von Die Siedler II**.
+**Ein Spiel mit den Bildern eines anderen**: I, II oder Widelands mit denen von III oder IV, III mit denen von IV, und mitten in der Partie wieder zurück.
+Hatte ein Spiel ein Gebäude nie, das so eine Mischung braucht, haben wir es gezeichnet."""
+gm-presets = "So nah am Original, wie du magst"
+
+s1-line = "Wo alles begann: Straßen, Flaggen und Ritter"
+s1-works = """
+Jede Welt nach ihrer Nummer, wie im Original
+Alle 30 Missionen und die Übungsspiele
+Computerspieler
+Die originale Oberfläche, und geteilter Bildschirm für zwei oder mehr
+Das gemächliche Tempo des Originals, oder ein flotteres"""
+s1-not = """
+Ein Karteneditor
+Völker aus Die Siedler II auf derselben Karte"""
+s1-tribes = "Ein Volk und viele Ritter"
+s2-line = "Straßen, Flaggen und die ganze weite Welt"
+s2-works = """
+Freie Spiele und alle Kampagnen, auch die von Spielern gemachten
+Krieg, Seefahrt und Handel
+Computerspieler, Zufallskarten und der Karteneditor
+Die originale Oberfläche
+Alle Neuerungen, die man aus Return to the Roots kennt, jede als eigene Einstellung"""
+s2-not = ""
+s2-tribes = "Römer, Wikinger, Nubier, Japaner; dazu die Babylonier aus Return to the Roots"
+s3-line = "Ohne Straßen, mit Magie"
+s3-works = """
+Freie Spiele und Missionen
+Alle vier Völker, und die aus Die Siedler IV als Gäste
+Magie, Schiffe und Kriegsmaschinen
+Computerspieler, Zufallskarten und der Karteneditor
+Die originale Oberfläche, und auf Wunsch das Balancing von monoSettlers"""
+s3-not = "Manche Einzelheiten unterscheiden sich noch vom Original. Wenn dir eine auffällt, sag uns Bescheid."
+s3-tribes = "Römer, Ägypter, Asiaten, Amazonen; als Gäste: Wikinger, Maya, Trojaner"
+s4-line = "Mit diesem Spiel hat die Engine angefangen"
+s4-works = """
+Alle Völker, alle Kampagnen und alle Erweiterungen
+Freie Spiele und Netzwerkspiele, Kartenskripte, Zufallskarten, der Karteneditor
+Das Dunkle Volk als Volk, das du selbst spielen kannst
+So viele Siedler, wie dein Land ernährt, und große Gruppen von Soldaten
+HD-Bilder, wenn du den HD-Patch hast"""
+s4-not = ""
+s4-tribes = "Römer, Wikinger, Maya, Trojaner, das Dunkle Volk; als Gäste: Ägypter, Asiaten, Amazonen"
+wl-line = "Das freie Spiel im Geist von Die Siedler II"
+wl-works = """
+Freie Spiele mit allen fünf Stämmen und allen Siegbedingungen
+Einführungen und Kampagnen
+Schiffe, Fähren, Expeditionen und Märkte
+Computerspieler, Klänge und Musik, die originale Oberfläche
+Die Spieldaten lädt ein Knopfdruck, direkt von der Seite des Projekts"""
+wl-not = """
+Seeschlachten
+Computerspieler, die Schiffe bauen
+Die Erweiterungen von Widelands"""
+wl-tribes = "Barbaren, Imperium, Atlanter, Friesen, Amazonen"
+
+# ---- Karten und mehr
+ct-title = "Karten, Kampagnen und Bilder"
+ct-lead = "Was Spieler in mehr als 25 Jahren gemacht haben. Hier geht es zu den Seiten der Macher: Wir geben ihre Werke nicht weiter. Lade sie dort, gib sie der Engine, wie sie sind, und sie weiß, was zu tun ist."
+ct-how = "So kommt es ins Spiel"
+ct-how-steps = """
+Öffne die Seite des Machers und lade die Datei. Lass sie gepackt: ZIP und 7z sind in Ordnung.
+Öffne in der Engine **Spiele und Erweiterungen** und zieh die Datei auf das Fenster, oder lass die Engine in deinen Downloads nachsehen.
+Karten und Missionen stehen dann neben denen des Spiels."""
+ct-all = "Alle"
+ct-game = "Spiel"
+ct-kind = "Art"
+ct-pictures = "Bilder"
+ct-maps = "Karten"
+ct-campaign = "Kampagnen"
+ct-add-ons = "Erweiterungen"
+ct-page = "Zur Seite des Machers"
+ct-one-press = "Ein Knopfdruck in der Engine lädt es"
+ct-licence = "Lizenz: {l}"
+ct-no-licence = "Keine Lizenz angegeben: Es gibt es nur auf der Seite des Machers"
+ct-missions-one = "eine Mission"
+ct-missions-other = "{n} Missionen"
+ct-unknown = "Macher unbekannt"
+ct-you = "Du hast etwas davon gemacht, und hier stimmt etwas nicht, oder du möchtest nicht genannt werden? [Sag uns Bescheid](https://github.com/wusel-engine/wusel-engine/issues), und wir ändern es."
+ct-none = "Davon gibt es für dieses Spiel noch nichts."
+
+# ---- Neues
+nw-title = "Neues"
+nw-lead = "Eine neue Version erscheint, sobald etwas fertig ist. Nach jeder Aktualisierung zeigt dir die Engine, was sich geändert hat."
+nw-none = "Die Liste der Versionen lässt sich gerade nicht lesen. Sie steht auch [auf GitHub](https://github.com/wusel-engine/wusel-engine/releases)."
+nw-version = "Version {v}"
+nw-english = "Diese Version ist nur auf Englisch beschrieben."
+nw-small = "Kleine Reparaturen."
+nw-feed = "Als Feed für deinen Reader"
+nw-files = "Dateien dieser Version"
+nw-older = "Älter"
+nw-newer = "Neuer"
+nw-newest = "die neueste"
+
+# ---- Rangliste
+ld-title = "Die Rangliste"
+ld-lead = "Ranglistenspiele über Warpzone, eins gegen eins. Je besser du spielst, desto höher steigst du."
+ld-season = "Saison {s}"
+ld-now = "jetzt"
+ld-seasons = "Saisons"
+ld-place = "Platz"
+ld-player = "Spieler"
+ld-rating = "Punkte"
+ld-games = "Spiele"
+ld-won = "Gewonnen"
+ld-none = "In dieser Saison steht noch niemand auf der Rangliste"
+ld-none-text = "Alle spielen zuerst fünf Partien, damit die Rangliste gerecht urteilen kann. Der erste Platz ist noch frei."
+ld-placing-one = "Eine Person ist auf dem Weg dorthin."
+ld-placing-other = "{n} Spieler sind auf dem Weg dorthin."
+ld-how = "So machst du mit"
+ld-how-steps = """
+Installiere die Engine über [Warpzone](https://warpzone.gg) und wähle einen Namen.
+Öffne in der Engine die Ranglistenspiele. Sie sucht dir jemanden, der ähnlich stark ist.
+Nach fünf Partien stehst du hier. Jede Partie zählt für die laufende Saison; jedes Vierteljahr beginnt eine neue."""
+ld-fair = "Die Regeln sind für beide gleich, und wer eine Partie verlässt, macht sie damit nicht ungeschehen."
+ld-top = "Ganz oben"
+ld-off = "Die Rangliste macht gerade Pause."
+
+# ---- Erfolge
+ac-title = "Erfolge"
+ac-lead = "Was sich die Engine merkt, wenn du über Warpzone spielst. Jeden davon kannst du in einem der Spiele verdienen."
+ac-rare = "{p} % der Spieler haben ihn"
+ac-few = "Den hat noch niemand"
+ac-hidden = "Ein Geheimnis"
+ac-hidden-text = "Du merkst es, wenn du ihn hast."
+ac-points = "{n} Punkte"
+ac-none = "Die Liste lässt sich gerade nicht lesen."
+ac-leaders = "Die besten Sammler"
+ac-players-one = "Gezählt bei einem Spieler."
+ac-players-other = "Gezählt bei {n} Spielern."
+ac-players-zero = "Noch hat niemand einen verdient. Wer heute über Warpzone spielt, kann der Erste sein."
+
+# ---- Spieler
+pl-title = "Spieler"
+pl-lead = "Rangliste und Erfolge eines Spielers, so wie Warpzone sie allen zeigt."
+pl-find = "Name eines Spielers"
+pl-go = "Nachsehen"
+pl-since = "Bei Warpzone seit dem {when}"
+pl-looking = "{name} wird gesucht …"
+pl-looking-text = "Warpzone wird gefragt. Diese Seite erneuert sich gleich von selbst."
+pl-unknown = "Niemand heißt {name}"
+pl-unknown-text = "Vielleicht schreibt sich der Name anders, oder er wurde geändert."
+pl-ratings = "Rangliste"
+pl-no-ratings = "Noch keine Ranglistenspiele."
+pl-placing = "noch in den Einstufungsspielen"
+pl-earned = "Verdient"
+pl-none = "Noch keine Erfolge."
+pl-of = "{a} von {b}"
+pl-replays = "Wiederholungen"
+
+# ---- Turniere
+tm-title = "Turniere"
+tm-lead = "Ein Abend, ein Turnierbaum, ein Sieger: So ist es gedacht."
+tm-soon = "Noch gibt es keine"
+tm-soon-text = "Turniere kommen als Nächstes, zusammen mit Ligen. Sobald das erste angekündigt ist, steht es hier: mit Turnierbaum, laufenden Partien und einem Weg zum Zuschauen."
+tm-soon-until = "Bis dahin: Die [Rangliste](/ladder) ist offen, und [offene Spiele](/watch) findest du jederzeit."
+tm-none = "Im Moment ist kein Turnier angekündigt."
+tm-upcoming = "Demnächst"
+tm-running = "Läuft gerade"
+tm-finished = "Beendet"
+tm-cancelled = "Abgesagt"
+tm-starts = "Beginnt {when}"
+tm-until = "Anmelden bis {when}"
+tm-sign-up = "Anmelden"
+tm-players = "{a} von {b} Spielern"
+tm-best-of = "Höchstens {n} Partien je Duell"
+tm-bracket = "Turnierbaum"
+tm-lower = "Zweite Chance"
+tm-winner = "Sieger"
+tm-second = "Zweiter"
+tm-third = "Dritter"
+tm-open = "offen"
+tm-live = "läuft gerade"
+tm-look = "Zuschauen"
+tm-hosts = "Ausgerichtet von {who}"
+tm-replay = "Wiederholung"
+tm-win = "gewonnen"
+
+# ---- Zuschauen
+wt-title = "Wer spielt gerade?"
+wt-lead = "Offene Spiele über Warpzone. Mach mit oder schau zu. Diese Seite erneuert sich von selbst."
+wt-join = "Mitspielen"
+wt-watch = "Zuschauen"
+wt-open = "Offene Spiele"
+wt-running = "Partien zum Zuschauen"
+wt-none = "Gerade hat niemand ein offenes Spiel"
+wt-none-text = "Mach selbst eins auf: Wähle in der Engine **Freies Spiel** und stelle **Offen für** auf **Warpzone**. Es erscheint sofort hier, und andere können mit einem Klick mitspielen."
+wt-watch-none = "Im Moment gibt es keine Partie zum Zuschauen."
+wt-map = "Karte"
+wt-players = "{a} von {b} Spielern"
+wt-seen-by-one = "eine Person schaut zu"
+wt-seen-by-other = "{n} schauen zu"
+wt-delay = "Um {s} Sekunden verzögert, damit niemand etwas verraten kann"
+wt-ranked = "Ranglistenspiel"
+wt-host = "geöffnet von {who}"
+wt-need = "Zum Mitspielen brauchst du die Engine aus dem Launcher von Warpzone und deine eigene Ausgabe des Spiels."
+wt-skill = "Gesucht"
+wt-with = "Mit"
+
+# ---- Wiederholungen
+rp-title = "Wiederholungen"
+rp-lead = "Ranglistenspiele können sich alle noch einmal ansehen. Von jedem Augenblick aus kannst du auch selbst weiterspielen."
+rp-none = "Noch gibt es keine"
+rp-none-text = "Sobald das erste Ranglistenspiel zu Ende ist, steht es hier."
+rp-how = "So siehst du dir eine an"
+rp-how-steps = """
+Lade die Datei und öffne sie mit der Engine, oder zieh sie auf ihr Fenster.
+Auf der Zeitleiste geht es vor und zurück. Marken zeigen, wo gekämpft wurde und Häuser fielen.
+**Ab hier weiterspielen** macht eine Partie daraus: allein oder mit Freunden."""
+rp-get = "Wiederholung laden"
+rp-length = "{n} Minuten"
+rp-version = "Version {v}"
+rp-against = "gegen"
+rp-gone = "Diese Wiederholung gibt es nicht (mehr)"
+rp-gone-text = "Spieler können ihre Wiederholungen löschen."
+
+# ---- Danke
+th-title = "Danke"
+th-lead = "Diese Engine steht auf jahrelanger Arbeit von Menschen, die diese Spiele lieben."
+th-code = "Ihr Quelltext lebt in unserem weiter"
+th-learned = "Wir haben von ihnen gelernt oder nutzen, was sie gemacht haben"
+th-everybody = "Und alle, die Karten, Kampagnen und Bilder machen"
+th-everybody-text = "Der [Kartenstand](/content) nennt sie und führt zu ihren Seiten. Wir geben ihre Werke nicht weiter: Du lädst sie bei ihnen."
+th-games = "Und Blue Byte, für die Spiele selbst"
+th-games-text = "Wenn du sie noch nicht hast: [Hier gibt es sie](/download)."
+th-forgot = "Haben wir dich vergessen, oder möchtest du anders genannt werden? [Sag uns Bescheid](https://github.com/wusel-engine/wusel-engine/issues)."
+th-rttr = "fast alles, was wir über Die Siedler II wissen und können"
+th-jsettlers = "dasselbe für Die Siedler III"
+th-mono = "Computerspieler mit eigenem Charakter für Die Siedler III und Ideen für die Zufallskarten"
+th-ts = "von Thomas Zeugner: hat uns die Dateien von Die Siedler IV geöffnet"
+th-widelands = "der Leser für seine Stämme, Welten und Karten; selbst ein wunderbares freies Spiel"
+th-freeserf = "hat der Welt gezeigt, wie das erste Die Siedler funktioniert"
+th-united = "hält Die Siedler III und IV mit Verbesserungen und einer Lobby am Leben"
+th-hd = "von WizzardMaker, Cydra und ihren Helfern: jeder Siedler, jedes Haus und jeder Baum in hoher Auflösung. Hast du ihn, zeichnet die Engine damit"
+th-wiki = "jahrelanges Zählen und Messen von Leuten, die es genau wissen wollten"
+th-portmaster = "bringt Spiele auf Handhelds"
+th-made = "Wie sie entsteht"
+th-made-text = "Wusel Engine wird von KI gebaut: Agenten, beauftragt und beaufsichtigt von einem Menschen, schreiben den Quelltext, prüfen ihn, testen ihn mit den Daten der Spiele und beantworten Fragen. Grundlage sind die Dateiformate, die Datendateien der Spiele, ihr beobachtetes Verhalten und die oben genannten offenen Projekte. Quelltext der Originale ist nicht darin."
+th-site = "Auch die Bilder dieser Seite sind unsere eigenen: Das Dorf entstand in Blender für das Hauptmenü der Engine. Die Schrift ist [Alegreya](https://github.com/huertatipografica/Alegreya) von Juan Pablo del Peral."
+
+# ---- Datenschutz
+pv-title = "Datenschutz"
+pv-lead = "Kurz und wahr."
+pv-lines = """
+**Keine Cookies.** Wählst du Tag oder Nacht von Hand, merkt sich dein Browser das für sich. Zu uns wird es nie geschickt.
+**Keine Verfolgung, keine Werbung, keine Besucherzählung.** Nichts auf diesen Seiten wird von anderen geladen.
+**Was der Server sieht**: wie jeder Webserver deine Adresse und welche Seite du aufrufst. Er antwortet mit der Seite und führt keine Liste der Adressen von Besuchern.
+**Namen auf der Rangliste, in Räumen und auf den Seiten der Spieler** kommen von Warpzone, das sie allen zeigt. Wer dort sein Konto umbenennt oder löscht, verschwindet hier innerhalb von Minuten.
+**Links** zu GitHub, Warpzone, Läden und Machern führen auf Seiten mit eigenen Regeln."""
+pv-play = "**Das kleine Spiel** merkt sich seinen Stand in deinem Browser, und nur dort."
+pv-game = "Was die Engine selbst verschickt (Aktualisierungen, Absturzberichte) und wie du das abschaltest, steht [im Handbuch](https://github.com/wusel-engine/wusel-engine/wiki/Privacy) (englisch)."
+pv-who = "Wer für diese Seite verantwortlich ist: [Impressum und Rechtliches](https://warpzone.gg/legal)"
+
+# ---- nicht gefunden
+nf-title = "Hier ist nur Wiese"
+nf-lead = "Diese Seite gibt es nicht, oder sie ist umgezogen."
+nf-home = "Zurück ins Dorf"

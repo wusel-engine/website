@@ -1,0 +1,488 @@
+# The texts of the site in English. English is the measure: every key here has to be in the other languages, too (the tests
+# say which are missing). In texts one may write **bold**, `code` and [links](/news) (own pages without the language) or
+# [links](https://…). {name} is filled in by the program. A text of several lines is a list, one line for each entry.
+
+# ---- everywhere
+months = "January February March April May June July August September October November December"
+date = "{d} {month} {y}"
+tagline = "The Settlers I to IV and Widelands in one free, open-source engine. For Windows, Linux, macOS and Android, with your own copies of the games."
+skip = "To the text"
+menu = "Menu"
+home = "First page"
+nav-games = "Games"
+nav-content = "Maps and more"
+nav-news = "News"
+nav-ladder = "Ladder"
+nav-achievements = "Achievements"
+nav-tournaments = "Tournaments"
+nav-watch = "Watch"
+nav-replays = "Replays"
+nav-play = "Try it here"
+nav-download = "Download"
+nav-players = "Players"
+language = "Language"
+daytime = "Day or night"
+more = "More"
+demo = "DEMO: all names and numbers on this page are made up"
+stale = "Warpzone does not answer at the moment. This is how it was on {when}."
+new-tab = "leads to another site"
+by = "by {who}"
+and-others = "and others"
+
+s1 = "The Settlers"
+s2 = "The Settlers II"
+s3 = "The Settlers III"
+s4 = "The Settlers IV"
+wl = "Widelands"
+
+# ---- the end of every page
+foot-project = "The project"
+foot-play = "Play"
+foot-know = "Good to know"
+foot-source = "Source code"
+foot-wiki = "Handbook (wiki)"
+foot-report = "Report a mistake"
+foot-warpzone = "Warpzone"
+foot-thanks = "Thank you"
+foot-privacy = "Privacy"
+foot-legal = "Imprint and legal"
+foot-feed = "News as a feed"
+foot-site = "This site's source code"
+foot-fan = "Wusel Engine is an independent project by fans. It is not affiliated with, endorsed by or connected to Ubisoft or Blue Byte. \"The Settlers\" is a trademark of Ubisoft Entertainment. The engine contains no data of the games: you need your own copies. Pictures of the games were taken from such copies."
+foot-free = "Free software under the GNU General Public License, version 3 or later."
+
+# ---- first page
+home-title = "Wusel Engine: The Settlers I to IV on today's computers and phones"
+home-claim = "The Settlers I to IV, at home on today's computers and phones"
+home-lead = "One engine for all four games, and for Widelands: each as you remember it, or freely mixed. Free and open source. All you need is your own copy."
+get-for = "Download for {os}"
+get-any = "Download"
+get-phone = "Get it for your computer"
+get-ios = "There is no version for iPhone and iPad. On a computer or an Android device you can start right away."
+get-others = "Windows, Linux, Steam Deck, macOS, Android"
+get-version = "Version {v}, {date}"
+news-new = "New"
+
+see-title = "Have a look"
+see-text = "It loads the maps, pictures, sounds and videos from your own copy of the game and plays them without the old program: in any size of window, on a big screen, a phone or a handheld, with mouse, fingers or a controller."
+see-more = "All pictures here were taken in the engine itself."
+shot-town = "The Settlers IV: a Roman town"
+shot-two-games = "One match, two games: Romans of The Settlers II against Mayans of The Settlers IV"
+shot-two-styles = "One town, two styles: The Settlers II in its own pictures, and with those of The Settlers IV"
+shot-settlers-3 = "The Settlers III with its own interface, at any resolution"
+shot-split-screen = "Four friends, one screen: everybody with a controller or mouse of their own"
+shot-hd = "The Settlers IV with the HD patch by WizzardMaker and Cydra, close up"
+shot-island = "An island seen from far away"
+shot-campaigns = "The campaigns of all your games in one place"
+shot-campaign = "A campaign and its missions"
+shot-map-editor = "One map editor for The Settlers II, III and IV"
+shot-sketch = "A rough sketch, and the map made from it"
+shot-settlers-1 = "The Settlers: a castle, and signs that show where there is room to build"
+shot-widelands = "Widelands: a town after forty minutes"
+shot-menu = "The main menu: a village in which every house is a part of the game"
+shot-mixed = "Tribes of several games on one map"
+
+games-title = "Five games under one roof"
+games-text = "Every game keeps its own rules, pictures, sounds and interface. If you own several of them, you can mix them, too: tribe against tribe across the games."
+games-all = "What works in which game"
+state-full = "complete"
+state-young = "playable, still young"
+state-good = "playable"
+
+preset-title = "As it was, or a little better"
+preset-text = "What the originals could not do is an option of its own. Three sets choose for you, and you can change every single one."
+preset-vanilla = "**Vanilla** plays as close to the original as possible."
+preset-plus = "**Vanilla+** feels the same, with obvious conveniences and repaired faults."
+preset-recommended = "**Recommended** goes a bit further, for example with replays and split screen, without changing how the game is played."
+preset-more = "The very first start asks which one you would like."
+
+maps-title = "Maps from your own hand"
+maps-text = "Draw a rough sketch of land, water and mountains, and it becomes a natural looking map with coasts, hills and woods. Or paint every hill yourself in the map editor and try it at once."
+maps-line = "**Random maps** for The Settlers I to IV: from small and cosy to 4096 × 4096 points"
+maps-line2 = "**One editor** for The Settlers II, III and IV that also checks whether a map is fair"
+maps-line3 = "**Repeat a map** side by side: a map for 4 becomes one for 16"
+
+lab-title = "Clever opponents"
+lab-text = "There are many computer players to choose from, and an editor to build one of your own. One that cheats always says so."
+lab-line = "**Production chains** show who makes what of what, always by the rules of your match"
+lab-line2 = "**Workshops that explain themselves**: how well they work, and why they stand still"
+lab-line3 = "**Your own numbers** for buildings and units, shared as a short text"
+
+inn-title = "Better together"
+inn-text = "On one screen, on your local network, straight from address to address, or over Warpzone. If somebody drops out, they come back into their own settlement. If the host leaves, somebody else takes over and the game goes on."
+inn-now = "Open now"
+inn-none = "Nobody has an open game at the moment. Open one yourself: it appears here at once."
+inn-all = "All open games"
+
+arena-title = "The arena"
+arena-text = "Ranked matches, one against one, over Warpzone. Everybody begins with five placement matches, and every quarter of a year a new season starts."
+arena-none = "Nobody stands on the ladder of this season yet. The first place is still free."
+arena-soon = "Leagues and tournaments come next."
+arena-ladder = "To the ladder"
+arena-tournaments = "To the tournaments"
+
+honour-title = "For the golden shelf"
+honour-text = "Win a campaign, build a town of 500 settlers, storm a tower: over Warpzone the engine remembers what you have done."
+honour-all = "All achievements"
+
+stall-title = "More than 25 years of maps"
+stall-text = "Players have made campaigns, map packs and new pictures for these games since the nineties. We show you where to find them, who made them, and how the engine takes them in."
+stall-all = "To the map stall"
+stall-count = "{n} places to find more"
+
+lookout-title = "What is new"
+lookout-text = "A new version comes out whenever something is ready, often several times a week. The engine updates itself."
+lookout-all = "All versions"
+lookout-more-one = "and one more thing"
+lookout-more-other = "and {n} more things"
+
+coast-title = "All aboard"
+coast-text = "Free, without an account, without advertising. Download it, start it, choose your games."
+
+play-title = "Try it here, right in the browser"
+play-text = "A little toy of our own: a wood, a few busy people, and boards to be made."
+play-go = "Play"
+
+# ---- download
+dl-title = "Download"
+dl-lead = "Free, without an account and without advertising. Afterwards the engine keeps itself up to date; you can switch that off."
+dl-none = "The list of files cannot be read at the moment. All of them are on GitHub:"
+dl-github = "All versions on GitHub"
+dl-yours = "For your computer"
+dl-files = "All files"
+dl-file = "File"
+dl-size = "Size"
+dl-check = "Checksum (SHA-256)"
+dl-check-about = "Nobody has to look at the checksum. It is there for people who want to make sure that a file arrived as it was made."
+dl-copy = "Copy"
+dl-copied = "Copied"
+dl-steps = "How it goes"
+dl-kind-setup = "Windows, with setup"
+dl-kind-windows = "Windows, without installing"
+dl-kind-linux = "Linux and Steam Deck"
+dl-kind-macos = "macOS (Apple Silicon and Intel)"
+dl-kind-android = "Android (64-bit ARM)"
+dl-kind-portmaster = "Handhelds with PortMaster (experimental)"
+dl-kind-tool-windows = "For makers of maps: a tool for the terminal (Windows)"
+dl-kind-tool-linux = "For makers of maps: a tool for the terminal (Linux)"
+dl-kind-sums = "Checksums of all files"
+os-windows = "Windows"
+os-linux = "Linux"
+os-deck = "Steam Deck"
+os-macos = "macOS"
+os-android = "Android"
+os-portmaster = "PortMaster"
+steps-setup = """
+Start the file and press **Install**. No administrator is needed.
+Windows says that the program is unknown: it does so with every program without a paid certificate. Choose **More info**, then **Run anyway**.
+The setup looks for your games by itself. It can also put everything into one folder, for a stick, or only start the game.
+To remove it: Settings → Apps, like any other program. Your savegames stay if you want."""
+steps-windows = """
+Unpack the file into a folder of your own and start `wusel-engine.exe`.
+Windows says that the program is unknown: it does so with every program without a paid certificate. Choose **More info**, then **Run anyway**.
+The engine looks for your games by itself. If it misses one, choose its folder on the page **Games and add-ons**."""
+steps-linux = """
+Unpack the file and start `wusel-engine`. It runs from any folder.
+The engine looks for your games by itself. If it misses one, choose its folder on the page **Games and add-ons**."""
+steps-linux-setup = """
+Unpack the file and start `wusel-engine`. It runs from any folder.
+Would you like it in your menu? Start `wusel-engine-setup` once instead. It needs no administrator.
+The engine looks for your games by itself. If it misses one, choose its folder on the page **Games and add-ons**."""
+steps-deck = """
+Unpack the file in Desktop Mode.
+In Steam choose **Games → Add a Non-Steam Game to My Library…** and pick `wusel-engine`.
+Back in Gaming Mode it starts in full screen and plays with the controls of the Deck."""
+steps-macos = """
+Open the file and move **Wusel Engine** into your Applications.
+macOS says that it cannot check the app, because it has no paid certificate. Right-click it and choose **Open**. If that is not offered: System Settings → Privacy & Security → **Open Anyway**.
+Copy the folders of your games from another computer into `Games` in your home folder.
+macOS is new here: please [tell us](https://github.com/wusel-engine/wusel-engine/issues) what does not work."""
+steps-android = """
+Open the file on your phone or tablet. Android asks whether your browser may install apps: allow it for this once.
+Copy the folders of your games to the device, best into a folder named `WuselEngine`.
+It needs Android 8 or newer, 64 bits and Vulkan: almost every device of the last years has them."""
+steps-portmaster = """
+Unpack the file into the folder `ports` of your SD card and copy your games into `ports/wuselengine/gamedata`.
+This is an experiment: on handhelds without a desktop, which are most of them, it **does not run yet**."""
+dl-help = "More about installing, and help if something goes wrong: [the handbook](https://github.com/wusel-engine/wusel-engine/wiki)"
+dl-warpzone = "With Warpzone"
+dl-warpzone-text = "Warpzone is a free launcher and platform for games. It installs the same engine, keeps it up to date and adds online play: open rooms, friends, the ladder, achievements and savegames that follow you. Get the launcher, choose **Wusel Engine**, done."
+dl-warpzone-go = "To Warpzone"
+dl-own = "You need your own games"
+dl-own-text = "The engine contains nothing of the games. You need at least one of them: the History Edition from Ubisoft, or the edition from GOG for II, III and IV. Widelands is free, and the engine loads it for you."
+dl-own-links = "Where to buy them. These are plain links, nobody pays us for them:"
+dl-all = "All together"
+dl-free = "free"
+dl-wl-note = "One press in the engine is enough"
+
+# ---- games
+gm-title = "The games"
+gm-lead = "Five games, each with its own rules, pictures, sounds and interface. Here is what works, and what does not yet."
+gm-works = "What works"
+gm-not = "Not yet"
+gm-tribes = "Tribes"
+gm-get = "Where to get it"
+gm-look = "Pictures"
+gm-other = "The other games"
+gm-mix = "Mixing the games"
+gm-mix-text = "You need the files of every game that takes part."
+gm-mix-lines = """
+**Tribes of II, III and IV on one map**: each keeps its own economy, rules and screen. The balance between the games is still young.
+**Guests**: the Vikings, Mayans, Trojans and Romans of IV as tribes of III, and the Egyptians, Asians, Amazons and Romans of III as tribes of IV. They live by the rules of the game they visit, with buildings, drinks, war machines and spells of their own.
+**The tribes of Widelands on maps of The Settlers II**.
+**One game with the pictures of another**: I, II or Widelands with those of III or IV, III with those of IV, and back again in the middle of a match.
+Where a game never had a building that such a mix needs, we have drawn one."""
+gm-presets = "As close to the original as you like"
+
+s1-line = "Where it all began: roads, flags and knights"
+s1-works = """
+Every world by its number, as in the original
+All 30 missions and the training games
+Computer players
+The original interface, and split screen for two or more
+The slow pace of the original, or a quicker one"""
+s1-not = """
+A map editor
+Tribes of The Settlers II on the same map"""
+s1-tribes = "One people, and many knights"
+s2-line = "Roads, flags and the whole wide world"
+s2-works = """
+Free games and all campaigns, also those made by players
+War, seafaring and trade
+Computer players, random maps and the map editor
+The original interface
+All the additions players know from Return to the Roots, each as an option"""
+s2-not = ""
+s2-tribes = "Romans, Vikings, Nubians, Japanese; and the Babylonians of Return to the Roots"
+s3-line = "Without roads, with magic"
+s3-works = """
+Free games and missions
+All four tribes, and those of The Settlers IV as guests
+Magic, ships and machines of war
+Computer players, random maps and the map editor
+The original interface, and the balancing of monoSettlers if you like"""
+s3-not = "Some details still differ from the original. If you find one, tell us."
+s3-tribes = "Romans, Egyptians, Asians, Amazons; as guests: Vikings, Mayans, Trojans"
+s4-line = "The one this engine began with"
+s4-works = """
+All tribes, all campaigns and all add-ons
+Free games and network games, map scripts, random maps, the map editor
+The Dark Tribe as a tribe you can play
+As many settlers as your land feeds, and big groups of soldiers
+HD pictures, if you have the HD patch"""
+s4-not = ""
+s4-tribes = "Romans, Vikings, Mayans, Trojans, the Dark Tribe; as guests: Egyptians, Asians, Amazons"
+wl-line = "The free game in the spirit of The Settlers II"
+wl-works = """
+Free games with all five tribes and every way to win
+Tutorials and campaigns
+Ships, ferries, expeditions and markets
+Computer players, sounds and music, the original interface
+Its game data is loaded with one press, straight from the project's page"""
+wl-not = """
+Battles at sea
+Computer players that build ships
+The add-ons of Widelands"""
+wl-tribes = "Barbarians, Empire, Atlanteans, Frisians, Amazons"
+
+# ---- content
+ct-title = "Maps, campaigns and pictures"
+ct-lead = "What players have made in more than 25 years. These are the pages of the makers: we do not pass on their work. Load it there, hand it over to the engine as it is, and it knows what to do."
+ct-how = "How to get it into the game"
+ct-how-steps = """
+Open the maker's page and load the file. Leave it packed: ZIP and 7z are fine.
+In the engine, open **Games and add-ons** and drop the file on the window, or let it look in your downloads.
+Maps and missions then stand beside those of the game."""
+ct-all = "All"
+ct-game = "Game"
+ct-kind = "Kind"
+ct-pictures = "Pictures"
+ct-maps = "Maps"
+ct-campaign = "Campaigns"
+ct-add-ons = "Add-ons"
+ct-page = "To the maker's page"
+ct-one-press = "One press in the engine loads it"
+ct-licence = "Licence: {l}"
+ct-no-licence = "No licence stated: the maker's page is the only source"
+ct-missions-one = "one mission"
+ct-missions-other = "{n} missions"
+ct-unknown = "Maker unknown"
+ct-you = "You are one of the makers and something is wrong, or you would rather not be listed? [Tell us](https://github.com/wusel-engine/wusel-engine/issues), and we change it."
+ct-none = "Nothing of this kind for this game yet."
+
+# ---- news
+nw-title = "News"
+nw-lead = "A new version comes out whenever something is ready. The engine shows you what changed after each update."
+nw-none = "The list of versions cannot be read at the moment. It is also [on GitHub](https://github.com/wusel-engine/wusel-engine/releases)."
+nw-version = "Version {v}"
+nw-english = "This one is only described in English."
+nw-small = "Small repairs."
+nw-feed = "As a feed for your reader"
+nw-files = "Files of this version"
+nw-older = "Older"
+nw-newer = "Newer"
+nw-newest = "the newest"
+
+# ---- ladder
+ld-title = "The ladder"
+ld-lead = "Ranked matches over Warpzone, one against one. The better you play, the higher you climb."
+ld-season = "Season {s}"
+ld-now = "now"
+ld-seasons = "Seasons"
+ld-place = "Place"
+ld-player = "Player"
+ld-rating = "Points"
+ld-games = "Matches"
+ld-won = "Won"
+ld-none = "Nobody stands on the ladder of this season yet"
+ld-none-text = "Everybody plays five matches first, so that the ladder can judge fairly. The first place is still free."
+ld-placing-one = "One player is on the way there."
+ld-placing-other = "{n} players are on the way there."
+ld-how = "How to take part"
+ld-how-steps = """
+Install the engine through [Warpzone](https://warpzone.gg) and choose a name.
+In the engine, open the ranked matches. It finds somebody of your strength.
+After five matches you stand here. A match counts for the current season; every quarter of a year a new one begins."""
+ld-fair = "The rules are the same for both, and an unfinished match cannot be undone by leaving it."
+ld-top = "At the top"
+ld-off = "The ladder has a rest at the moment."
+
+# ---- achievements
+ac-title = "Achievements"
+ac-lead = "What the engine remembers, if you play over Warpzone. Each of them can be earned in one of the games."
+ac-rare = "{p} % of the players have it"
+ac-few = "Nobody has it yet"
+ac-hidden = "A secret"
+ac-hidden-text = "You will know when you have it."
+ac-points = "{n} points"
+ac-none = "The list cannot be read at the moment."
+ac-leaders = "The best collectors"
+ac-players-one = "Counted among one player."
+ac-players-other = "Counted among {n} players."
+ac-players-zero = "Nobody has earned one yet. Whoever plays over Warpzone today can be the first."
+
+# ---- players
+pl-title = "Players"
+pl-lead = "The ladder and the achievements of a player, as Warpzone shows them to everybody."
+pl-find = "Name of a player"
+pl-go = "Look up"
+pl-since = "At Warpzone since {when}"
+pl-looking = "Looking for {name} …"
+pl-looking-text = "Warpzone is being asked. This page renews itself in a moment."
+pl-unknown = "Nobody is called {name}"
+pl-unknown-text = "Perhaps the name is spelled differently, or its owner has changed it."
+pl-ratings = "Ladder"
+pl-no-ratings = "No ranked matches yet."
+pl-placing = "still in the placement matches"
+pl-earned = "Earned"
+pl-none = "No achievements yet."
+pl-of = "{a} of {b}"
+pl-replays = "Replays"
+
+# ---- tournaments
+tm-title = "Tournaments"
+tm-lead = "One evening, one bracket, one winner: that is the plan."
+tm-soon = "There are none yet"
+tm-soon-text = "Tournaments come next, together with leagues. As soon as the first one is announced, it stands here: with its bracket, the running matches, and a way to look on."
+tm-soon-until = "Until then: the [ladder](/ladder) is open, and [open games](/watch) can be found any time."
+tm-none = "No tournament is announced at the moment."
+tm-upcoming = "Soon"
+tm-running = "Running"
+tm-finished = "Finished"
+tm-cancelled = "Cancelled"
+tm-starts = "Begins {when}"
+tm-until = "Sign up until {when}"
+tm-sign-up = "Sign up"
+tm-players = "{a} of {b} players"
+tm-best-of = "Best of {n}"
+tm-bracket = "Bracket"
+tm-lower = "Second chance"
+tm-winner = "Winner"
+tm-second = "Second"
+tm-third = "Third"
+tm-open = "open"
+tm-live = "running now"
+tm-look = "Look on"
+tm-hosts = "Held by {who}"
+tm-replay = "Replay"
+tm-win = "won"
+
+# ---- watch
+wt-title = "Who plays now?"
+wt-lead = "Open games over Warpzone. Join one, or look on. This page renews itself."
+wt-join = "Join"
+wt-watch = "Look on"
+wt-open = "Open games"
+wt-running = "Matches to look on at"
+wt-none = "Nobody has an open game at the moment"
+wt-none-text = "Open one yourself: in the engine choose **Free play** and set **Open to** to **Warpzone**. It appears here at once, and others can join with one click."
+wt-watch-none = "No match can be watched at the moment."
+wt-map = "Map"
+wt-players = "{a} of {b} players"
+wt-seen-by-one = "one looks on"
+wt-seen-by-other = "{n} look on"
+wt-delay = "Shown {s} seconds later, so that nobody can be told"
+wt-ranked = "ranked"
+wt-host = "opened by {who}"
+wt-need = "To join you need the engine from the Warpzone launcher and your own copy of the game."
+wt-skill = "Looking for"
+wt-with = "With"
+
+# ---- replays
+rp-title = "Replays"
+rp-lead = "Ranked matches can be watched again by everybody. From any moment you can also play on yourself."
+rp-none = "There are none yet"
+rp-none-text = "As soon as the first ranked match is over, it stands here."
+rp-how = "How to watch one"
+rp-how-steps = """
+Load the file and open it with the engine, or drop it on its window.
+Go forwards and backwards on the line of time. Marks show where people fought and lost houses.
+**Play on from here** makes a match of it: alone, or with friends."""
+rp-get = "Load the replay"
+rp-length = "{n} minutes"
+rp-version = "Version {v}"
+rp-against = "against"
+rp-gone = "This replay is not there (any more)"
+rp-gone-text = "Players may delete their replays."
+
+# ---- thanks
+th-title = "Thank you"
+th-lead = "This engine stands on years of work by people who love these games."
+th-code = "Their code lives on in ours"
+th-learned = "We learned from them, or work with what they made"
+th-everybody = "And everybody who makes maps, campaigns and graphics"
+th-everybody-text = "The [map stall](/content) names them and leads to their pages. We do not pass on their work: you load it from them."
+th-games = "And Blue Byte, for the games themselves"
+th-games-text = "If you do not own them yet, [buy them](/download)."
+th-forgot = "Did we forget you, or would you like to be named differently? [Tell us](https://github.com/wusel-engine/wusel-engine/issues)."
+th-rttr = "nearly all we know and do about The Settlers II"
+th-jsettlers = "the same for The Settlers III"
+th-mono = "computer players with characters of their own for The Settlers III, and ideas for the map generator"
+th-ts = "by Thomas Zeugner: it opened the files of The Settlers IV for us"
+th-widelands = "the reader for its tribes, worlds and maps; a wonderful free game of its own"
+th-freeserf = "taught the world how the first Settlers works"
+th-united = "keeps The Settlers III and IV alive with fixes and a lobby"
+th-hd = "by WizzardMaker, Cydra and their helpers: every settler, house and tree in high resolution. If you have it, the engine draws it"
+th-wiki = "years of counting and timing by people who wanted to know exactly"
+th-portmaster = "brings games to handhelds"
+th-made = "How it is made"
+th-made-text = "Wusel Engine is led by AI: agents, sent and supervised by a human maintainer, write the code, review it, test it against the games' own data and answer questions. The engine is written from the file formats, the games' own data files, their observed behaviour and the open projects named above. It contains no code of the original games."
+th-site = "The pictures of this site are our own, too: the village was built in Blender for the engine's main menu. The letters are [Alegreya](https://github.com/huertatipografica/Alegreya) by Juan Pablo del Peral."
+
+# ---- privacy
+pv-title = "Privacy"
+pv-lead = "Short and true."
+pv-lines = """
+**No cookies.** If you choose day or night by hand, your browser remembers that choice for itself. It is never sent to us.
+**No tracking, no advertising, no counting of visitors.** Nothing on these pages is loaded from anybody else.
+**What the server sees**: like every web server, your address and which page you asked for. It answers with the page and keeps no list of visitors' addresses.
+**Names on the ladder, in rooms and on the pages of players** come from Warpzone, which shows them to everybody. Whoever renames or deletes their account there disappears here within minutes.
+**Links** to GitHub, Warpzone, shops and makers lead to pages with rules of their own."""
+pv-play = "**The little game** remembers its state in your browser, and only there."
+pv-game = "What the engine itself sends (updates, crash reports) and how to switch that off is [in the handbook](https://github.com/wusel-engine/wusel-engine/wiki/Privacy)."
+pv-who = "Who is responsible for this site: [imprint and legal](https://warpzone.gg/legal)"
+
+# ---- not found
+nf-title = "Nothing here but meadow"
+nf-lead = "This page does not exist, or it has moved."
+nf-home = "Back to the village"

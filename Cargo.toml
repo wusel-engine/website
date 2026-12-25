@@ -12,7 +12,7 @@ publish = false
 [dependencies]
 brotli = { version = "8", default-features = false, features = ["std"] }
 hyper = { version = "1", features = ["http1", "server"] }
-hyper-util = { version = "0.1", features = ["tokio"] }
+hyper-util = { version = "0.1", features = ["tokio", "server", "server-graceful", "http1"] }
 http-body-util = "0.1"
 maud = "0.27"
 serde = { version = "1", features = ["derive"] }

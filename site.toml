@@ -9,8 +9,8 @@ warpzone = "https://warpzone.gg"
 github = "wusel-engine/wusel-engine"
 game = "wusel-engine"
 
-# Parts that are switched off: ladder, achievements, tournaments, watch, replays, players
-off = []
+# Parts that are switched off: ladder, achievements, tournaments, watch, replays, players, play (the little game)
+off = ["play"]
 
 # A line above every page, for example when something is broken. Empty: nothing. English is taken where a language is missing.
 [notice]

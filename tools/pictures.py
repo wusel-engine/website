@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageChops, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW, OUT = ROOT / "work/raw", ROOT / "assets"
@@ -139,6 +139,19 @@ def edge(w, h, soft=.2, seed=3):
     return t * t * (3 - 2 * t)
 
 
+def whole(im, alpha):
+    """Houses, people and trees that stand near the rim, but not in it, do not fade away with the grass."""
+    a = arr(im.convert("RGB").filter(ImageFilter.GaussianBlur(1.2)))
+    thing = (a[..., 0] > a[..., 1] * .93) | (a.mean(-1) < .2)
+    k = 4
+    small = Image.fromarray((thing * 255).astype(np.uint8)).resize((im.width // k, im.height // k), Image.BOX).point(lambda v: 255 if v > 110 else 0)
+    small = ImageOps.expand(small, 1, 255)
+    ImageDraw.floodfill(small, (0, 0), 0)                 # what touches the rim is cut off there and has to fade
+    small = small.crop((1, 1, small.width - 1, small.height - 1)).filter(ImageFilter.MaxFilter(3))
+    keep = arr(small.resize(im.size, Image.BICUBIC).filter(ImageFilter.GaussianBlur(2)))
+    return np.maximum(alpha, keep)
+
+
 def onto(im, mean, alpha):
     """The meadow of a picture as green as the one that repeats."""
     a = arr(im.convert("RGB"))
@@ -163,6 +176,7 @@ def houses(only=HOUSES):
         im = calm(Image.open(RAW / f"{n}.png"), .4)
         alpha = edge(*im.size)
         day = onto(im, mean, alpha)
+        alpha = whole(im, alpha)
         lamps = RAW / f"{n}-lamps.png"
         dark = night(day, Image.open(lamps) if lamps.exists() else None)
         for t, p in (("day", day), ("night", dark)):
@@ -262,9 +276,12 @@ def signs():
     a = np.asarray(frame).copy()
     a[56:-56, 56:-56, 3] = 0
     save(Image.fromarray(a), "sign-panel.webp", 84)
-    paper = nine(sign("sheet"), 70, 420)
-    save(paper, "sign-sheet.webp", 80)
-    paper = np.asarray(paper).copy()
+    paper = np.asarray(nine(sign("sheet"), 70, 420)).copy()     # the rim of the sheet; the paper itself repeats behind it
+    h, w = paper.shape[:2]
+    y, x = np.mgrid[0:h, 0:w]
+    d = np.minimum(np.minimum(x, w - 1 - x), np.minimum(y, h - 1 - y))
+    paper[..., 3] = (paper[..., 3] * np.clip((74 - d) / 26, 0, 1)).astype(np.uint8)
+    save(Image.fromarray(paper), "sign-sheet.webp", 80)
     paper[..., :3] = (paper[..., :3] * (.215, .19, .185)).astype(np.uint8)
     save(Image.fromarray(paper), "sign-sheet-night.webp", 80)
     for n in ("big-red", "big", "small-dark", "slip", "seal"):
@@ -301,11 +318,14 @@ def walkers():
                 strip.paste(c.crop((x0, y0, x1, y1)), (i * w, k * h))
         save(strip, f"walk-{n}.webp", 74, alpha_quality=70)
         css[n] = dict(w=w // 2, h=h // 2, x=round((of["foot"][0] * C - x0) / 2, 1), y=round((of["foot"][1] * D - y0) / 2, 1))
-    print(json.dumps(css))
+    (ROOT / "data/walkers.json").write_text(json.dumps(css) + "\n")
 
 
 def shots():
-    for f in sorted((MEDIA / "screenshots").glob("*.jpg")):
+    # work/extra: pictures of our own that are not on the branch, taken with the engine (`--shot`, WUSEL_NAME=Anna)
+    for f in sorted((MEDIA / "screenshots").glob("*.jpg")) + sorted((ROOT / "work/extra").glob("*.jpg")):
+        if len(sys.argv) > 2 and f.stem not in sys.argv:
+            continue
         im = Image.open(f).convert("RGB")
         for w in (560, 1100, 1600):
             if w <= im.width:
@@ -317,9 +337,15 @@ def marks():
     icon = Image.open(brand / "icon.png").convert("RGBA")
     for s in (32, 180, 192, 512):
         save(icon.resize((s, s), Image.LANCZOS) if s > 32 else Image.open(ENGINE / "packaging/icon-256.png").convert("RGBA").resize((32, 32), Image.LANCZOS), f"icon-{s}.png")
+    save(icon.resize((96, 96), Image.LANCZOS), "icon-96.webp", 88)
     save(Image.open(brand / "social.jpg").convert("RGB"), "social.jpg", 84)
     for n in ("windows", "linux", "macos", "android", "portmaster", "warpzone"):   # the golden signs of the download buttons
-        save(Image.open(brand / f"get-{n}.webp").convert("RGBA").crop((22, 22, 154, 154)), f"way-{n}.webp", 86)
+        a = np.asarray(Image.open(brand / f"get-{n}.webp").convert("RGBA").crop((22, 22, 154, 154)), np.float32).copy()
+        red = np.clip(((a[..., 0] - a[..., 1]) / np.maximum(a[..., 0], 1) - .5) / .14, 0, 1) * np.clip((a[..., 0] - 72) / 50, 0, 1)
+        a[..., 3] *= 1 - red                              # without the red wood behind it
+        a[:6] = a[-6:] = 0
+        a[:, :6] = a[:, -6:] = 0
+        save(Image.fromarray(a.astype(np.uint8)), f"way-{n}.webp", 86)
     for f in sorted(brand.glob("emblem-*.webp")):
         save(Image.open(f).convert("RGBA"), f.name, 84)
     for f in sorted((ENGINE / "packaging/warpzone/achievements").glob("*.png")):
@@ -351,6 +377,6 @@ if __name__ == "__main__":
     for p in sys.argv[1:] or ALL:
         if p in ALL:
             ALL[p]()
-        else:
+        elif p in HOUSES:
             houses([p])
     print(f"together {total / 1048576:.2f} MB")

@@ -86,6 +86,7 @@ enum Answer {
 
 impl Web {
     fn new() -> Web {
+        #[allow(deprecated)] // (it wants the larger library for keys that are safe from quantum computers; there is nothing secret here)
         let _ = rustls::crypto::ring::default_provider().install_default();
         let tls = ureq::tls::TlsConfig::builder().provider(ureq::tls::TlsProvider::Rustls).build();
         let agent = ureq::Agent::config_builder()
