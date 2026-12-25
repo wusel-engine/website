@@ -372,12 +372,12 @@ pub fn red(href: &str, way: Option<&str>, text: &str, under: &str) -> Markup {
 }
 
 /// The inside of a house: every page but the first begins in one. On both sides of it the house goes on: the same room turned
-/// round. Three of them fill every window (`--h` in the stylesheet).
+/// round, without anybody in it. Three of them fill every window (`--h` in the stylesheet).
 pub fn room(house: &str, title: &str, lead: &Markup, rest: &Markup) -> Markup {
     html! {
         div.room {
-            div.bays { @for turned in ["turned", "", "turned"] {
-                (scene(&format!("room-{house}-wide"), if turned.is_empty() { "wide" } else { "wide turned" }, "(min-width: 1524px) max(1216px, 50vw), 80vw", ""))
+            div.bays { @for (which, class) in [("bay", "wide turned"), ("wide", "wide"), ("bay", "wide turned")] {
+                (scene(&format!("room-{house}-{which}"), class, "(min-width: 1524px) max(1216px, 50vw), 80vw", ""))
             } }
             (scene(&format!("room-{house}-phone"), "phone", "100vw", ""))
             div.wall {

@@ -45,8 +45,8 @@ All pictures are the project's own (Blender, `art/`), made from the scripts of t
 - [x] First page, download, news, games; pictures of them
 - [x] All pages, six languages, made-up data, tests
 - [x] Container, updater, workflows, `AGENTS.md`, `NEEDS.md`
-- [ ] First push, server, online, looked at from outside
-- [ ] One good and one bad release on purpose: the good one comes, the bad one is refused and `/version` says why
+- [x] First push, server, online, looked at from outside
+- [x] One good and one bad release on purpose (25 December 2026): the good ones came, the bad one was refused, nobody saw it
 - [x] `/play`: the little game
 - [ ] Ranked matches: take `soon` out of `site.toml` with the release that has them; tournaments in the form of `kit-cup`
 - [ ] Polish: as somebody who knows nothing, as somebody who plays, on a phone
