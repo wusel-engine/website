@@ -5,7 +5,7 @@
 use maud::{Markup, html};
 
 use super::*;
-use crate::data::{Achievement, Match, Replay, Room, Side, Standing, Standings, Tournament, said, valid_name};
+use crate::data::{Achievement, Match, Replay, Room, Round, Side, Standing, Standings, Tournament, said, valid_name};
 
 fn found(title: impl Into<String>, about: impl Into<String>, body: Markup) -> Page {
     Page { status: 200, head: Head { title: title.into(), about: about.into(), hidden: false }, body }
@@ -89,7 +89,7 @@ fn standings_of(c: &Ctx, t: &Standings) -> Markup {
 fn rank(c: &Ctx, s: &Standing) -> Markup {
     html! {
         tr class=(format!("r{}", s.rank.min(4))) {
-            td.num.place { span { (s.rank) } }
+            td.num.rank { span { (s.rank) } }
             th scope="row" { (who(c, &s.username)) }
             td.num { b { (words::number(c.l, s.rating.max(0) as u64)) } }
             td.num { (s.games) }
@@ -130,7 +130,7 @@ pub fn achievements(c: &Ctx) -> Page {
             @if !c.data.leaders.is_empty() {
                 (sheet("leaders", c.t("ac-leaders"), &html! {
                     table.ranks { tbody { @for l in &c.data.leaders { tr class=(format!("r{}", l.rank.min(4))) {
-                        td.num.place { span { (l.rank) } } th scope="row" { (who(c, &l.username)) } td.num { b { (c.f("ac-points", &[("n", &words::number(c.l, l.points))])) } } td.num { (l.earned) }
+                        td.num.rank { span { (l.rank) } } th scope="row" { (who(c, &l.username)) } td.num { b { (c.f("ac-points", &[("n", &words::number(c.l, l.points))])) } } td.num { (l.earned) }
                     } } } }
                 }))
             }
@@ -300,19 +300,34 @@ pub fn tournament_body(c: &Ctx, t: &Tournament) -> Markup {
     let row = |side: &str| t.rounds.iter().filter(|r| r.side == side).collect::<Vec<_>>();
     let (upper, lower) = (t.rounds.iter().filter(|r| r.side != "lower").collect::<Vec<_>>(), row("lower"));
     html! {
-        @if !t.podium.is_empty() { ol.podium.big { @for (n, k) in t.podium.iter().zip(["tm-winner", "tm-second", "tm-third"]) { li { small { (c.t(k)) } (who(c, n)) } } } }
+        @if !t.podium.is_empty() { section.sheet { ol.podium.big { @for (n, k) in t.podium.iter().zip(["tm-winner", "tm-second", "tm-third"]) { li { small { (c.t(k)) } (who(c, n)) } } } } }
         @for (title, rounds) in [("tm-bracket", upper), ("tm-lower", lower)] { @if !rounds.is_empty() {
             section.sheet.bracket {
                 h2 { (c.t(title)) }
-                @if rounds.len() > 1 { nav.rounds aria-label=(c.t(title)) { @for (i, r) in rounds.iter().enumerate() { a href=(format!("#{title}-{i}")) { (r.name) } } } }
+                @if rounds.len() > 1 { nav.rounds aria-label=(c.t(title)) { @for (i, r) in rounds.iter().enumerate() { a href=(format!("#{title}-{i}")) { (round_name(c, r)) } } } }
                 div.tree tabindex="0" { @for (i, r) in rounds.iter().enumerate() {
                     section.round id=(format!("{title}-{i}")) {
-                        h3 { (r.name) }
+                        h3 { (round_name(c, r)) }
                         ul { @for m in &r.matches { li { (duel(c, m)) } } }
                     }
                 } }
             }
         } }
+    }
+}
+
+/// Warpzone names the rounds in English, or as whoever holds the tournament wants it. The usual names we know in all languages.
+fn round_name(c: &Ctx, r: &Round) -> String {
+    let n = r.name.trim().to_ascii_lowercase().replace('-', " ");
+    let number = n.rsplit(' ').next().filter(|x| x.parse::<u32>().is_ok()).unwrap_or("");
+    match n.trim_end_matches('s').trim_end_matches(number).trim_end() {
+        "final" => c.t("tm-r-final").into(),
+        "grand final" => c.t("tm-r-grand").into(),
+        "semi final" | "semifinal" => c.t("tm-r-semi").into(),
+        "quarter final" | "quarterfinal" => c.t("tm-r-quarter").into(),
+        "round of" | "last" if !number.is_empty() => c.f("tm-r-last", &[("n", number)]),
+        "round" if !number.is_empty() => c.f("tm-r-n", &[("n", number)]),
+        _ => r.name.clone(),
     }
 }
 

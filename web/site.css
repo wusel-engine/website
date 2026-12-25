@@ -33,7 +33,7 @@
 
 *,::before,::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:5rem;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;font:500 1.1875rem/1.5 var(--text);color:var(--ink);background:var(--grass) var(--meadow) 50% 0/512px;overflow-x:clip}
+body{margin:0;font:500 1.1875rem/1.5 var(--text);color:var(--ink);background:var(--grass) var(--meadow) 50% 0/512px;overflow-x:clip;word-spacing:.05em}
 img{display:block;max-width:100%;height:auto}
 h1,h2,h3,p,ul,ol,figure,table,fieldset{margin:0;padding:0;border:0}
 h1,h2,h3{line-height:1.15;text-wrap:balance}
@@ -191,8 +191,9 @@ code{font:.85em/1.4 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;ove
 .podium li:nth-child(2)::before{background:#d3d9de}
 .podium li:nth-child(3)::before{background:#cf8a55}
 .podium small{font-weight:500}
-.podium.big{grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));margin:0 1rem 1rem;color:var(--cream);text-shadow:0 1px 3px #000}
-.podium.big .who{color:inherit}
+.podium.big{grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.8rem}
+.podium.big li{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:.2rem;line-height:1.25}
+.podium.big li::before{grid-row:1/3;font-size:1.25rem}
 .podium.big small{display:block}
 .aboard,.clearing{position:relative;z-index:2;text-align:center;padding:3rem 1rem 0;max-width:60rem;margin:0 auto}
 .aboard p,.clearing p{color:#fff;font-weight:800;text-shadow:0 1px 3px #000,0 0 12px #000a;margin:.4rem 0}
@@ -297,12 +298,13 @@ figcaption{padding-top:.35rem;font-weight:800;line-height:1.3}
 
 /* ---- ladder, achievements, players ---- */
 .ranks{font-size:1.125rem}
-.ranks .place span{display:inline-grid;place-items:center;min-width:2em;height:2em}
-.ranks .r1 .place span{background:#f9bd3a;color:#231204;border-radius:50%;font-weight:800}
-.ranks .r2 .place span{background:#d3d9de;color:#231204;border-radius:50%;font-weight:800}
-.ranks .r3 .place span{background:#cf8a55;color:#231204;border-radius:50%;font-weight:800}
+.ranks .rank span{display:inline-grid;place-items:center;min-width:2em;height:2em}
+.ranks .r1 .rank span{background:#f9bd3a;color:#231204;border-radius:50%;font-weight:800}
+.ranks .r2 .rank span{background:#d3d9de;color:#231204;border-radius:50%;font-weight:800}
+.ranks .r3 .rank span{background:#cf8a55;color:#231204;border-radius:50%;font-weight:800}
 .ranks td,.ranks th{vertical-align:middle}
 .ranks th{overflow-wrap:anywhere}
+@media (max-width:559.98px){.ranks td,.ranks th{padding-inline:.25rem}.ranks td small{display:none}.ranks{font-size:1.0625rem}}
 .who{font-weight:800}
 .empty{text-align:center;padding:1.2rem .5rem}
 .empty h3{font:1.7rem/1.15 var(--title)}
@@ -326,7 +328,7 @@ figcaption{padding-top:.35rem;font-weight:800;line-height:1.3}
 .on .names li+li{margin:0}
 .names a{font-weight:800}
 .tree{display:flex;gap:2.2rem;overflow-x:auto;padding:.2rem .2rem 1rem;scroll-snap-type:x proximity;scroll-behavior:smooth}
-.round{flex:0 0 15.5rem;display:flex;flex-direction:column;scroll-snap-align:start}
+.round{flex:1 0 12.5rem;max-width:17rem;display:flex;flex-direction:column;scroll-snap-align:start}
 .round h3{padding-bottom:.4rem}
 .round ul{list-style:none;flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:.8rem}
 .round li{position:relative}
@@ -341,7 +343,7 @@ figcaption{padding-top:.35rem;font-weight:800;line-height:1.3}
 .side .open{color:var(--quiet)}
 .duel .small{padding:.2rem .7rem .4rem}
 .rounds{display:none}
-@media (max-width:699.98px){.round{flex-basis:82%}.tree{gap:1.2rem;scroll-snap-type:x mandatory}.rounds{display:flex;flex-wrap:wrap;gap:.3rem}.rounds a{padding:.5rem .7rem;border:1px solid var(--line);border-radius:5px;font-size:1rem}}
+@media (max-width:699.98px){.round{flex:0 0 82%}.tree{gap:1.2rem;scroll-snap-type:x mandatory}.rounds{display:flex;flex-wrap:wrap;gap:.3rem}.rounds a{padding:.5rem .7rem;border:1px solid var(--line);border-radius:5px;font-size:1rem}}
 
 /* ---- open games ---- */
 .room-line{display:grid;grid-template-columns:1fr auto;gap:.3rem 1rem;align-items:center}
@@ -357,6 +359,7 @@ figcaption{padding-top:.35rem;font-weight:800;line-height:1.3}
 .sea{background:var(--sea);color:#fff;padding:0 1.2rem 2rem}
 .cols{display:flex;flex-wrap:wrap;gap:1.6rem clamp(2rem,7vw,7rem);max-width:1180px;margin:0 auto}
 .cols nav{display:grid;align-content:start;min-width:9rem}
+@media (min-width:700px){.cols nav:first-child{grid-template-columns:auto auto;column-gap:2.4rem}.cols nav:first-child h2{grid-column:1/-1}}
 .cols h2{font:1.35rem/1.2 var(--title);color:#ffe08a;margin-bottom:.2rem}
 .sea a{color:#fff;padding:.3rem 0;text-decoration-color:#fff8}
 .fine{line-height:1.4}
