@@ -53,7 +53,7 @@ impl Config {
     }
 
     pub fn on(&self, part: &str) -> bool {
-        !self.off.iter().any(|p| p == part)
+        !self.off.iter().any(|p| p == part) && (part != "play" || crate::assets::find("play-still.avif").is_some())
     }
 
     /// Whether the engine that can be downloaded does not have this yet.

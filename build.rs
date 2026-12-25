@@ -12,11 +12,13 @@ fn main() {
     let out = PathBuf::from(env::var("OUT_DIR").unwrap());
     println!("cargo::rerun-if-changed=assets");
     println!("cargo::rerun-if-changed=web");
+    println!("cargo::rerun-if-changed=game/dist");
     println!("cargo::rerun-if-changed=data/walkers.json");
     println!("cargo::rerun-if-env-changed=SITE_VERSION");
     println!("cargo::rerun-if-env-changed=SITE_COMMIT");
     let mut files: Vec<(String, Vec<u8>)> = vec![];
-    for e in fs::read_dir("assets").unwrap().flatten() {
+    // game/dist: the little game of /play, if it is there
+    for e in fs::read_dir("assets").unwrap().flatten().chain(fs::read_dir("game/dist").into_iter().flatten().flatten()) {
         let name = e.file_name().to_string_lossy().into_owned();
         // (an empty file is one that is being written at this moment)
         if e.metadata().unwrap().len() > 0 && e.path().is_file() && !name.starts_with('.') && !name.ends_with(".txt") {

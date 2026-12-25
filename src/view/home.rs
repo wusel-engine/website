@@ -124,7 +124,13 @@ pub fn get(c: &Ctx) -> Markup {
     html! {
         div.getting {
             @match file {
-                Some((_, a)) => (red(&a.browser_download_url, Some(way), &c.f("get-for", &[("os", c.t(&format!("os-{way}")))]), &c.size(a.size))),
+                Some((r, a)) => {
+                    (red(&a.browser_download_url, Some(way), &c.f("get-for", &[("os", c.t(&format!("os-{way}")))]), &c.size(a.size)))
+                    // (not every release has a file for every system)
+                    @if c.data.releases.iter().find(|r| !r.prerelease).is_some_and(|n| n.tag_name != r.tag_name) {
+                        p.sorry { (c.f("get-older", &[("os", c.t(&format!("os-{way}"))), ("v", r.version())])) }
+                    }
+                }
                 None => {
                     @if c.os == Os::Ios { p.sorry { (c.t("get-ios")) } }
                     (red(&c.to("/download"), None, if c.os == Os::Ios { c.t("get-phone") } else { c.t("get-any") }, ""))

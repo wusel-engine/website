@@ -203,13 +203,17 @@ code{font:.85em/1.4 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;ove
 
 /* ---- inside a house: the other pages ---- */
 .room{position:relative;margin-bottom:-3.6rem;border-bottom:8px solid #4d2c18;box-shadow:0 6px 16px #0007}
-.room>img{width:100%;height:min(42vw,640px);object-fit:cover;object-position:0 86%}
-.wall{position:absolute;left:14%;right:24%;top:15%;bottom:22%;display:flex;flex-direction:column;align-items:flex-start;gap:.5rem}
+/* --h: how high it is, --b: how wide a picture is then; the middle one is the room, and three of them fill every window */
+.room{--h:max(min(42vw,640px),min(26vw,60vh),17.6vw);--b:calc(var(--h)*1.9)}
+.bays{display:flex;justify-content:center;height:var(--h);overflow:hidden}
+.bays>img{flex:none;width:calc(var(--b) + 1px);margin-right:-1px;height:100%;object-fit:cover;object-position:0 86%}
+.bays>.turned{transform:scaleX(-1)}
+.wall{position:absolute;inset:14% calc(50% - var(--b)*.385) 20%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.5rem}
 .wall h1{font-size:clamp(2.6rem,4.6vw,4.4rem);-webkit-text-stroke-width:12px}
-.lead{border:solid transparent;border-width:22px 30px;border-image:url(sign-small-dark.webp) 44 60 fill/22px 30px;margin-left:-14px;max-width:47rem;color:var(--cream);font-size:1.25rem;line-height:1.35}
+.lead{border:solid transparent;border-width:22px 30px;border-image:url(sign-small-dark.webp) 44 60 fill/22px 30px;max-width:43rem;color:var(--cream);text-wrap:balance;font-size:1.25rem;line-height:1.35}
 .lead a{color:var(--gold)}
-.wall .state,.wall .newest,.wall .newest a,.wall>p{color:#fff;font-weight:800;text-shadow:0 1px 3px #000,0 0 10px #000}
-.wall .getting{justify-content:flex-start;margin-top:0}
+.wall .state,.wall .sorry,.wall .newest,.wall .newest a,.wall>p{color:#fff;font-weight:800;text-shadow:0 1px 3px #000,0 0 10px #000}
+.wall .getting{margin-top:0}
 .wall .others{color:#fff;text-shadow:0 1px 3px #000,0 0 10px #000}
 .wall .plank{text-shadow:none}
 .yard{position:relative;display:grid;gap:2.2rem;width:min(1180px,100%);margin:0 auto;padding:4.6rem 1.2rem 3rem}
@@ -219,10 +223,11 @@ code{font:.85em/1.4 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;ove
 @media (min-width:1000px){.yard{grid-template-columns:1fr 1fr}.yard>*{grid-column:1/-1}.yard>#works,.yard>#tribes,.yard>#code,.yard>#learned{grid-column:auto;align-self:start}}
 @media (max-width:699.98px){
   .room{border:0;box-shadow:none;margin:0}
-  .room>img{height:auto}
-  .wall{position:static;padding:0 .7rem;margin-top:-3.4rem;align-items:stretch}
+  .bays{display:none}
+  .room>img{width:100%;height:auto}
+  .wall{position:static;padding:0 .7rem;margin-top:-3.4rem;align-items:stretch;text-align:left}
   .wall h1{position:absolute;left:4%;right:4%;top:5.2rem;text-align:center;font-size:2.35rem;-webkit-text-stroke-width:9px;hyphens:auto}
-  .lead{margin:0;font-size:1.125rem}
+  .lead{margin:0;font-size:1.125rem;text-wrap:wrap}
   .wall .getting,.wall .newest{justify-content:center;text-align:center}
   .yard{padding:3.4rem .6rem 2rem;gap:2.4rem}
   .sheet{--f:28px;margin-inline:-.4rem;padding:30px 26px}
@@ -354,6 +359,11 @@ figcaption{padding-top:.35rem;font-weight:800;line-height:1.3}
 .versus{font-size:1.4rem}
 
 li code,p code{white-space:nowrap}
+
+/* ---- the little game (it has a style of its own) ---- */
+.playing h1{font:clamp(1.3rem,4vw,1.9rem)/1.2 var(--title);color:#ffe08a;text-shadow:0 2px 4px #000;text-align:center;padding:.7rem 1rem}
+.playing .wg{--wg-room:8.5rem}
+.playing .yard{margin-top:2.5rem}
 
 /* ---- the coast ---- */
 .coast{position:relative;margin-top:-2rem}

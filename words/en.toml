@@ -60,6 +60,7 @@ get-phone = "Get it for your computer"
 get-ios = "There is no version for iPhone and iPad. On a computer or an Android device you can start right away."
 get-others = "Windows, Linux, Steam Deck, macOS, Android"
 get-version = "Version {v}, {date}"
+get-older = "The newest version is not there for {os} yet. This one is {v}."
 news-new = "New"
 
 see-title = "Have a look"
@@ -142,6 +143,10 @@ coast-text = "Free, without an account, without advertising. Download it, start 
 play-title = "Try it here, right in the browser"
 play-text = "A little toy of our own: a wood, a few busy people, and boards to be made."
 play-go = "Play"
+play-how = "Choose a house below, then a green point. 30 boards are the goal, and that takes about four minutes. On the keyboard: 1 to 3, arrow keys, Enter; P for a pause."
+play-own = "A little game of our own: drawn, written and programmed for this page. It has nothing to do with Ubisoft, and nothing of the original games is in it."
+play-still = "A small settlement in a clearing: a woodcutter's hut, a storage and people at work."
+play-nojs = "The little game needs JavaScript. This is what it looks like."
 
 # ---- download
 dl-title = "Download"
@@ -483,7 +488,7 @@ pv-lines = """
 **What the server sees**: like every web server, your address and which page you asked for. It answers with the page and keeps no list of visitors' addresses.
 **Names on the ladder, in rooms and on the pages of players** come from Warpzone, which shows them to everybody. Whoever renames or deletes their account there disappears here within minutes.
 **Links** to GitHub, Warpzone, shops and makers lead to pages with rules of their own."""
-pv-play = "**The little game** remembers its state in your browser, and only there."
+pv-play = "**The little game** keeps nothing and sends nothing."
 pv-game = "What the engine itself sends (updates, crash reports) and how to switch that off is [in the handbook](https://github.com/wusel-engine/wusel-engine/wiki/Privacy)."
 pv-who = "Who is responsible for this site: [imprint and legal](https://warpzone.gg/legal)"
 

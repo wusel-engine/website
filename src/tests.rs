@@ -422,6 +422,16 @@ fn the_right_file() {
     assert!(shown("Windows NT 10.0").contains("wusel-engine-setup.exe\""));
     assert!(shown("X11; Linux x86_64").contains("-linux-x86_64.tar.gz\""));
     assert!(!shown("iPhone").contains(".apk\""));
+    // a release without a file for macOS: the last one that has one, and said so
+    let mut d = demo::data();
+    assert!(d.releases.len() > 1 && !shown("Macintosh; Intel Mac OS X").contains("not there for macOS yet"));
+    let old = d.releases[1].version().to_string();
+    d.releases[0].assets.retain(|a| files::Kind::of(&a.name) != Some(Mac));
+    let s = site_with(d, false);
+    for path in ["/en/", "/en/download"] {
+        let mac = html(&s.answer(Ask { method: "GET", path, host: s.cfg.host(), agent: "Macintosh; Intel Mac OS X", ..Ask::default() }));
+        assert!(mac.contains("not there for macOS yet") && mac.contains(&format!("/v{old}/wusel-engine-{old}-macos")), "{path}");
+    }
 }
 
 #[test]

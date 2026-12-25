@@ -57,6 +57,7 @@ get-phone = "L'obtenir pour ton ordinateur"
 get-ios = "Il n'existe pas de version pour iPhone et iPad. Sur un ordinateur ou un appareil Android, tu peux commencer tout de suite."
 get-others = "Windows, Linux, Steam Deck, macOS, Android"
 get-version = "Version {v}, {date}"
+get-older = "La toute dernière version n'est pas encore là pour {os}. Celle-ci est la {v}."
 news-new = "Nouveau"
 
 see-title = "Jette un œil"
@@ -139,6 +140,10 @@ coast-text = "Gratuit, sans compte, sans publicité. Télécharge-le, lance-le, 
 play-title = "Essaie ici, dans ton navigateur"
 play-text = "Un petit jouet bien à nous : une forêt, quelques personnes affairées et des planches à scier."
 play-go = "Jouer"
+play-how = "Choisis un bâtiment en bas, puis un point vert. Le but : 30 planches, en quatre minutes environ. Au clavier : 1 à 3, flèches, Entrée ; P pour une pause."
+play-own = "Un petit jeu à nous : dessiné, écrit et programmé pour cette page. Il n’a rien à voir avec Ubisoft et ne contient rien des jeux d’origine."
+play-still = "Un petit village dans une clairière : la cabane d’un bûcheron, un entrepôt et des gens au travail."
+play-nojs = "Le petit jeu a besoin de JavaScript. Voici à quoi il ressemble."
 
 # ---- télécharger
 dl-title = "Télécharger"
@@ -480,7 +485,7 @@ pv-lines = """
 **Ce que voit le serveur** : comme tout serveur web, ton adresse et la page demandée. Il répond avec la page et ne garde aucune liste des adresses des visiteurs.
 **Les noms du classement, des parties et des pages de joueurs** viennent de Warpzone, qui les montre à tout le monde. Qui renomme ou supprime son compte là-bas disparaît d'ici en quelques minutes.
 **Les liens** vers GitHub, Warpzone, des boutiques et des auteurs mènent à des pages qui ont leurs propres règles."""
-pv-play = "**Le petit jeu** garde son état dans ton navigateur, et seulement là."
+pv-play = "**Le petit jeu** ne garde rien et n'envoie rien."
 pv-game = "Ce que le moteur envoie lui-même (mises à jour, rapports de plantage) et comment le désactiver se trouve [dans le manuel](https://github.com/wusel-engine/wusel-engine/wiki/Privacy) (en anglais)."
 pv-who = "Qui est responsable de ce site : [mentions légales](https://warpzone.gg/legal)"
 

@@ -436,9 +436,23 @@ pub fn privacy(c: &Ctx) -> Page {
 
 /// The page of our own little game (folder `game/`); it stands here once the game does.
 pub fn little_game(c: &Ctx) -> Page {
+    // (game/README.md says what the game wants to find)
     let body = html! {
-        (room("garden", c.t("play-title"), &html!(p { (c.t("play-text")) }), &html!()))
-        div.yard { div data-game {} }
+        link rel="stylesheet" href=(url("play.css"));
+        script defer src=(url("play.js")) {}
+        div.playing {
+            h1 { (c.t("play-title")) }
+            div.wg data-game data-land=(url("play-land.avif")) data-land2=(url("play-land.webp")) data-atlas=(url("play-atlas.avif")) data-atlas2=(url("play-atlas.webp")) data-get=(c.to("/download")) {
+                picture {
+                    source media="(min-aspect-ratio: 1/1)" type="image/avif" srcset=(url("play-still-wide.avif"));
+                    source media="(min-aspect-ratio: 1/1)" srcset=(url("play-still-wide.webp"));
+                    source type="image/avif" srcset=(url("play-still.avif"));
+                    img src=(url("play-still.webp")) alt=(c.t("play-still")) fetchpriority="high";
+                }
+            }
+            noscript { p.strip { (c.t("play-nojs")) } }
+            div.yard { (board("how", c.t("play-go"), &html!(p { (c.t("play-how")) } p.small { (c.t("play-own")) }))) }
+        }
     };
     found(c.t("play-title"), c.t("play-text"), body)
 }

@@ -57,6 +57,7 @@ get-phone = "下载到你的电脑"
 get-ios = "没有 iPhone 和 iPad 版本。在电脑或 Android 设备上马上就能开始。"
 get-others = "Windows、Linux、Steam Deck、macOS、Android"
 get-version = "版本 {v}，{date}"
+get-older = "{os} 暂时还没有最新版本，这是 {v}。"
 news-new = "新"
 
 see-title = "看一看"
@@ -138,6 +139,10 @@ coast-text = "免费，无需账号，没有广告。下载，启动，选择你
 play-title = "就在浏览器里试一试"
 play-text = "我们自己的小玩具：一片树林，几个忙碌的小人，还有要锯的木板。"
 play-go = "开始玩"
+play-how = "在下方选一座建筑，再点一个绿色的点。目标是 30 块木板，大约需要四分钟。键盘：1 到 3、方向键、回车；P 暂停。"
+play-own = "我们自己的小游戏：画面、文字和程序都是为这个页面做的。它与育碧无关，也不包含原版游戏的任何内容。"
+play-still = "林间空地上的小村落：伐木工的小屋、仓库，还有忙碌的人们。"
+play-nojs = "小游戏需要 JavaScript。它看起来是这样的。"
 
 # ---- 下载
 dl-title = "下载"
@@ -475,7 +480,7 @@ pv-lines = """
 **服务器看到什么**：和所有网站服务器一样，你的地址和你请求的页面。它返回页面，不保存访客地址列表。
 **天梯、房间和玩家页面上的名字**来自 Warpzone，那里对所有人公开。在那里改名或删除账号的人，几分钟内就会从这里消失。
 **链接**通往 GitHub、Warpzone、商店和作者的页面，那里有各自的规则。"""
-pv-play = "**小游戏**把进度保存在你的浏览器里，而且只在那里。"
+pv-play = "**小游戏**不保存任何东西，也不发送任何东西。"
 pv-game = "引擎本身会发送什么（更新、崩溃报告）以及如何关闭，请看[手册](https://github.com/wusel-engine/wusel-engine/wiki/Privacy)（英文）。"
 pv-who = "本站负责人：[法律信息](https://warpzone.gg/legal)"
 

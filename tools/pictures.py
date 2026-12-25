@@ -245,12 +245,18 @@ def hero():
 ROOMS = "harbour hall stall tower armoury treasury inn garden gate terrace road toolmaker lab store beach".split()
 
 
+SHELTERS = "stall garden terrace road beach".split()
+
+
 def rooms():
+    """The page shows the same room turned round on both sides of it, so the wide ones end in the middle of a wall or, where
+    there are none, of a post: what stands there is as thick as it should be, and the land beyond is not seen."""
     for n in ROOMS:
         im = Image.open(SKIN / f"{n}.webp").convert("RGB")
         lamps = Image.open(SKIN / f"{n}-lamps.webp")
+        whole = (33, 0, 1883, 1080) if n in SHELTERS else (12, 0, 1908, 1080)
         for t, p in (("day", im), ("night", night(im, lamps, .95))):
-            for form, box, w in (("wide", (0, 0, 2400, 1080), 1920), ("wide", (0, 0, 2400, 1080), 1280), ("phone", (0, 0, 1300, 1080), 860)):
+            for form, box, w in (("wide", whole, 1600), ("wide", whole, 1060), ("phone", (0, 0, 1300, 1080), 860)):
                 c = p.crop(box)
                 save(c.resize((w, round(w * c.height / c.width)), Image.LANCZOS), f"room-{n}-{form}-{t}-{w}.avif", 44)
 
