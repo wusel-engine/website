@@ -1,0 +1,6 @@
+/target/
+/.tools/
+/work/
+/state/
+/deploy.env
+__pycache__/
