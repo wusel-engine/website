@@ -1,0 +1,17 @@
+# Settings of the site. Everything can be set on the server, too, without a new release: SITE_URL, SITE_WARPZONE,
+# SITE_GITHUB, SITE_GAME, SITE_OFF (names of parts, with commas between them), SITE_LISTEN, SITE_STATE, SITE_UPDATE.
+
+# Where the site lives. Links, the feed and the map of the site begin with it; other names that lead here are forwarded.
+url = "https://wusel.warpzone.gg"
+
+# Where the live data comes from.
+warpzone = "https://warpzone.gg"
+github = "wusel-engine/wusel-engine"
+game = "wusel-engine"
+
+# Parts that are switched off: ladder, achievements, tournaments, watch, replays, players
+off = []
+
+# A line above every page, for example when something is broken. Empty: nothing. English is taken where a language is missing.
+[notice]
+# en = "Warpzone is being repaired: the ladder comes back this evening."

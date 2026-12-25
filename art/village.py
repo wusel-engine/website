@@ -27,27 +27,36 @@ def frame(w, h, scale, places, yards=(), roads=(), firs=(), oaks=(), size=None, 
 
 # Pixels of the picture at 100 percent. The middle of each is worn ground or the house, the rim always meadow: it fades out.
 SCENES = dict(
-    castle=frame(1200, 980, 2.7, dict(hq=(560, 500)), [(600, 470, 480, 270)], [([(300, 700), (420, 650), (520, 600)], 18)], [(960, 120, 120), (180, 170, 90)], [(1040, 720, 40)]),
+    castle=frame(1200, 1100, 2.6, dict(hq=(560, 680)), [(600, 640, 480, 270)], (), [(1000, 250, 100), (170, 330, 90)], [(1050, 890, 40)]),
     arena=frame(1100, 900, 2.6, dict(arena=(550, 520)), [(550, 470, 440, 280)], (), [(150, 160, 90)], [(980, 170, 40), (120, 720, 30)]),
     inn=frame(1000, 860, 3.3, dict(inn=(480, 540)), [(440, 500, 330, 190)], (), [(820, 160, 100)], [(180, 200, 40)]),
     smithy=frame(960, 820, 3.3, dict(toolmaker=(470, 540)), [(480, 480, 300, 180)], (), [(180, 150, 80)], [(810, 180, 40)]),
     monument=frame(900, 860, 3.0, dict(monument=(450, 560)), [(450, 540, 250, 150)], (), [(180, 170, 80), (740, 150, 70)], ()),
     stall=frame(1000, 820, 3.2, dict(map_stall=(430, 500)), [(500, 480, 320, 170)], (), [(820, 130, 80)], [(150, 190, 40)]),
     lookout=frame(760, 900, 3.0, dict(lookout=(380, 620)), [(380, 620, 190, 110)], (), [(140, 260, 90), (640, 330, 80)], ()),
-    easel=frame(1160, 940, 2.6, dict(easel=(560, 600)), [(560, 650, 380, 120)], (), [(130, 130, 70)], [(1040, 180, 40)]),
+    easel=frame(1400, 1080, 4.6, dict(easel=(640, 800)), [(660, 880, 560, 130)], (), (), ()),
     lab=frame(1000, 800, 2.9, dict(lab=(520, 470)), [(480, 430, 360, 200)], (), [(860, 150, 80)], [(130, 170, 30)]),
     table=frame(860, 720, 3.2, dict(table_land=(430, 420)), [(440, 420, 280, 140)], (), [(700, 110, 60)], [(130, 130, 30)]),
+    coast=frame(2400, 1240, 2.4, dict(), [(1330, 600, 330, 170)], [([(1200, -40), (1206, 120), (1240, 300), (1300, 470)], 25)],
+                [(330, 60, 150), (700, 30, 100), (1720, 110, 120), (2100, 200, 170), (2330, 420, 110)], [(930, 180, 50), (1640, 520, 60), (2000, 600, 50)], None,
+                "coast", quay=(1330, 640), lighthouse=(640, 560), ship=(640, 930), boat=(1500, 1010), harbour_size=1.05),
     store=frame(1000, 820, 2.7, dict(store=(480, 480)), [(500, 420, 360, 210)], (), [(860, 140, 80)], [(140, 180, 40)]),
 )
+
+
+def coast(X, Y):
+    """How far into the sea, in pixels: the shore runs along the quay in the middle and flat to both sides."""
+    line = 700 + np.interp(X, [0, 560, 900, 1360, 1640, 2400], [-210, -250, -200, 40, 150, 190])
+    return (Y - line - 22 * np.sin(X / 130) - 9 * np.sin(X / 47)) * .8
 
 
 def build(name, lamps):
     s = SCENES[name]
     v = View(s["w"], s["h"], s["scale"])
-    P = dict(s["places"], size=s["size"])
+    P = dict(s["places"], size=s["size"], **s["more"])
     if name == "easel":
         houses.TABLE[0] = 160 / 1.5
-    L = Land(v, s["roads"], s["yards"], s["shore"], ())
+    L = Land(v, s["roads"], s["yards"], coast if s["shore"] else None, ())
     where = dict(scale=v.scale, w=v.W, h=v.H)
     for n in s["places"]:
         f, t = scene.HOUSES[n]
@@ -64,6 +73,14 @@ def build(name, lamps):
         if lamps:
             for c, power in scene.LAMPS.get(n, ()):
                 lamp(p + V(c) * k, power * 1.5, (1, .56, .22), 6)
+    if name == "coast":
+        scene.harbour(v, P, L)
+        scene.ship_at(v.at(*P["ship"]), 166, 1.15)
+        L.keep_free(1300, 480, 420, 230)
+        if lamps:
+            q = v.at(*P["quay"])
+            lamp(q + V((20, 90, 60)), 160000, (1, .56, .22), 6)
+            lamp(v.at(*P["lighthouse"]) + V((-26, -26, 150)), 160000, (1, .7, .35), 8)
     P["size"].pop("easel", None) if name != "easel" else P["size"].update(easel=1.0)
     p = plants()
     area = v.W * v.H / (1920 * 1080) * (1.5 / v.scale) ** 2

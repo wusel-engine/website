@@ -1,0 +1,361 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+//! What the site knows about the world: everything is fetched in the background (`poll.rs`), kept in one piece in memory and
+//! written to the disk, so that neither a restart nor an outage of Warpzone empties a page.
+//!
+//! Unknown fields are ignored and missing ones are empty: Warpzone and GitHub may grow without breaking the site.
+
+use std::collections::{BTreeMap, BTreeSet};
+
+use serde::{Deserialize, Serialize};
+
+use crate::words::Lang;
+
+pub type Texts = BTreeMap<String, String>;
+
+/// A text of Warpzone in this language, else in English.
+pub fn said(t: &Texts, l: Lang) -> &str {
+    t.get(l.tag()).or_else(|| t.get("en")).map_or("", String::as_str)
+}
+
+#[derive(Serialize, Deserialize, Default, Clone, Debug, PartialEq)]
+#[serde(default)]
+pub struct Data {
+    /// Releases on GitHub, newest first.
+    pub releases: Vec<Release>,
+    /// Release notes in all languages, newest first (`whats-new.json` of the newest release).
+    pub news: Vec<News>,
+    /// The build for Warpzone's launcher.
+    pub warpzone_build: Option<String>,
+    pub features: BTreeSet<String>,
+    pub achievements: Vec<Achievement>,
+    pub queues: Vec<Queue>,
+    pub earned: Earned,
+    /// `queue/season` → standings.
+    pub ladders: BTreeMap<String, Standings>,
+    pub rooms: Vec<Room>,
+    pub replays: Vec<Replay>,
+    pub tournaments: Vec<Tournament>,
+    pub leaders: Vec<Leader>,
+    /// By name in small letters.
+    pub players: BTreeMap<String, Player>,
+    /// When each source answered last (Unix time).
+    pub heard: BTreeMap<String, i64>,
+}
+
+#[derive(Serialize, Deserialize, Default, Clone, Debug, PartialEq)]
+#[serde(default)]
+pub struct Release {
+    pub tag_name: String,
+    pub html_url: String,
+    pub published_at: String,
+    pub draft: bool,
+    pub prerelease: bool,
+    pub body: Option<String>,
+    pub assets: Vec<Asset>,
+}
+
+impl Release {
+    pub fn version(&self) -> &str {
+        self.tag_name.trim_start_matches('v')
+    }
+    pub fn date(&self) -> &str {
+        self.published_at.get(..10).unwrap_or("")
+    }
+}
+
+#[derive(Serialize, Deserialize, Default, Clone, Debug, PartialEq)]
+#[serde(default)]
+pub struct Asset {
+    pub name: String,
+    pub size: u64,
+    pub digest: Option<String>,
+    pub browser_download_url: String,
+}
+
+#[derive(Serialize, Deserialize, Default, Clone, Debug, PartialEq)]
+#[serde(default)]
+pub struct News {
+    pub version: String,
+    pub date: String,
+    pub text: String,
+    pub words: Texts,
+}
+
+impl News {
+    /// The lines in this language, without their dashes; lines that are no news (comments, notes about macOS) are left out.
+    pub fn lines(&self, l: Lang) -> Vec<&str> {
+        let t = self.words.get(l.tag()).unwrap_or(&self.text);
+        t.lines().filter_map(|s| s.trim().strip_prefix("- ").or_else(|| s.trim().strip_prefix("* "))).map(str::trim).filter(|s| !s.is_empty()).collect()
+    }
+}
+
+#[derive(Serialize, Deserialize, Default, Clone, Debug, PartialEq)]
+#[serde(default)]
+pub struct Achievement {
+    pub id: String,
+    #[serde(deserialize_with = "texts")]
+    pub name: Texts,
+    #[serde(deserialize_with = "texts")]
+    pub description: Texts,
+    pub points: u32,
+    pub hidden: bool,
+    pub goal: Option<u64>,
+    pub series: Option<String>,
+}
+
+/// A text, or one for each language.
+fn texts<'de, D: serde::Deserializer<'de>>(d: D) -> Result<Texts, D::Error> {
+    #[derive(Deserialize)]
+    #[serde(untagged)]
+    enum Either {
+        Map(Texts),
+        One(String),
+    }
+    Ok(match Either::deserialize(d)? {
+        Either::Map(m) => m,
+        Either::One(s) => Texts::from([("en".into(), s)]),
+    })
+}
+
+#[derive(Serialize, Deserialize, Default, Clone, Debug, PartialEq)]
+#[serde(default)]
+pub struct Queue {
+    pub id: String,
+    pub title: String,
+    pub title_i18n: Texts,
+}
+
+impl Queue {
+    pub fn name(&self, l: Lang) -> &str {
+        match said(&self.title_i18n, l) {
+            "" if self.title.is_empty() => &self.id,
+            "" => &self.title,
+            s => s,
+        }
+    }
+}
+
+#[derive(Serialize, Deserialize, Default, Clone, Debug, PartialEq)]
+#[serde(default)]
+pub struct Earned {
+    pub players: u64,
+    pub earned: BTreeMap<String, u64>,
+}
+
+#[derive(Serialize, Deserialize, Default, Clone, Debug, PartialEq)]
+#[serde(default)]
+pub struct Standings {
+    pub queue: String,
+    pub season: String,
+    pub current_season: String,
+    pub seasons: Vec<String>,
+    pub standings: Vec<Standing>,
+    pub placing: u64,
+}
+
+#[derive(Serialize, Deserialize, Default, Clone, Debug, PartialEq)]
+#[serde(default)]
+pub struct Standing {
+    pub rank: u64,
+    pub username: String,
+    pub rating: i64,
+    pub games: u64,
+    pub wins: u64,
+}
+
+#[derive(Serialize, Deserialize, Default, Clone, Debug, PartialEq)]
+#[serde(default)]
+pub struct Room {
+    pub id: String,
+    pub name: String,
+    pub host: String,
+    pub players: u64,
+    pub max_players: u64,
+    pub entry: String,
+    pub audience: Audience,
+    pub ranked: bool,
+    pub game_version: String,
+    pub metadata: BTreeMap<String, String>,
+    pub members: Vec<String>,
+    pub local_players: Vec<String>,
+    pub created: i64,
+    pub spectators: String,
+    pub spectator_delay_s: u64,
+    pub spectator_count: u64,
+}
+
+impl Room {
+    pub fn can_watch(&self) -> bool {
+        self.spectators == "everyone"
+    }
+    pub fn can_join(&self) -> bool {
+        !self.ranked && self.players < self.max_players && self.entry != "code"
+    }
+}
+
+#[derive(Serialize, Deserialize, Default, Clone, Debug, PartialEq)]
+#[serde(default)]
+pub struct Audience {
+    pub languages: Vec<String>,
+    pub skill: Option<String>,
+    pub style: Option<String>,
+}
+
+#[derive(Serialize, Deserialize, Default, Clone, Debug, PartialEq)]
+#[serde(default)]
+pub struct Replay {
+    pub id: String,
+    pub version: String,
+    pub ranked: bool,
+    pub visibility: String,
+    pub size: u64,
+    pub created: i64,
+    pub duration_ticks: u64,
+    pub match_id: Option<serde_json::Value>,
+    pub players: Vec<Seat>,
+}
+
+#[derive(Serialize, Deserialize, Default, Clone, Debug, PartialEq)]
+#[serde(default)]
+pub struct Seat {
+    pub account: Option<serde_json::Value>,
+    pub name: String,
+}
+
+/// Somebody's public page at Warpzone: the profile and the achievements of this game.
+#[derive(Serialize, Deserialize, Default, Clone, Debug, PartialEq)]
+#[serde(default)]
+pub struct Player {
+    /// Empty: Warpzone knows nobody of this name.
+    pub username: String,
+    pub created: i64,
+    pub ratings: Vec<Rating>,
+    pub earned: Vec<Got>,
+    pub points: u64,
+    pub asked: i64,
+}
+
+#[derive(Serialize, Deserialize, Default, Clone, Debug, PartialEq)]
+#[serde(default)]
+pub struct Rating {
+    pub game: String,
+    pub queue: String,
+    pub season: String,
+    pub rating: i64,
+    pub games: u64,
+    pub wins: u64,
+    pub placing: bool,
+}
+
+#[derive(Serialize, Deserialize, Default, Clone, Debug, PartialEq)]
+#[serde(default)]
+pub struct Got {
+    pub game: String,
+    pub id: String,
+    pub unlocked: i64,
+}
+
+// ---- not there yet at Warpzone: NEEDS.md has the wished answers in exactly these forms ------------------------------------
+
+/// `GET /games/{game}/achievements/leaders`
+#[derive(Serialize, Deserialize, Default, Clone, Debug, PartialEq)]
+#[serde(default)]
+pub struct Leader {
+    pub rank: u64,
+    pub username: String,
+    pub points: u64,
+    pub earned: u64,
+}
+
+/// `GET /games/{game}/tournaments`, and with everything `GET /tournaments/{id}`
+#[derive(Serialize, Deserialize, Default, Clone, Debug, PartialEq)]
+#[serde(default)]
+pub struct Tournament {
+    pub id: String,
+    pub name: String,
+    pub name_i18n: Texts,
+    pub about: String,
+    pub about_i18n: Texts,
+    /// `upcoming`, `running`, `finished`, `cancelled`
+    pub state: String,
+    /// `single`, `double`, `groups`, `swiss`, `all`
+    pub format: String,
+    pub best_of: u64,
+    pub starts: i64,
+    pub ends: Option<i64>,
+    pub sign_up_until: Option<i64>,
+    pub players: u64,
+    pub max_players: u64,
+    pub hosts: Vec<String>,
+    pub sign_up: Option<String>,
+    /// Who won, second and third, once it is over.
+    pub podium: Vec<String>,
+    /// The rounds from first to last; a double knock-out has `side` "lower" for its second row.
+    pub rounds: Vec<Round>,
+}
+
+impl Tournament {
+    pub fn title(&self, l: Lang) -> &str {
+        match said(&self.name_i18n, l) {
+            "" => &self.name,
+            s => s,
+        }
+    }
+    pub fn text(&self, l: Lang) -> &str {
+        match said(&self.about_i18n, l) {
+            "" => &self.about,
+            s => s,
+        }
+    }
+}
+
+#[derive(Serialize, Deserialize, Default, Clone, Debug, PartialEq)]
+#[serde(default)]
+pub struct Round {
+    pub name: String,
+    pub side: String,
+    pub matches: Vec<Match>,
+}
+
+#[derive(Serialize, Deserialize, Default, Clone, Debug, PartialEq)]
+#[serde(default)]
+pub struct Match {
+    pub id: String,
+    /// `waiting`, `running`, `finished`
+    pub state: String,
+    pub sides: Vec<Side>,
+    pub starts: Option<i64>,
+    /// The room to look on at, while it runs and may be watched.
+    pub room: Option<String>,
+    pub replays: Vec<String>,
+}
+
+#[derive(Serialize, Deserialize, Default, Clone, Debug, PartialEq)]
+#[serde(default)]
+pub struct Side {
+    /// Empty: not known yet.
+    pub name: String,
+    pub score: Option<u64>,
+    pub won: bool,
+}
+
+/// What Warpzone's names look like. Everything else is no player and never asked for.
+pub fn valid_name(n: &str) -> bool {
+    (3..=16).contains(&n.len()) && n.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-')
+}
+
+pub fn now() -> i64 {
+    std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs() as i64)
+}
+
+/// `2026-12-25` of a Unix time.
+pub fn day(unix: i64) -> String {
+    let z = unix.div_euclid(86400) + 719_468;
+    let era = z.div_euclid(146_097);
+    let doe = z.rem_euclid(146_097);
+    let yoe = (doe - doe / 1460 + doe / 36524 - doe / 146_096) / 365;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let (d, m) = (doy - (153 * mp + 2) / 5 + 1, if mp < 10 { mp + 3 } else { mp - 9 });
+    format!("{:04}-{m:02}-{d:02}", yoe + era * 400 + i64::from(m <= 2))
+}
