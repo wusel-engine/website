@@ -1,0 +1,65 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later. The little game's frame: boards of wood over the land. */
+.wg {
+  --wg-back: #b7c8b4; --wood: #6d4524; --wood2: #54331a; --edge: #2f1b0c; --light: #f6e8c9; --ink: #33210f; --gold: #f2c14e;
+  position: relative; overflow: hidden; height: min(calc(100svh - var(--wg-room, 0rem)), 60rem); min-height: 26rem; background: var(--wg-back); color: var(--light);
+  font-size: 1rem; line-height: 1.3; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.wg [hidden] { display: none !important; }
+.wg-land, .wg img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.wg img { object-fit: cover; object-position: top; }          /* the still picture lies where the game will be */
+.wg-land { outline: none; touch-action: manipulation; }
+.wg-land:focus-visible { box-shadow: inset 0 0 0 3px var(--gold); }
+.wg button, .wg a { font: inherit; color: inherit; cursor: pointer; text-decoration: none; }
+.wg button:focus-visible, .wg a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.wg button:hover, .wg a:hover { filter: brightness(1.12); } .wg button:active { filter: brightness(.92); }
+
+.wg-goal, .wg-round, .wg-houses, .wg-hint, .wg-end {
+  border: 2px solid var(--edge); border-radius: .6rem; box-sizing: border-box;
+  background: repeating-linear-gradient(2deg, #0000 0 11px, #0002 11px 12px, #fff1 12px 13px), linear-gradient(#7d5230, var(--wood) 40%, var(--wood2));
+  box-shadow: inset 0 1px 0 #ffdca444, inset 0 -2px 3px #0005, 0 3px 8px #0006;
+}
+.wg-top { position: absolute; inset: .5rem .5rem auto; display: flex; justify-content: space-between; align-items: flex-start; gap: .5rem; pointer-events: none; }
+.wg-top > * { pointer-events: auto; }
+.wg-goal { display: flex; align-items: center; gap: .5rem; padding: .3rem .6rem .35rem .45rem; min-height: 44px; }
+.wg-goal b { font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.wg-bar { height: 7px; width: 5.5rem; margin-top: 3px; border-radius: 4px; background: #2009; overflow: hidden; }
+.wg-bar i { display: block; height: 100%; width: 0; background: linear-gradient(#ffd978, #d99a2b); border-radius: 4px; transition: width .5s; }
+.wg-round { display: grid; place-items: center; min-width: 44px; height: 44px; padding: 0; }
+.wg svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+.wg-foot { position: absolute; left: 50%; bottom: calc(.5rem + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(27rem, calc(100% - 1rem)); pointer-events: none; }
+.wg-hint { width: max-content; max-width: min(25rem, 100%); margin: 0 auto .5rem; padding: .5rem .85rem; background: #f6e8c9; color: var(--ink); text-align: center; text-wrap: balance; transition: opacity .3s; }
+.wg-hint strong { color: #7c2d12; } .wg-off { opacity: 0; } .wg-now { animation: wg-shake .35s; }
+.wg-alone { position: absolute; inset: 0; margin: auto; height: max-content; max-width: calc(100% - 2rem); }
+.wg-told { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+.wg-houses { display: grid; grid-template-columns: repeat(3, 1fr); gap: .35rem; padding: .35rem; pointer-events: auto; }
+.wg-pick { display: grid; justify-items: center; align-content: end; gap: .1rem; min-width: 0; padding: .25rem .1rem .3rem; border: 2px solid #0000; border-radius: .45rem; background: #0002; }
+.wg-pick canvas { max-width: 100%; }
+.wg-name { font-size: .92rem; font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.wg-cost { display: flex; align-items: center; gap: .2rem; font-size: .88rem; font-weight: 700; }
+.wg-pick[aria-pressed=true] { background: #f2c14e44; border-color: var(--gold); }
+.wg-dear > * { opacity: .6; }
+.wg-next { border-color: var(--gold); animation: wg-next 1.5s ease-in-out infinite; }
+
+.wg-end { display: grid; gap: .6rem; margin: 0 0 .5rem; padding: .7rem .8rem .8rem; background: #f6e8c9; color: var(--ink); text-align: center; pointer-events: auto; animation: wg-come .5s ease-out; }
+.wg-end p { margin: 0; text-wrap: balance; } .wg-end strong { display: block; font-size: 1.4rem; color: #7c2d12; }
+.wg a.wg-get { display: grid; place-items: center; min-height: 48px; padding: .3rem .8rem; border: 2px solid var(--edge); border-radius: .5rem; background: linear-gradient(#3b8a45, #2a7336); box-shadow: inset 0 1px 0 #ffffff55; color: #fff; font-size: 1.1rem; font-weight: 600; }
+
+.wg-loading::after { content: ""; position: absolute; left: 50%; bottom: 3rem; width: 2.2rem; height: 2.2rem; margin-left: -1.4rem; border: .3rem solid #f6e8c966; border-top-color: #f6e8c9; border-radius: 50%; animation: wg-turn 1s linear infinite; }
+@keyframes wg-turn { to { rotate: 1turn; } }
+@keyframes wg-come { from { opacity: 0; translate: 0 1rem; } }
+@keyframes wg-next { 50% { box-shadow: 0 0 0 4px #f2c14e66; background: #f2c14e33; } }
+@keyframes wg-shake { 25% { translate: -6px; } 75% { translate: 6px; } }
+@media (max-width: 23rem) { .wg-name { font-size: .8rem; } }
+@media (min-aspect-ratio: 1/1) {                       /* wide: the buttons stand beside the land, the hint under them so that they never move */
+  .wg-top, .wg-foot { left: auto; right: max(.75rem, calc(50% - 40rem)); width: 21rem; }
+  .wg-top { top: 1rem; } .wg-goal { flex: 1; } .wg-goal > div { flex: 1; } .wg-bar { width: auto; }
+  .wg-foot { top: 4.75rem; bottom: auto; transform: none; display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: .5rem; }
+  .wg-hint, .wg-end { margin: 0; width: auto; max-width: none; }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 30rem) {   /* a phone held sideways */
+  .wg { min-height: 17rem; } .wg-top, .wg-foot { width: 18.5rem; right: .5rem; } .wg-top { top: .5rem; } .wg-foot { top: 3.75rem; }
+  .wg-name { font-size: .8rem; letter-spacing: -.01em; }
+  .wg-hint, .wg-end { font-size: .92rem; line-height: 1.22; padding: .4rem .6rem; } .wg-end { gap: .4rem; } .wg-end strong { font-size: 1.1rem; } .wg a.wg-get { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .wg *, .wg-loading::after { animation: none !important; transition: none !important; } .wg-next { box-shadow: 0 0 0 3px #f2c14e88; } }
