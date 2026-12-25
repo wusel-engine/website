@@ -21,7 +21,7 @@ while [ $SECONDS -lt $end ]; do
   if [ $((round++ % 6)) = 0 ]; then                  # GitHub answers strangers 60 times an hour
     run=$(curl -fsS -m 10 "https://api.github.com/repos/$repo/actions/workflows/site.yml/runs?head_sha=$commit&per_page=1" 2>/dev/null | python3 -c 'import json, sys
 r = json.load(sys.stdin)["workflow_runs"]
-print(*(r[0][k] for k in ("status", "conclusion", "html_url")) if r else ["none", "-", "-"])' 2>/dev/null) || run="unknown - -"
+print(*(r[0][k] for k in ("status", "conclusion", "html_url")) if r else ["not", "begun", "yet"])' 2>/dev/null) || run="unknown - -"
     [ "$run" = "$told" ] || echo "GitHub: $run"
     told=$run
     case $run in "completed success"*|completed\ skipped*) ;; completed*) echo "the tests refused it: ${run##* }"; exit 1 ;; esac

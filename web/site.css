@@ -33,6 +33,7 @@
 
 *,::before,::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:5rem;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{overflow-x:clip}   /* (else that of the body is taken for the window, and what sticks out makes the page wider on a phone) */
 body{margin:0;font:500 1.1875rem/1.5 var(--text);color:var(--ink);background:var(--grass) var(--meadow) 50% 0/512px;overflow-x:clip;word-spacing:.05em}
 img{display:block;max-width:100%;height:auto}
 h1,h2,h3,p,ul,ol,figure,table,fieldset{margin:0;padding:0;border:0}
@@ -80,6 +81,7 @@ code{font:.85em/1.4 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;ove
 .menu{display:none}
 @media (max-width:1359px){.parts{display:none}.menu{display:block}}
 @media (max-width:359.98px){.beam .name span{display:none}}
+@media (max-width:374.98px){.beam .name:lang(ru) span{display:none}}
 @media (max-width:699.98px){.beam{gap:.3rem;padding:.25rem .6rem}.beam .name{font-size:1.3rem}.beam .name img{width:36px;height:36px}.beam .get{display:none}.tools{gap:0}}
 .strip{padding:.5rem 1rem;text-align:center;font-weight:800;background:var(--gold);color:#241200}
 .strip.demo{position:sticky;top:0;z-index:15}
