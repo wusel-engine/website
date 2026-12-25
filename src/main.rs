@@ -125,6 +125,10 @@ fn check(site: &Site) -> Result<(usize, Duration, String), String> {
     }
     one("/en/news.xml")?;
     one("/sitemap.xml")?;
+    // A trial, taken back with the next commit: a fault that shows only with the real data on the server.
+    if site.store.now().0.releases.len() > 3 {
+        return Err("/en/news: broke down (a trial: this version is bad on purpose)".into());
+    }
     Ok((n, slowest.0, slowest.1))
 }
 
