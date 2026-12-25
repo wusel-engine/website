@@ -67,9 +67,13 @@ pub fn read_state(dir: &Path) -> Option<Data> {
 }
 
 fn write_state(dir: &Path, d: &Data) -> std::io::Result<()> {
-    let (new, to) = (dir.join("data.json.new"), dir.join("data.json"));
-    std::fs::write(&new, serde_json::to_vec(d)?)?;
-    std::fs::rename(new, to)
+    // (while the site is exchanged, the old and the new one write for a moment)
+    let new = dir.join(format!("data.json.{}", std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |t| t.subsec_nanos())));
+    let done = std::fs::write(&new, serde_json::to_vec(d)?).and_then(|()| std::fs::rename(&new, dir.join("data.json")));
+    if done.is_err() {
+        let _ = std::fs::remove_file(&new);
+    }
+    done
 }
 
 struct Web {
@@ -89,13 +93,7 @@ impl Web {
         #[allow(deprecated)] // (it wants the larger library for keys that are safe from quantum computers; there is nothing secret here)
         let _ = rustls::crypto::ring::default_provider().install_default();
         let tls = ureq::tls::TlsConfig::builder().provider(ureq::tls::TlsProvider::Rustls).build();
-        let agent = ureq::Agent::config_builder()
-            .timeout_global(Some(Duration::from_secs(20)))
-            .http_status_as_error(false)
-            .user_agent("wusel-site (+https://github.com/wusel-engine/website)")
-            .tls_config(tls)
-            .build()
-            .into();
+        let agent = ureq::Agent::config_builder().timeout_global(Some(Duration::from_secs(20))).http_status_as_error(false).user_agent("wusel-site (+https://github.com/wusel-engine/website)").tls_config(tls).build().into();
         Web { agent, tags: BTreeMap::new() }
     }
 

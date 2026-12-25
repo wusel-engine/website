@@ -7,8 +7,46 @@
 use crate::data::*;
 
 const NAMES: [&str; 40] = [
-    "Anna", "Bertil", "Cosima", "Dragomir", "Elif", "Frieda", "Gustav", "Hanne", "Ilias", "Jolanta", "Kasimir", "Linnea", "Marit", "Nuria", "Oskar", "Paulina", "Quirin", "Rosalie", "Svenja", "Tamino", "Ulla", "Vukan", "Wanda", "Xaver", "Yara",
-    "Zdenka", "Honigbrot", "Steinmetz_7", "Waldlaeufer", "Schafhirte", "Bierbrauerin", "Leuchtturm", "x_Kiesgrube_x", "Muehlrad", "Fischerin", "Holz-und-Brett", "Eselstreiber", "Goldwaescher12", "Bogenschuetzin", "Lagerverwalter16",
+    "Anna",
+    "Bertil",
+    "Cosima",
+    "Dragomir",
+    "Elif",
+    "Frieda",
+    "Gustav",
+    "Hanne",
+    "Ilias",
+    "Jolanta",
+    "Kasimir",
+    "Linnea",
+    "Marit",
+    "Nuria",
+    "Oskar",
+    "Paulina",
+    "Quirin",
+    "Rosalie",
+    "Svenja",
+    "Tamino",
+    "Ulla",
+    "Vukan",
+    "Wanda",
+    "Xaver",
+    "Yara",
+    "Zdenka",
+    "Honigbrot",
+    "Steinmetz_7",
+    "Waldlaeufer",
+    "Schafhirte",
+    "Bierbrauerin",
+    "Leuchtturm",
+    "x_Kiesgrube_x",
+    "Muehlrad",
+    "Fischerin",
+    "Holz-und-Brett",
+    "Eselstreiber",
+    "Goldwaescher12",
+    "Bogenschuetzin",
+    "Lagerverwalter16",
 ];
 
 /// Always the same numbers, so that pictures and tests can be compared.
@@ -179,7 +217,13 @@ fn knock_out(n: usize, done: usize, begin: i64, dice: &mut Dice) -> Vec<Round> {
                 };
                 Match {
                     id: format!("m{at}-{i}"),
-                    state: s(if over { "finished" } else if live { "running" } else { "waiting" }),
+                    state: s(if over {
+                        "finished"
+                    } else if live {
+                        "running"
+                    } else {
+                        "waiting"
+                    }),
                     sides: vec![side(0), side(1)],
                     starts: Some(begin + 2700 * at as i64),
                     room: live.then(|| s("DEMO-6")),

@@ -115,6 +115,7 @@ pub enum Os {
     Unknown,
 }
 
+#[cfg(test)]
 pub const SYSTEMS: [Os; 6] = [Os::Windows, Os::Linux, Os::Mac, Os::Android, Os::Ios, Os::Unknown];
 
 impl Os {

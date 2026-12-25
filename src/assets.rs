@@ -28,12 +28,7 @@ pub fn url(name: &str) -> &'static str {
 
 /// All widths of a picture, small to large: `house-inn-day-640.avif`, `house-inn-day-1200.avif`.
 pub fn widths(stem: &str) -> Vec<&'static File> {
-    let mut all: Vec<&File> = FILES
-        .iter()
-        .filter(|f| {
-            f.name.strip_prefix(stem).and_then(|r| r.strip_prefix('-')).and_then(|r| r.strip_suffix(".avif")).is_some_and(|w| w.bytes().all(|b| b.is_ascii_digit()))
-        })
-        .collect();
+    let mut all: Vec<&File> = FILES.iter().filter(|f| f.name.strip_prefix(stem).and_then(|r| r.strip_prefix('-')).and_then(|r| r.strip_suffix(".avif")).is_some_and(|w| w.bytes().all(|b| b.is_ascii_digit()))).collect();
     all.sort_by_key(|f| f.width);
     all
 }

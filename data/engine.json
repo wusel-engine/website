@@ -1,0 +1,62 @@
+{
+ "de": {
+  "page-door": "Offen für",
+  "page-door-public": "Alle",
+  "page-free": "Freies Spiel",
+  "page-preset-recommended": "Empfohlen",
+  "page-ranked": "Ranglistenspiel",
+  "page-setup-install-ok": "Installieren",
+  "page-sources": "Spiele und Zusätze",
+  "replay-play-on": "Von hier weiterspielen"
+ },
+ "en": {
+  "page-door": "Open to",
+  "page-door-public": "Everybody",
+  "page-free": "Free play",
+  "page-preset-recommended": "Recommended",
+  "page-ranked": "Ranked match",
+  "page-setup-install-ok": "Install",
+  "page-sources": "Games and add-ons",
+  "replay-play-on": "Play on from here"
+ },
+ "es": {
+  "page-door": "Abierta a",
+  "page-door-public": "Todos",
+  "page-free": "Partida libre",
+  "page-preset-recommended": "Recomendado",
+  "page-ranked": "Clasificatoria",
+  "page-setup-install-ok": "Instalar",
+  "page-sources": "Juegos y extras",
+  "replay-play-on": "Seguir jugando desde aquí"
+ },
+ "fr": {
+  "page-door": "Ouverte à",
+  "page-door-public": "Tous",
+  "page-free": "Partie libre",
+  "page-preset-recommended": "Recommandé",
+  "page-ranked": "Partie classée",
+  "page-setup-install-ok": "Installer",
+  "page-sources": "Jeux et ajouts",
+  "replay-play-on": "Reprendre la partie ici"
+ },
+ "ru": {
+  "page-door": "Доступ",
+  "page-door-public": "Все",
+  "page-free": "Свободная игра",
+  "page-preset-recommended": "Рекомендуемый",
+  "page-ranked": "Рейтинговая игра",
+  "page-setup-install-ok": "Установить",
+  "page-sources": "Игры и карты",
+  "replay-play-on": "Играть дальше с этого места"
+ },
+ "zh-Hans": {
+  "page-door": "开放范围",
+  "page-door-public": "所有人",
+  "page-free": "自由游戏",
+  "page-preset-recommended": "推荐",
+  "page-ranked": "排位赛",
+  "page-setup-install-ok": "安装",
+  "page-sources": "游戏与附加内容",
+  "replay-play-on": "从此继续"
+ }
+}

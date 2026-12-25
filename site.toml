@@ -12,6 +12,10 @@ game = "wusel-engine"
 # Parts that are switched off: ladder, achievements, tournaments, watch, replays, players, play (the little game)
 off = ["play"]
 
+# Things that do not work yet in the engine one can download: the site says that they come. Take them out with the release
+# that has them. ranked: ranked matches
+soon = ["ranked"]
+
 # A line above every page, for example when something is broken. Empty: nothing. English is taken where a language is missing.
 [notice]
 # en = "Warpzone is being repaired: the ladder comes back this evening."

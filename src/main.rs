@@ -4,6 +4,7 @@
 //!     wusel-site                 serves the site (settings: site.toml, SITE_… in the environment)
 //!     wusel-site --demo          with made-up players and tournaments, for tests and pictures; never at the public address
 //!     wusel-site --check         reads its data, makes every page once and says whether all is well
+//!     wusel-site --health        asks the site that runs beside it whether it answers (for the container)
 //!     wusel-site --version
 
 mod assets;
@@ -36,6 +37,9 @@ fn main() {
         return;
     }
     let mut cfg = config::Config::load().unwrap_or_else(|e| fail(&e));
+    if has("--health") {
+        return health(&cfg.listen).unwrap_or_else(|e| fail(&e.to_string()));
+    }
     cfg.demo = has("--demo");
     if cfg.demo {
         if std::env::var("SITE_URL").is_err() {
@@ -56,7 +60,7 @@ fn main() {
     let site = Arc::new(Site::new(cfg.clone(), store.clone()));
     if has("--check") {
         match check(&site) {
-            Ok(n) => println!("{} {}: {n} pages are well", assets::VERSION, assets::COMMIT),
+            Ok((n, slowest, page)) => println!("{} {}: {n} pages are well, the slowest took {:.1} ms ({page})", assets::VERSION, assets::COMMIT, slowest.as_secs_f64() * 1000.0),
             Err(e) => fail(&e),
         }
         return;
@@ -84,12 +88,30 @@ fn fail(e: &str) -> ! {
     std::process::exit(1)
 }
 
-/// Every page in every language once, as a visitor would get it.
-fn check(site: &Site) -> Result<usize, String> {
+/// Whether the site at this address answers.
+fn health(listen: &str) -> std::io::Result<()> {
+    use std::io::{Read as _, Write as _};
+    let port = listen.rsplit(':').next().unwrap_or("");
+    let at = format!("127.0.0.1:{port}").parse().map_err(|_| std::io::Error::other("SITE_LISTEN has no port"))?;
+    let mut s = std::net::TcpStream::connect_timeout(&at, Duration::from_secs(3))?;
+    s.set_read_timeout(Some(Duration::from_secs(3)))?;
+    s.write_all(b"GET /health HTTP/1.1\r\nhost: localhost\r\nconnection: close\r\n\r\n")?;
+    let mut answer = String::new();
+    s.take(8192).read_to_string(&mut answer)?;
+    if answer.starts_with("HTTP/1.1 200 ") && answer.ends_with("ok\n") { Ok(()) } else { Err(std::io::Error::other("it does not answer as it should")) }
+}
+
+/// Every page in every language once, as a visitor would get it. How many, and which took longest.
+fn check(site: &Site) -> Result<(usize, Duration, String), String> {
     let mut n = 0;
+    let mut slowest = (Duration::ZERO, String::new());
     let mut one = |path: &str| {
         n += 1;
+        let begin = std::time::Instant::now();
         let a = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| site.answer(Ask { method: "GET", path, host: site.cfg.host(), ..Ask::default() }))).map_err(|_| format!("{path}: broke down"))?;
+        if begin.elapsed() > slowest.0 {
+            slowest = (begin.elapsed(), path.to_string());
+        }
         if a.status != 200 {
             return Err(format!("{path}: {}", a.status));
         }
@@ -103,7 +125,7 @@ fn check(site: &Site) -> Result<usize, String> {
     }
     one("/en/news.xml")?;
     one("/sitemap.xml")?;
-    Ok(n)
+    Ok((n, slowest.0, slowest.1))
 }
 
 async fn serve(site: Arc<Site>) -> std::io::Result<()> {
@@ -133,11 +155,7 @@ async fn serve(site: Arc<Site>) -> std::io::Result<()> {
             let site = site.clone();
             async move { Ok::<_, std::convert::Infallible>(respond(&site, &r)) }
         });
-        let c = hyper::server::conn::http1::Builder::new()
-            .timer(hyper_util::rt::TokioTimer::new())
-            .header_read_timeout(Duration::from_secs(20))
-            .max_buf_size(32 << 10)
-            .serve_connection(hyper_util::rt::TokioIo::new(stream), service);
+        let c = hyper::server::conn::http1::Builder::new().timer(hyper_util::rt::TokioTimer::new()).header_read_timeout(Duration::from_secs(20)).max_buf_size(32 << 10).serve_connection(hyper_util::rt::TokioIo::new(stream), service);
         let c = graceful.watch(c);
         tokio::spawn(async move {
             let _ = c.await;

@@ -78,9 +78,7 @@ const FOREVER: &str = "public, max-age=31536000, immutable";
 /// Only our own things may be loaded, and only the one script that stands in the page may run there.
 static POLICY: LazyLock<String> = LazyLock::new(|| {
     let hash = base64(&Sha256::digest(assets::FIRST_JS.as_bytes()));
-    format!(
-        "default-src 'none'; script-src 'self' 'sha256-{hash}'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
-    )
+    format!("default-src 'none'; script-src 'self' 'sha256-{hash}'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'")
 });
 
 fn base64(b: &[u8]) -> String {
@@ -162,12 +160,7 @@ impl Site {
             return go(301, format!("{}{}", self.cfg.url, q.path));
         }
         if let Some(f) = assets::by_url(q.path) {
-            return Answer {
-                status: 200,
-                headers: vec![("content-type", kind(f.name).into()), ("cache-control", FOREVER.into()), ("etag", format!("\"{}\"", f.url))],
-                body: Body::Fixed(f.bytes),
-                packed: f.packed.map(Body::Fixed),
-            };
+            return Answer { status: 200, headers: vec![("content-type", kind(f.name).into()), ("cache-control", FOREVER.into()), ("etag", format!("\"{}\"", f.url))], body: Body::Fixed(f.bytes), packed: f.packed.map(Body::Fixed) };
         }
         match q.path {
             "/version" => return self.version(),

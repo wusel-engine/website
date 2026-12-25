@@ -69,7 +69,7 @@ impl Ctx<'_> {
     pub fn with(&self, key: &str, name: &str, piece: &Markup) -> Markup {
         let text = self.t(key);
         let (a, b) = text.split_once(&format!("{{{name}}}")).unwrap_or((text, ""));
-        html!((a) (piece) (b))
+        html!((a)(piece)(b))
     }
     /// A size of a file.
     pub fn size(&self, bytes: u64) -> String {
@@ -219,10 +219,20 @@ pub fn document(c: &Ctx, p: &Page) -> Markup {
 
 /// The parts of the site, in the order of the menu.
 fn parts(c: &Ctx) -> Vec<(&'static str, &'static str)> {
-    [("nav-games", "/games"), ("nav-content", "/content"), ("nav-news", "/news"), ("nav-ladder", "/ladder"), ("nav-achievements", "/achievements"), ("nav-tournaments", "/tournaments"), ("nav-watch", "/watch"), ("nav-replays", "/replays"), ("nav-play", "/play")]
-        .into_iter()
-        .filter(|(_, p)| c.on(&p[1..]))
-        .collect()
+    [
+        ("nav-games", "/games"),
+        ("nav-content", "/content"),
+        ("nav-news", "/news"),
+        ("nav-ladder", "/ladder"),
+        ("nav-achievements", "/achievements"),
+        ("nav-tournaments", "/tournaments"),
+        ("nav-watch", "/watch"),
+        ("nav-replays", "/replays"),
+        ("nav-play", "/play"),
+    ]
+    .into_iter()
+    .filter(|(_, p)| c.on(&p[1..]))
+    .collect()
 }
 
 /// The beam on top: name, parts, language, day and night, download.

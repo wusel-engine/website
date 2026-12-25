@@ -18,6 +18,8 @@ pub struct Config {
     #[serde(default)]
     pub off: Vec<String>,
     #[serde(default)]
+    pub soon: Vec<String>,
+    #[serde(default)]
     pub notice: BTreeMap<String, String>,
     #[serde(skip)]
     pub listen: String,
@@ -52,6 +54,11 @@ impl Config {
 
     pub fn on(&self, part: &str) -> bool {
         !self.off.iter().any(|p| p == part)
+    }
+
+    /// Whether the engine that can be downloaded does not have this yet.
+    pub fn soon(&self, what: &str) -> bool {
+        self.soon.iter().any(|p| p == what)
     }
 
     /// `wusel.warpzone.gg`

@@ -1,0 +1,45 @@
+# Once a day: what the site says about the engine (places to find maps, names of its pages) is copied from the engine's
+# repository. Only if something is different and the tests pass, it is committed and becomes a release.
+name: engine
+on:
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: engine
+
+jobs:
+  copy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      actions: write # starts site.yml: a push by this workflow does not do that by itself
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: The engine's texts and tables
+        run: |
+          git clone --quiet --depth 1 --filter=blob:none --sparse https://github.com/wusel-engine/wusel-engine "$RUNNER_TEMP/engine"
+          git -C "$RUNNER_TEMP/engine" sparse-checkout set crates/wusel-library/library crates/wusel-menu/i18n crates/wusel-engine/i18n
+          ENGINE="$RUNNER_TEMP/engine" tools/engine.py
+          git diff --stat
+          git diff --quiet || echo "changed=1" >> "$GITHUB_ENV"
+      - if: env.changed
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          prefix-key: engine
+      - if: env.changed
+        run: cargo test --locked
+      - if: env.changed
+        run: |
+          git config user.name "Wusel Engine"
+          git config user.email "371383598+wusel-engine@users.noreply.github.com"
+          git commit -am "The engine's table of places and words"
+          git push
+          gh workflow run site.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}

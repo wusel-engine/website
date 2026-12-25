@@ -35,13 +35,7 @@ pub fn missing(c: &Ctx) -> Page {
 // ---- download --------------------------------------------------------------------------------------------------------------------
 
 /// The systems and the files that are for them, best one first.
-const WAYS: [(&str, &[Kind]); 5] = [
-    ("windows", &[Kind::Setup, Kind::Windows]),
-    ("linux", &[Kind::Linux]),
-    ("macos", &[Kind::Mac]),
-    ("android", &[Kind::Android]),
-    ("portmaster", &[Kind::PortMaster]),
-];
+const WAYS: [(&str, &[Kind]); 5] = [("windows", &[Kind::Setup, Kind::Windows]), ("linux", &[Kind::Linux]), ("macos", &[Kind::Mac]), ("android", &[Kind::Android]), ("portmaster", &[Kind::PortMaster])];
 
 pub fn download(c: &Ctx) -> Page {
     let github = format!("https://github.com/{}/releases", c.cfg.github);
@@ -187,21 +181,29 @@ pub fn games(c: &Ctx) -> Page {
 }
 
 fn mixing(c: &Ctx) -> Markup {
-    board("mixing", c.t("gm-mix"), &html! {
-        p { (c.t("gm-mix-text")) }
-        div.half {
-            ul { @for s in c.lines("gm-mix-lines") { li { (s) } } }
-            figure { (picture("shot-two-games", "", "(min-width: 1100px) 480px, 90vw", c.t("shot-two-games"), true)) figcaption { (c.t("shot-two-games")) } }
-        }
-    })
+    board(
+        "mixing",
+        c.t("gm-mix"),
+        &html! {
+            p { (c.t("gm-mix-text")) }
+            div.half {
+                ul { @for s in c.lines("gm-mix-lines") { li { (s) } } }
+                figure { (picture("shot-two-games", "", "(min-width: 1100px) 480px, 90vw", c.t("shot-two-games"), true)) figcaption { (c.t("shot-two-games")) } }
+            }
+        },
+    )
 }
 
 fn presets(c: &Ctx) -> Markup {
-    board("presets", c.t("gm-presets"), &html! {
-        p { (c.rich("preset-text")) }
-        ul { @for k in ["preset-vanilla", "preset-plus", "preset-recommended"] { li { (c.rich(k)) } } }
-        p { (c.t("preset-more")) }
-    })
+    board(
+        "presets",
+        c.t("gm-presets"),
+        &html! {
+            p { (c.rich("preset-text")) }
+            ul { @for k in ["preset-vanilla", "preset-plus", "preset-recommended"] { li { (c.rich(k)) } } }
+            p { (c.t("preset-more")) }
+        },
+    )
 }
 
 fn shots(id: &str) -> &'static [&'static str] {

@@ -1,6 +1,7 @@
 # The texts of the site in English. English is the measure: every key here has to be in the other languages, too (the tests
 # say which are missing). In texts one may write **bold**, `code` and [links](/news) (own pages without the language) or
-# [links](https://…). {name} is filled in by the program. A text of several lines is a list, one line for each entry.
+# [links](https://…). {name} is filled in by the program; {@page-sources} is what the engine calls this in its own menu
+# (data/engine.json, copied by tools/engine.py). A text of several lines is a list, one line for each entry.
 
 # ---- everywhere
 months = "January February March April May June July August September October November December"
@@ -91,7 +92,7 @@ preset-title = "As it was, or a little better"
 preset-text = "What the originals could not do is an option of its own. Three sets choose for you, and you can change every single one."
 preset-vanilla = "**Vanilla** plays as close to the original as possible."
 preset-plus = "**Vanilla+** feels the same, with obvious conveniences and repaired faults."
-preset-recommended = "**Recommended** goes a bit further, for example with replays and split screen, without changing how the game is played."
+preset-recommended = "**{@page-preset-recommended}** goes a bit further, for example with replays and split screen, without changing how the game is played."
 preset-more = "The very first start asks which one you would like."
 
 maps-title = "Maps from your own hand"
@@ -114,6 +115,7 @@ inn-all = "All open games"
 
 arena-title = "The arena"
 arena-text = "Ranked matches, one against one, over Warpzone. Everybody begins with five placement matches, and every quarter of a year a new season starts."
+arena-text-soon = "Ranked matches, one against one, over Warpzone: they come with one of the next versions. Everybody begins with five placement matches, and every quarter of a year a new season starts."
 arena-none = "Nobody stands on the ladder of this season yet. The first place is still free."
 arena-soon = "Leagues and tournaments come next."
 arena-ladder = "To the ladder"
@@ -169,21 +171,21 @@ os-macos = "macOS"
 os-android = "Android"
 os-portmaster = "PortMaster"
 steps-setup = """
-Start the file and press **Install**. No administrator is needed.
+Start the file and press **{@page-setup-install-ok}**. No administrator is needed.
 Windows says that the program is unknown: it does so with every program without a paid certificate. Choose **More info**, then **Run anyway**.
 The setup looks for your games by itself. It can also put everything into one folder, for a stick, or only start the game.
 To remove it: Settings → Apps, like any other program. Your savegames stay if you want."""
 steps-windows = """
 Unpack the file into a folder of your own and start `wusel-engine.exe`.
 Windows says that the program is unknown: it does so with every program without a paid certificate. Choose **More info**, then **Run anyway**.
-The engine looks for your games by itself. If it misses one, choose its folder on the page **Games and add-ons**."""
+The engine looks for your games by itself. If it misses one, choose its folder on the page **{@page-sources}**."""
 steps-linux = """
 Unpack the file and start `wusel-engine`. It runs from any folder.
-The engine looks for your games by itself. If it misses one, choose its folder on the page **Games and add-ons**."""
+The engine looks for your games by itself. If it misses one, choose its folder on the page **{@page-sources}**."""
 steps-linux-setup = """
 Unpack the file and start `wusel-engine`. It runs from any folder.
 Would you like it in your menu? Start `wusel-engine-setup` once instead. It needs no administrator.
-The engine looks for your games by itself. If it misses one, choose its folder on the page **Games and add-ons**."""
+The engine looks for your games by itself. If it misses one, choose its folder on the page **{@page-sources}**."""
 steps-deck = """
 Unpack the file in Desktop Mode.
 In Steam choose **Games → Add a Non-Steam Game to My Library…** and pick `wusel-engine`.
@@ -287,7 +289,7 @@ ct-lead = "What players have made in more than 25 years. These are the pages of 
 ct-how = "How to get it into the game"
 ct-how-steps = """
 Open the maker's page and load the file. Leave it packed: ZIP and 7z are fine.
-In the engine, open **Games and add-ons** and drop the file on the window, or let it look in your downloads.
+In the engine, open **{@page-sources}** and drop the file on the window, or let it look in your downloads.
 Maps and missions then stand beside those of the game."""
 ct-all = "All"
 ct-game = "Game"
@@ -332,12 +334,14 @@ ld-games = "Matches"
 ld-won = "Won"
 ld-none = "Nobody stands on the ladder of this season yet"
 ld-none-text = "Everybody plays five matches first, so that the ladder can judge fairly. The first place is still free."
+ld-soon = "The ladder opens soon"
+ld-soon-text = "Ranked matches come with one of the next versions of the engine. Everybody then plays five matches first, so that the ladder can judge fairly. The first place is still free."
 ld-placing-one = "One player is on the way there."
 ld-placing-other = "{n} players are on the way there."
 ld-how = "How to take part"
 ld-how-steps = """
 Install the engine through [Warpzone](https://warpzone.gg) and choose a name.
-In the engine, open **Ranked match**. It finds somebody of your strength.
+In the engine, open **{@page-ranked}**. It finds somebody of your strength.
 After five matches you stand here. A match counts for the current season; every quarter of a year a new one begins."""
 ld-fair = "The rules are the same for both, and an unfinished match cannot be undone by leaving it."
 ld-top = "At the top"
@@ -380,7 +384,7 @@ tm-title = "Tournaments"
 tm-lead = "One evening, one bracket, one winner: that is the plan."
 tm-soon = "There are none yet"
 tm-soon-text = "Tournaments come next, together with leagues. As soon as the first one is announced, it stands here: with its bracket, the running matches, and a way to look on."
-tm-soon-until = "Until then: the [ladder](/ladder) is open, and [open games](/watch) can be found any time."
+tm-soon-until = "Until then, [open games](/watch) can be found any time."
 tm-none = "No tournament is announced at the moment."
 tm-upcoming = "Soon"
 tm-running = "Running"
@@ -417,7 +421,7 @@ wt-watch = "Look on"
 wt-open = "Open games"
 wt-running = "Matches to look on at"
 wt-none = "Nobody has an open game at the moment"
-wt-none-text = "Open one yourself: in the engine choose **Free play** and set **Open to** to **Everybody**. It appears here at once, and others can join with one click."
+wt-none-text = "Open one yourself: in the engine choose **{@page-free}** and set **{@page-door}** to **{@page-door-public}**. It appears here at once, and others can join with one click."
 wt-watch-none = "No match can be watched at the moment."
 wt-map = "Map"
 wt-players = "{a} of {b} players"
@@ -438,7 +442,7 @@ rp-how = "How to watch one"
 rp-how-steps = """
 Load the file and open it with the engine, or drop it on its window.
 Go forwards and backwards on the line of time. Marks show where people fought and lost houses.
-**Play on from here** makes a match of it: alone, or with friends."""
+**{@replay-play-on}** makes a match of it: alone, or with friends."""
 rp-get = "Load the replay"
 rp-length = "{n} minutes"
 rp-version = "Version {v}"

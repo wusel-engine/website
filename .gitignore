@@ -4,3 +4,4 @@
 /state/
 /deploy.env
 __pycache__/
+/dist/

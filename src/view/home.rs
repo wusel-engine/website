@@ -43,7 +43,7 @@ pub fn page(c: &Ctx) -> Page {
             })))
             @if c.on("ladder") {
                 (place("arena", "right", board("arena", c.t("arena-title"), &html! {
-                    p { (c.rich("arena-text")) }
+                    p { (c.rich(if c.cfg.soon("ranked") { "arena-text-soon" } else { "arena-text" })) }
                     div data-live="top" { (play::top(c)) }
                     @if c.data.tournaments.is_empty() { p { (c.t("arena-soon")) } }
                     p.go {

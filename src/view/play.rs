@@ -54,10 +54,12 @@ pub fn ladder(c: &Ctx, queue: Option<&str>, season: Option<&str>) -> Page {
                     } } }
                 }
             } @else { (sheet("", "", &empty(c.t("ld-off"), &html!()))) }
-            (board("how", c.t("ld-how"), &html! {
-                ol.steps { @for s in c.lines("ld-how-steps") { li { (s) } } }
-                p.small { (c.t("ld-fair")) }
-            }))
+            @if !c.cfg.soon("ranked") {
+                (board("how", c.t("ld-how"), &html! {
+                    ol.steps { @for s in c.lines("ld-how-steps") { li { (s) } } }
+                    p.small { (c.t("ld-fair")) }
+                }))
+            }
         }
     };
     found(c.t("ld-title"), c.t("ld-lead"), body)
@@ -75,7 +77,7 @@ pub fn standings(c: &Ctx, queue: &str, season: &str) -> Option<Markup> {
 fn standings_of(c: &Ctx, t: &Standings) -> Markup {
     let placing = html!(@if t.placing > 0 { p.placing { (c.n("ld-placing", t.placing)) } });
     if t.standings.is_empty() {
-        return html!((empty(c.t("ld-none"), &html!((c.t("ld-none-text"))))) (placing));
+        return html!((if c.cfg.soon("ranked") { empty(c.t("ld-soon"), &html!((c.t("ld-soon-text")))) } else { empty(c.t("ld-none"), &html!((c.t("ld-none-text")))) })(placing));
     }
     html! {
         table.ranks {
@@ -256,7 +258,7 @@ pub fn tournaments(c: &Ctx) -> Page {
 }
 
 pub fn tournament_list(c: &Ctx) -> Markup {
-    if !c.data.features.contains("tournaments") {
+    if !c.data.features.contains("tournaments") || !c.data.tournaments.iter().all(Tournament::known) {
         return sheet("", "", &html!((empty(c.t("tm-soon"), &html!((c.t("tm-soon-text"))))) p { (c.rich("tm-soon-until")) }));
     }
     if c.data.tournaments.is_empty() {

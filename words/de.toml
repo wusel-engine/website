@@ -89,7 +89,7 @@ preset-title = "Wie damals, oder etwas bequemer"
 preset-text = "Alles, was die Originale nicht konnten, ist eine eigene Einstellung. Drei Vorgaben wählen für dich, und jede einzelne kannst du ändern."
 preset-vanilla = "**Vanilla** spielt so nah am Original wie möglich."
 preset-plus = "**Vanilla+** fühlt sich genauso an, mit naheliegenden Erleichterungen und behobenen Fehlern."
-preset-recommended = "**Empfohlen** geht ein Stück weiter, zum Beispiel mit Wiederholungen und geteiltem Bildschirm, ohne das Spiel selbst zu verändern."
+preset-recommended = "**{@page-preset-recommended}** geht ein Stück weiter, zum Beispiel mit Wiederholungen und geteiltem Bildschirm, ohne das Spiel selbst zu verändern."
 preset-more = "Der allererste Start fragt, was dir lieber ist."
 
 maps-title = "Karten aus deiner Hand"
@@ -112,6 +112,7 @@ inn-all = "Alle offenen Spiele"
 
 arena-title = "Die Arena"
 arena-text = "Ranglistenspiele eins gegen eins, über Warpzone. Alle beginnen mit fünf Einstufungsspielen, und jedes Vierteljahr startet eine neue Saison."
+arena-text-soon = "Ranglistenspiele eins gegen eins, über Warpzone: Sie kommen mit einer der nächsten Versionen. Alle beginnen mit fünf Einstufungsspielen, und jedes Vierteljahr startet eine neue Saison."
 arena-none = "In dieser Saison steht noch niemand auf der Rangliste. Der erste Platz ist noch frei."
 arena-soon = "Ligen und Turniere kommen als Nächstes."
 arena-ladder = "Zur Rangliste"
@@ -167,21 +168,21 @@ os-macos = "macOS"
 os-android = "Android"
 os-portmaster = "PortMaster"
 steps-setup = """
-Starte die Datei und drücke **Installieren**. Administratorrechte braucht es nicht.
+Starte die Datei und drücke **{@page-setup-install-ok}**. Administratorrechte braucht es nicht.
 Windows sagt, das Programm sei unbekannt: Das tut es bei jedem Programm ohne bezahltes Zertifikat. Wähle **Weitere Informationen**, dann **Trotzdem ausführen**.
 Das Setup sucht deine Spiele selbst. Es kann auch alles in einen einzigen Ordner legen, etwa für einen Stick, oder das Spiel nur starten.
 Entfernen kannst du es wie jedes andere Programm: Einstellungen → Apps. Deine Spielstände bleiben, wenn du willst."""
 steps-windows = """
 Entpacke die Datei in einen eigenen Ordner und starte `wusel-engine.exe`.
 Windows sagt, das Programm sei unbekannt: Das tut es bei jedem Programm ohne bezahltes Zertifikat. Wähle **Weitere Informationen**, dann **Trotzdem ausführen**.
-Die Engine sucht deine Spiele selbst. Fehlt eines, wähle seinen Ordner auf der Seite **Spiele und Zusätze**."""
+Die Engine sucht deine Spiele selbst. Fehlt eines, wähle seinen Ordner auf der Seite **{@page-sources}**."""
 steps-linux = """
 Entpacke die Datei und starte `wusel-engine`. Es läuft aus jedem Ordner.
-Die Engine sucht deine Spiele selbst. Fehlt eines, wähle seinen Ordner auf der Seite **Spiele und Zusätze**."""
+Die Engine sucht deine Spiele selbst. Fehlt eines, wähle seinen Ordner auf der Seite **{@page-sources}**."""
 steps-linux-setup = """
 Entpacke die Datei und starte `wusel-engine`. Es läuft aus jedem Ordner.
 Möchtest du es im Startmenü haben? Dann starte stattdessen einmal `wusel-engine-setup`. Administratorrechte braucht es nicht.
-Die Engine sucht deine Spiele selbst. Fehlt eines, wähle seinen Ordner auf der Seite **Spiele und Zusätze**."""
+Die Engine sucht deine Spiele selbst. Fehlt eines, wähle seinen Ordner auf der Seite **{@page-sources}**."""
 steps-deck = """
 Entpacke die Datei im Desktop-Modus.
 Wähle in Steam **Spiele → Steam-fremdes Spiel zu meiner Bibliothek hinzufügen …** und nimm `wusel-engine`.
@@ -285,7 +286,7 @@ ct-lead = "Was Spieler in mehr als 25 Jahren gemacht haben. Hier geht es zu den 
 ct-how = "So kommt es ins Spiel"
 ct-how-steps = """
 Öffne die Seite des Machers und lade die Datei. Lass sie gepackt: ZIP und 7z sind in Ordnung.
-Öffne in der Engine **Spiele und Zusätze** und zieh die Datei auf das Fenster, oder lass die Engine in deinen Downloads nachsehen.
+Öffne in der Engine **{@page-sources}** und zieh die Datei auf das Fenster, oder lass die Engine in deinen Downloads nachsehen.
 Karten und Missionen stehen dann neben denen des Spiels."""
 ct-all = "Alle"
 ct-game = "Spiel"
@@ -330,12 +331,14 @@ ld-games = "Spiele"
 ld-won = "Gewonnen"
 ld-none = "In dieser Saison steht noch niemand auf der Rangliste"
 ld-none-text = "Alle spielen zuerst fünf Partien, damit die Rangliste gerecht urteilen kann. Der erste Platz ist noch frei."
+ld-soon = "Die Rangliste öffnet bald"
+ld-soon-text = "Ranglistenspiele kommen mit einer der nächsten Versionen der Engine. Alle spielen dann erst fünf Partien, damit die Rangliste gerecht urteilt. Der erste Platz ist noch frei."
 ld-placing-one = "Eine Person ist auf dem Weg dorthin."
 ld-placing-other = "{n} Spieler sind auf dem Weg dorthin."
 ld-how = "So machst du mit"
 ld-how-steps = """
 Installiere die Engine über [Warpzone](https://warpzone.gg) und wähle einen Namen.
-Öffne in der Engine **Ranglistenspiel**. Sie sucht dir jemanden, der ähnlich stark ist.
+Öffne in der Engine **{@page-ranked}**. Sie sucht dir jemanden, der ähnlich stark ist.
 Nach fünf Partien stehst du hier. Jede Partie zählt für die laufende Saison; jedes Vierteljahr beginnt eine neue."""
 ld-fair = "Die Regeln sind für beide gleich, und wer eine Partie verlässt, macht sie damit nicht ungeschehen."
 ld-top = "Ganz oben"
@@ -378,7 +381,7 @@ tm-title = "Turniere"
 tm-lead = "Ein Abend, ein Turnierbaum, ein Sieger: So ist es gedacht."
 tm-soon = "Noch gibt es keine"
 tm-soon-text = "Turniere kommen als Nächstes, zusammen mit Ligen. Sobald das erste angekündigt ist, steht es hier: mit Turnierbaum, laufenden Partien und einem Weg zum Zuschauen."
-tm-soon-until = "Bis dahin: Die [Rangliste](/ladder) ist offen, und [offene Spiele](/watch) findest du jederzeit."
+tm-soon-until = "Bis dahin findest du jederzeit [offene Spiele](/watch)."
 tm-none = "Im Moment ist kein Turnier angekündigt."
 tm-upcoming = "Demnächst"
 tm-running = "Läuft gerade"
@@ -415,7 +418,7 @@ wt-watch = "Zuschauen"
 wt-open = "Offene Spiele"
 wt-running = "Partien zum Zuschauen"
 wt-none = "Gerade hat niemand ein offenes Spiel"
-wt-none-text = "Mach selbst eins auf: Wähle in der Engine **Freies Spiel** und stelle **Offen für** auf **Alle**. Es erscheint sofort hier, und andere können mit einem Klick mitspielen."
+wt-none-text = "Mach selbst eins auf: Wähle in der Engine **{@page-free}** und stelle **{@page-door}** auf **{@page-door-public}**. Es erscheint sofort hier, und andere können mit einem Klick mitspielen."
 wt-watch-none = "Im Moment gibt es keine Partie zum Zuschauen."
 wt-map = "Karte"
 wt-players = "{a} von {b} Spielern"
@@ -436,7 +439,7 @@ rp-how = "So siehst du dir eine an"
 rp-how-steps = """
 Lade die Datei und öffne sie mit der Engine, oder zieh sie auf ihr Fenster.
 Auf der Zeitleiste geht es vor und zurück. Marken zeigen, wo gekämpft wurde und Häuser fielen.
-**Von hier weiterspielen** macht eine Partie daraus: allein oder mit Freunden."""
+**{@replay-play-on}** macht eine Partie daraus: allein oder mit Freunden."""
 rp-get = "Wiederholung laden"
 rp-length = "{n} Minuten"
 rp-version = "Version {v}"

@@ -89,7 +89,7 @@ preset-title = "Comme autrefois, ou un peu mieux"
 preset-text = "Tout ce que les originaux ne savaient pas faire est une option à part. Trois réglages choisissent pour toi, et tu peux changer chaque option."
 preset-vanilla = "**Vanilla** se joue aussi près que possible de l'original."
 preset-plus = "**Vanilla+** donne la même sensation, avec des commodités évidentes et des défauts réparés."
-preset-recommended = "**Recommandé** va un peu plus loin, par exemple avec les rediffusions et l'écran partagé, sans changer la façon de jouer."
+preset-recommended = "**{@page-preset-recommended}** va un peu plus loin, par exemple avec les rediffusions et l'écran partagé, sans changer la façon de jouer."
 preset-more = "Le tout premier démarrage te demande ce que tu préfères."
 
 maps-title = "Des cartes de ta main"
@@ -112,6 +112,7 @@ inn-all = "Toutes les parties ouvertes"
 
 arena-title = "L'arène"
 arena-text = "Des parties classées, un contre un, par Warpzone. Tout le monde commence par cinq parties de placement, et une nouvelle saison débute chaque trimestre."
+arena-text-soon = "Des parties classées, un contre un, par Warpzone : elles arrivent avec l'une des prochaines versions. Tout le monde commence par cinq parties de placement, et une nouvelle saison débute chaque trimestre."
 arena-none = "Personne ne figure encore au classement de cette saison. La première place est toujours libre."
 arena-soon = "Les ligues et les tournois sont la prochaine étape."
 arena-ladder = "Vers le classement"
@@ -167,21 +168,21 @@ os-macos = "macOS"
 os-android = "Android"
 os-portmaster = "PortMaster"
 steps-setup = """
-Lance le fichier et appuie sur **Installer**. Aucun administrateur n'est nécessaire.
+Lance le fichier et appuie sur **{@page-setup-install-ok}**. Aucun administrateur n'est nécessaire.
 Windows dit que le programme est inconnu : il le fait pour tout programme sans certificat payant. Choisis **Informations complémentaires**, puis **Exécuter quand même**.
 L'installateur cherche tes jeux tout seul. Il peut aussi tout mettre dans un seul dossier, pour une clé USB, ou simplement lancer le jeu.
 Pour le retirer : Paramètres → Applications, comme tout autre programme. Tes sauvegardes restent si tu le veux."""
 steps-windows = """
 Décompresse le fichier dans un dossier à lui et lance `wusel-engine.exe`.
 Windows dit que le programme est inconnu : il le fait pour tout programme sans certificat payant. Choisis **Informations complémentaires**, puis **Exécuter quand même**.
-Le moteur cherche tes jeux tout seul. S'il en manque un, choisis son dossier sur la page **Jeux et ajouts**."""
+Le moteur cherche tes jeux tout seul. S'il en manque un, choisis son dossier sur la page **{@page-sources}**."""
 steps-linux = """
 Décompresse le fichier et lance `wusel-engine`. Il fonctionne depuis n'importe quel dossier.
-Le moteur cherche tes jeux tout seul. S'il en manque un, choisis son dossier sur la page **Jeux et ajouts**."""
+Le moteur cherche tes jeux tout seul. S'il en manque un, choisis son dossier sur la page **{@page-sources}**."""
 steps-linux-setup = """
 Décompresse le fichier et lance `wusel-engine`. Il fonctionne depuis n'importe quel dossier.
 Tu le veux dans ton menu ? Lance une fois `wusel-engine-setup` à la place. Il n'a pas besoin d'administrateur.
-Le moteur cherche tes jeux tout seul. S'il en manque un, choisis son dossier sur la page **Jeux et ajouts**."""
+Le moteur cherche tes jeux tout seul. S'il en manque un, choisis son dossier sur la page **{@page-sources}**."""
 steps-deck = """
 Décompresse le fichier en mode Bureau.
 Dans Steam, choisis **Jeux → Ajouter un jeu non Steam à ma bibliothèque…** et prends `wusel-engine`.
@@ -285,7 +286,7 @@ ct-lead = "Ce que des joueurs ont créé en plus de 25 ans. Voici les pages de l
 ct-how = "Comment l'amener dans le jeu"
 ct-how-steps = """
 Ouvre la page de l'auteur et télécharge le fichier. Laisse-le compressé : ZIP et 7z conviennent.
-Dans le moteur, ouvre **Jeux et ajouts** et dépose le fichier sur la fenêtre, ou laisse-le chercher dans tes téléchargements.
+Dans le moteur, ouvre **{@page-sources}** et dépose le fichier sur la fenêtre, ou laisse-le chercher dans tes téléchargements.
 Les cartes et les missions se trouvent alors à côté de celles du jeu."""
 ct-all = "Tout"
 ct-game = "Jeu"
@@ -330,12 +331,14 @@ ld-games = "Parties"
 ld-won = "Gagnées"
 ld-none = "Personne ne figure encore au classement de cette saison"
 ld-none-text = "Chacun joue d'abord cinq parties, pour que le classement puisse juger équitablement. La première place est toujours libre."
+ld-soon = "Le classement ouvre bientôt"
+ld-soon-text = "Les parties classées arrivent avec l'une des prochaines versions du moteur. Chacun jouera d'abord cinq parties, pour que le classement puisse juger équitablement. La première place est toujours libre."
 ld-placing-one = "Un joueur est en chemin."
 ld-placing-other = "{n} joueurs sont en chemin."
 ld-how = "Comment participer"
 ld-how-steps = """
 Installe le moteur par [Warpzone](https://warpzone.gg) et choisis un nom.
-Dans le moteur, ouvre **Partie classée**. Il trouve quelqu'un de ta force.
+Dans le moteur, ouvre **{@page-ranked}**. Il trouve quelqu'un de ta force.
 Après cinq parties, tu figures ici. Une partie compte pour la saison en cours ; une nouvelle commence chaque trimestre."""
 ld-fair = "Les règles sont les mêmes pour les deux, et quitter une partie ne l'annule pas."
 ld-top = "Tout en haut"
@@ -378,7 +381,7 @@ tm-title = "Tournois"
 tm-lead = "Une soirée, un tableau, un vainqueur : voilà le plan."
 tm-soon = "Il n'y en a pas encore"
 tm-soon-text = "Les tournois sont la prochaine étape, avec les ligues. Dès que le premier sera annoncé, il se trouvera ici : avec son tableau, les parties en cours et de quoi les regarder."
-tm-soon-until = "D'ici là : le [classement](/ladder) est ouvert, et des [parties ouvertes](/watch) se trouvent à tout moment."
+tm-soon-until = "D'ici là, des [parties ouvertes](/watch) se trouvent à tout moment."
 tm-none = "Aucun tournoi n'est annoncé pour le moment."
 tm-upcoming = "Bientôt"
 tm-running = "En cours"
@@ -415,7 +418,7 @@ wt-watch = "Regarder"
 wt-open = "Parties ouvertes"
 wt-running = "Parties à regarder"
 wt-none = "Personne n'a de partie ouverte pour le moment"
-wt-none-text = "Ouvres-en une : dans le moteur, choisis **Partie libre** et mets **Ouverte à** sur **Tous**. Elle apparaît ici aussitôt, et les autres la rejoignent d'un clic."
+wt-none-text = "Ouvres-en une : dans le moteur, choisis **{@page-free}** et mets **{@page-door}** sur **{@page-door-public}**. Elle apparaît ici aussitôt, et les autres la rejoignent d'un clic."
 wt-watch-none = "Aucune partie ne peut être regardée pour le moment."
 wt-map = "Carte"
 wt-players = "{a} joueurs sur {b}"
@@ -436,7 +439,7 @@ rp-how = "Comment en regarder une"
 rp-how-steps = """
 Télécharge le fichier et ouvre-le avec le moteur, ou dépose-le sur sa fenêtre.
 Avance et recule sur la ligne du temps. Des repères montrent où l'on s'est battu et où l'on a perdu des maisons.
-**Reprendre la partie ici** en refait une partie : en solo ou avec des amis."""
+**{@replay-play-on}** en refait une partie : en solo ou avec des amis."""
 rp-get = "Télécharger la rediffusion"
 rp-length = "{n} minutes"
 rp-version = "Version {v}"

@@ -67,16 +67,35 @@ impl Lang {
     }
 }
 
+/// The names of the engine's own pages and buttons, as `tools/engine.py` copied them: `{@page-sources}` in our texts.
+fn with_engine(l: Lang, mut texts: HashMap<String, String>) -> HashMap<String, String> {
+    let engine: HashMap<String, HashMap<String, String>> = serde_json::from_str(include_str!("../data/engine.json")).expect("data/engine.json can be read");
+    for (key, word) in &engine[l.tag()] {
+        let hole = format!("{{@{key}}}");
+        texts.values_mut().filter(|t| t.contains(&hole)).for_each(|t| *t = t.replace(&hole, word));
+    }
+    if l == Lang::Fr {
+        // no line begins with a colon or ends with an opening quotation mark
+        for t in texts.values_mut() {
+            for c in [";", ":", "?", "!", "»"] {
+                *t = t.replace(&format!(" {c}"), &format!("\u{a0}{c}"));
+            }
+            *t = t.replace("« ", "«\u{a0}");
+        }
+    }
+    texts
+}
+
 static WORDS: LazyLock<[HashMap<String, String>; 6]> = LazyLock::new(|| {
     [
-        include_str!("../words/en.toml"),
-        include_str!("../words/de.toml"),
-        include_str!("../words/es.toml"),
-        include_str!("../words/fr.toml"),
-        include_str!("../words/ru.toml"),
-        include_str!("../words/zh-Hans.toml"),
+        (Lang::En, include_str!("../words/en.toml")),
+        (Lang::De, include_str!("../words/de.toml")),
+        (Lang::Es, include_str!("../words/es.toml")),
+        (Lang::Fr, include_str!("../words/fr.toml")),
+        (Lang::Ru, include_str!("../words/ru.toml")),
+        (Lang::Zh, include_str!("../words/zh-Hans.toml")),
     ]
-    .map(|t| toml::from_str(t).expect("words/*.toml can be read"))
+    .map(|(l, t)| with_engine(l, toml::from_str(t).unwrap_or_else(|e| panic!("words/{}.toml: {e}", l.tag()))))
 });
 
 pub fn table(l: Lang) -> &'static HashMap<String, String> {

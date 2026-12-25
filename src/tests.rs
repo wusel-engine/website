@@ -21,7 +21,9 @@ fn site_with(data: Data, demo: bool) -> Site {
 
 /// The made-up data, shown as if it were real: what the public site looks like on a good day.
 fn busy() -> Site {
-    site_with(demo::data(), false)
+    let mut cfg = config::Config::load().unwrap();
+    cfg.soon.clear();
+    Site::new(Arc::new(cfg), Arc::new(poll::Store::new(demo::data())))
 }
 
 fn quiet() -> Site {
@@ -90,7 +92,7 @@ fn whole(at: &str, page: &str, l: Lang) {
     assert!(title.chars().count() > 5 && title.chars().count() < 110, "{at}: title {title:?}");
     assert!(!values(page, "content")[1].is_empty(), "{at}: no description");
     // nothing left to be filled in, no markup of ours left over, nothing empty
-    for bad in ["{n}", "{v}", "{who}", "{when}", "{name}", "{date}", "{a}", "{b}", "{s}", "{os}", "{l}", "{p}", "**", "](", "href=\"\"", "src=\"\"", "undefined", "<p></p>", "<li></li>", "<h2></h2>"] {
+    for bad in ["{@", "{n}", "{v}", "{who}", "{when}", "{name}", "{date}", "{a}", "{b}", "{s}", "{os}", "{l}", "{p}", "**", "](", "href=\"\"", "src=\"\"", "undefined", "<p></p>", "<li></li>", "<h2></h2>"] {
         assert!(!page.contains(bad), "{at}: {bad}");
     }
     let ids = values(page, "id");
@@ -168,10 +170,14 @@ fn words_are_used() {
         code += &std::fs::read_to_string(f).unwrap();
     }
     let made = ["shot-", "dl-kind-", "steps-", "os-", "s1", "s2", "s3", "s4", "wl", "th-", "ct-", "tm-", "state-", "preset-", "nav-"];
-    let unused: Vec<_> = words::table(Lang::En).keys().filter(|k| !made.iter().any(|m| k.starts_with(m))).filter(|k| {
-        let stem = k.trim_end_matches("-one").trim_end_matches("-other").trim_end_matches("-zero");
-        !code.contains(&format!("\"{k}\"")) && !code.contains(&format!("\"{stem}\""))
-    }).collect();
+    let unused: Vec<_> = words::table(Lang::En)
+        .keys()
+        .filter(|k| !made.iter().any(|m| k.starts_with(m)))
+        .filter(|k| {
+            let stem = k.trim_end_matches("-one").trim_end_matches("-other").trim_end_matches("-zero");
+            !code.contains(&format!("\"{k}\"")) && !code.contains(&format!("\"{stem}\""))
+        })
+        .collect();
     assert!(unused.is_empty(), "{unused:?}");
 }
 
@@ -425,6 +431,18 @@ fn an_outage_is_said() {
     let s = site_with(d, false);
     assert!(html(&get(&s, "/en/watch")).contains("Warpzone does not answer"));
     assert!(!html(&get(&busy(), "/en/watch")).contains("Warpzone does not answer"));
+}
+
+/// What the released engine cannot do yet is not offered.
+#[test]
+fn soon_is_not_now() {
+    let mut s = busy();
+    let now = |s: &Site| (html(&get(s, "/en/ladder")).contains("How to take part"), html(&get(s, "/en/")).contains("they come with one of the next versions"));
+    assert_eq!(now(&s), (true, false));
+    let mut cfg = config::Config::load().unwrap();
+    cfg.soon = vec!["ranked".into()];
+    s = Site::new(Arc::new(cfg), s.store.clone());
+    assert_eq!(now(&s), (false, true));
 }
 
 #[test]

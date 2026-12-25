@@ -60,11 +60,7 @@ fn main() {
     }
     let first = fs::read_to_string("web/first.js").unwrap();
     let first = first.lines().filter(|l| !l.trim_start().starts_with("//")).map(str::trim).collect::<Vec<_>>().join("");
-    fs::write(
-        out.join("assets.rs"),
-        format!("pub static FILES: &[File] = &[\n{table}];\npub const FIRST_JS: &str = {first:?};\n"),
-    )
-    .unwrap();
+    fs::write(out.join("assets.rs"), format!("pub static FILES: &[File] = &[\n{table}];\npub const FIRST_JS: &str = {first:?};\n")).unwrap();
 }
 
 /// One file; the answer is its address.

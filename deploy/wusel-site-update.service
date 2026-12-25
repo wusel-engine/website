@@ -1,0 +1,23 @@
+[Unit]
+Description=Looks for a new release of the Wusel Engine site
+After=docker.service network-online.target
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I /opt/wusel-site/update.py
+Environment=HOME=/opt/wusel-site/home DOCKER_CONFIG=/opt/wusel-site/home
+TimeoutStartSec=15min
+Nice=10
+# it may write in its own folder and speak with docker, nothing else
+ProtectSystem=strict
+ReadWritePaths=/opt/wusel-site
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+NoNewPrivileges=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+SuccessExitStatus=1

@@ -295,6 +295,10 @@ pub struct Tournament {
 }
 
 impl Tournament {
+    /// Whether Warpzone tells it in the form this site understands.
+    pub fn known(&self) -> bool {
+        !self.id.is_empty() && !self.name.is_empty() && ["upcoming", "running", "finished", "cancelled"].contains(&self.state.as_str())
+    }
     pub fn title(&self, l: Lang) -> &str {
         match said(&self.name_i18n, l) {
             "" => &self.name,

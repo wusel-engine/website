@@ -1,0 +1,49 @@
+# The site on its server: twice, "blue" and "green", of which one runs. A new version starts in the free place, and only
+# when it answers well does the old one stop (update.py does that). nginx asks whichever is there.
+#
+# This file is installed by hand (README.md) and never comes with a release: what is in a release can only decide what
+# happens inside a container that may do nothing but answer and ask the net.
+name: wusel-site
+
+x-site: &site
+  pull_policy: never
+  user: "10001:10001"
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  mem_limit: 256m
+  memswap_limit: 256m
+  pids_limit: 64
+  cpus: 2
+  restart: unless-stopped
+  stop_grace_period: 10s
+  environment:
+    SITE_LISTEN: 0.0.0.0:8620
+    SITE_STATE: /state
+    SITE_UPDATE: /update/last.json
+  env_file:
+    - path: site.env          # other settings of this server, if there are any
+      required: false
+  volumes:
+    - ./state:/state          # the last good data; belongs to 10001
+    - ./update:/update:ro     # how the last update went, for /version
+  healthcheck:
+    test: ["CMD", "/wusel-site", "--health"]
+    interval: 30s
+    timeout: 5s
+    retries: 3
+    start_period: 5s
+    start_interval: 1s
+  logging:
+    driver: json-file
+    options: { max-size: 5m, max-file: "3" }
+
+services:
+  blue:
+    <<: *site
+    image: wusel-site:${BLUE:-none}
+    ports: ["127.0.0.1:8620:8620"]
+  green:
+    <<: *site
+    image: wusel-site:${GREEN:-none}
+    ports: ["127.0.0.1:8621:8620"]

@@ -1,0 +1,10 @@
+[Unit]
+Description=Every two minutes: is there a new release of the Wusel Engine site?
+
+[Timer]
+OnBootSec=1min
+OnUnitInactiveSec=2min
+RandomizedDelaySec=15s
+
+[Install]
+WantedBy=timers.target
