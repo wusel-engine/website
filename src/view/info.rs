@@ -35,7 +35,7 @@ pub fn missing(c: &Ctx) -> Page {
 // ---- download --------------------------------------------------------------------------------------------------------------------
 
 /// The systems and the files that are for them, best one first.
-const WAYS: [(&str, &[Kind]); 5] = [("windows", &[Kind::Setup, Kind::Online, Kind::Windows]), ("linux", &[Kind::Linux, Kind::AppImage]), ("macos", &[Kind::Mac]), ("android", &[Kind::Android]), ("portmaster", &[Kind::PortMaster])];
+const WAYS: [(&str, &[Kind]); 5] = [("windows", &[Kind::Online, Kind::Setup, Kind::Windows]), ("linux", &[Kind::Linux, Kind::AppImage]), ("macos", &[Kind::Mac]), ("android", &[Kind::Android]), ("portmaster", &[Kind::PortMaster])];
 
 pub fn download(c: &Ctx) -> Page {
     let github = format!("https://github.com/{}/releases", c.cfg.github);

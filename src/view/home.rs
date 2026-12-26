@@ -112,7 +112,7 @@ fn hero(c: &Ctx) -> Markup {
 /// The right file for this visitor.
 pub fn get(c: &Ctx) -> Markup {
     let kinds: &[Kind] = match c.os {
-        Os::Windows => &[Kind::Setup, Kind::Windows],
+        Os::Windows => &[Kind::Online, Kind::Setup, Kind::Windows],
         Os::Linux => &[Kind::Linux],
         Os::Mac => &[Kind::Mac],
         Os::Android => &[Kind::Android],

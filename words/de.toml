@@ -160,7 +160,7 @@ dl-check = "Prüfsumme (SHA-256)"
 dl-check-about = "Die Prüfsumme muss niemand ansehen. Sie ist für alle, die sichergehen wollen, dass eine Datei so angekommen ist, wie sie gemacht wurde."
 dl-copy = "Kopieren"
 dl-copied = "Kopiert"
-dl-kind-setup = "Windows, zum Installieren"
+dl-kind-setup = "Windows, alles in einer Datei: auch ohne Internet zu installieren"
 dl-kind-online = "Windows, kleines Setup, das die neueste Version lädt"
 dl-kind-windows = "Windows, ohne Installation"
 dl-kind-linux = "Linux und Steam Deck"
@@ -178,7 +178,7 @@ os-macos = "macOS"
 os-android = "Android"
 os-portmaster = "PortMaster"
 steps-setup = """
-Starte die Datei und drücke **{@page-setup-install-ok}**. Administratorrechte braucht es nicht.
+Starte die Datei: Sie lädt die neueste Version. Drücke dann **{@page-setup-install-ok}**. Administratorrechte braucht es nicht.
 Windows sagt, das Programm sei unbekannt: Das tut es bei jedem Programm ohne bezahltes Zertifikat. Wähle **Weitere Informationen**, dann **Trotzdem ausführen**.
 Das Setup sucht deine Spiele selbst. Es kann auch alles in einen einzigen Ordner legen, etwa für einen Stick, oder das Spiel nur starten.
 Entfernen kannst du es wie jedes andere Programm: Einstellungen → Apps. Deine Spielstände bleiben, wenn du willst."""

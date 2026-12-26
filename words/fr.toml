@@ -160,7 +160,7 @@ dl-check = "Somme de contrôle (SHA-256)"
 dl-check-about = "Personne n'a besoin de regarder la somme de contrôle. Elle est là pour qui veut s'assurer qu'un fichier est arrivé tel qu'il a été fait."
 dl-copy = "Copier"
 dl-copied = "Copié"
-dl-kind-setup = "Windows, avec installateur"
+dl-kind-setup = "Windows, tout en un seul fichier : s'installe aussi sans internet"
 dl-kind-online = "Windows, petit installateur qui télécharge la dernière version"
 dl-kind-windows = "Windows, sans installation"
 dl-kind-linux = "Linux et Steam Deck"
@@ -178,7 +178,7 @@ os-macos = "macOS"
 os-android = "Android"
 os-portmaster = "PortMaster"
 steps-setup = """
-Lance le fichier et appuie sur **{@page-setup-install-ok}**. Aucun administrateur n'est nécessaire.
+Lance le fichier : il télécharge la dernière version. Appuie ensuite sur **{@page-setup-install-ok}**. Aucun administrateur n'est nécessaire.
 Windows dit que le programme est inconnu : il le fait pour tout programme sans certificat payant. Choisis **Informations complémentaires**, puis **Exécuter quand même**.
 L'installateur cherche tes jeux tout seul. Il peut aussi tout mettre dans un seul dossier, pour une clé USB, ou simplement lancer le jeu.
 Pour le retirer : Paramètres → Applications, comme tout autre programme. Tes sauvegardes restent si tu le veux."""

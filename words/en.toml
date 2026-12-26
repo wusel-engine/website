@@ -163,7 +163,7 @@ dl-check = "Checksum (SHA-256)"
 dl-check-about = "Nobody has to look at the checksum. It is there for people who want to make sure that a file arrived as it was made."
 dl-copy = "Copy"
 dl-copied = "Copied"
-dl-kind-setup = "Windows, with setup"
+dl-kind-setup = "Windows, everything in one file: installs without internet, too"
 dl-kind-online = "Windows, small setup that loads the newest version"
 dl-kind-windows = "Windows, without installing"
 dl-kind-linux = "Linux and Steam Deck"
@@ -181,7 +181,7 @@ os-macos = "macOS"
 os-android = "Android"
 os-portmaster = "PortMaster"
 steps-setup = """
-Start the file and press **{@page-setup-install-ok}**. No administrator is needed.
+Start the file: it loads the newest version. Then press **{@page-setup-install-ok}**. No administrator is needed.
 Windows says that the program is unknown: it does so with every program without a paid certificate. Choose **More info**, then **Run anyway**.
 The setup looks for your games by itself. It can also put everything into one folder, for a stick, or only start the game.
 To remove it: Settings → Apps, like any other program. Your savegames stay if you want."""

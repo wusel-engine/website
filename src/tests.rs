@@ -457,7 +457,13 @@ fn the_right_file() {
     }
     let s = busy();
     let shown = |agent| html(&s.answer(Ask { method: "GET", path: "/en/", host: s.cfg.host(), agent, ..Ask::default() }));
-    assert!(shown("Windows NT 10.0").contains("wusel-engine-setup.exe\""));
+    // Windows: the small setup that loads the newest version, and the whole one where a release has no small one
+    assert!(shown("Windows NT 10.0").contains("Wusel-Engine-Online-Setup.exe\""));
+    let mut whole = demo::data();
+    whole.releases.iter_mut().for_each(|r| r.assets.retain(|a| files::Kind::of(&a.name) != Some(Online)));
+    let whole = site_with(whole, false);
+    let page = html(&whole.answer(Ask { method: "GET", path: "/en/", host: whole.cfg.host(), agent: "Windows NT 10.0", ..Ask::default() }));
+    assert!(page.contains("wusel-engine-setup.exe\""));
     assert!(shown("X11; Linux x86_64").contains("-linux-x86_64.tar.gz\""));
     assert!(!shown("iPhone").contains(".apk\""));
     // a release without a file for macOS: the last one that has one, and said so

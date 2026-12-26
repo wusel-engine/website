@@ -159,7 +159,7 @@ dl-check = "校验和（SHA-256）"
 dl-check-about = "不看校验和也没关系。它是给想确认文件完好无损的人准备的。"
 dl-copy = "复制"
 dl-copied = "已复制"
-dl-kind-setup = "Windows，安装版"
+dl-kind-setup = "Windows，全部在一个文件里：没有网络也能安装"
 dl-kind-online = "Windows，小型安装程序，会下载最新版本"
 dl-kind-windows = "Windows，免安装版"
 dl-kind-linux = "Linux 和 Steam Deck"
@@ -177,7 +177,7 @@ os-macos = "macOS"
 os-android = "Android"
 os-portmaster = "PortMaster"
 steps-setup = """
-启动文件，点击**{@page-setup-install-ok}**。不需要管理员权限。
+启动文件，它会下载最新版本。然后点击**{@page-setup-install-ok}**。不需要管理员权限。
 Windows 会提示程序未知：凡是没有付费证书的程序都会这样。选择**更多信息**，然后选择**仍要运行**。
 安装程序会自动寻找你的游戏。它也可以把一切放进同一个文件夹（例如 U 盘），或者只启动游戏。
 卸载：设置 → 应用，和其他程序一样。如果你愿意，存档会保留。"""
