@@ -326,7 +326,16 @@ fn notes(c: &Ctx, n: &crate::data::News, max: usize) -> Markup {
     let lines = n.lines(c.l);
     html! {
         @if lines.is_empty() { p { (c.t("nw-small")) } }
-        ul.notes { @for s in lines.iter().take(max) { li { (s) } } }
+        // on the page of a version its news stand under the games they are about
+        @let parts = if max == usize::MAX { n.by_game(c.l) } else { Vec::new() };
+        @if parts.len() > 1 {
+            @for (game, lines) in &parts {
+                h3 { @if let Some(g) = game { (c.t(g)) } @else { "Wusel Engine" } }
+                ul.notes { @for s in lines { li { (s) } } }
+            }
+        } @else {
+            ul.notes { @for s in lines.iter().take(max) { li { (s) } } }
+        }
         @if lines.len() > max { p { a href=(c.to(&format!("/news/{}", n.version))) { "… " (c.n("lookout-more", (lines.len() - max) as u64)) } } }
         @if c.l != Lang::En && !n.words.contains_key(c.l.tag()) && !lines.is_empty() { p.small { (c.t("nw-english")) } }
     }

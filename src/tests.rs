@@ -302,6 +302,19 @@ fn strangers_cannot_write_html() {
     assert!(!feed.contains("<script"));
 }
 
+/// The news of a version stand under the games they are about.
+#[test]
+fn news_by_game() {
+    let one = |text: &str| News { version: "0.5.1".into(), text: text.into(), ..Default::default() };
+    let n = one("- Settlers III: smoke\n- One menu for all games\n- The Settlers IV: rings\n- Settlers IV on Windows: dragging\n- 《工人物语 IV》：圆圈\n- The Settlers II and III: signs\n- New option: more\n- Widelands: trees");
+    let is: Vec<_> = n.by_game(Lang::En).into_iter().map(|(g, l)| (g.unwrap_or("all"), l.join(" | "))).collect();
+    let is: Vec<_> = is.iter().map(|(g, l)| (*g, l.as_str())).collect();
+    assert_eq!(is, [("all", "One menu for all games | The Settlers II and III: signs | New option: more"), ("s4", "Rings | Settlers IV on Windows: dragging | 圆圈"), ("s3", "Smoke"), ("wl", "Trees")]);
+    // one part alone needs no heading and keeps its lines
+    assert_eq!(one("- Settlers IV: rings").by_game(Lang::En), [(None, vec!["Settlers IV: rings".to_string()])]);
+    assert!(one("").by_game(Lang::En).is_empty());
+}
+
 #[test]
 fn demo_is_not_for_the_public() {
     let mut c = config::Config::load().unwrap();

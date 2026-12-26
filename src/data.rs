@@ -81,7 +81,57 @@ pub struct News {
     pub words: Texts,
 }
 
+/// The order of the parts of a version's news; what is about everything comes before them.
+const PARTS: [&str; 5] = ["s4", "s3", "s2", "s1", "wl"];
+
+/// The game a line of the notes is about, and the line as it reads below a heading with this name. A line about several
+/// games or none is about the program as a whole. (The engine's page of news does the same: `telling.rs` there.)
+fn about(line: &str) -> (Option<&'static str>, String) {
+    const CHINESE: &str = "工人物语";
+    const ROMAN: [(&str, &str); 4] = [("I", "s1"), ("II", "s2"), ("III", "s3"), ("IV", "s4")];
+    let whole = || (None, line.to_string());
+    let Some((front, rest)) = line.split_once([':', '：']) else { return whole() };
+    let settlers = ["Settlers", "Siedler", CHINESE].iter().any(|n| front.contains(n));
+    if !settlers && !front.contains("Widelands") {
+        return whole();
+    }
+    let (mut games, mut more) = (Vec::new(), false);
+    // digits without a space before them, as in "工人物语4", are words of their own
+    let spaced: String = front.replace(CHINESE, " ").chars().flat_map(|c| if ('1'..='4').contains(&c) { vec![' ', c, ' '] } else { vec![c] }).collect();
+    for word in spaced.split(|c: char| c.is_whitespace() || "《》,.„“”\"()（），、".contains(c)).filter(|w| !w.is_empty()) {
+        let digit = word.parse::<usize>().ok().and_then(|n| ROMAN.get(n.wrapping_sub(1)));
+        match ROMAN.iter().find(|r| r.0 == word).or(digit) {
+            Some(r) if settlers => games.push(r.1),
+            _ if word == "Widelands" => games.push("wl"),
+            _ if ["The", "Die", "Settlers", "Siedler"].contains(&word) => {}
+            _ => more = true,
+        }
+    }
+    games.dedup();
+    match games[..] {
+        // (what stands beside the name, such as "on Windows", belongs to what is told)
+        [game] if more => (Some(game), line.to_string()),
+        [game] => {
+            let mut rest = rest.trim_start().chars();
+            (Some(game), rest.next().map(|c| c.to_uppercase().chain(rest).collect()).unwrap_or_default())
+        }
+        _ => whole(),
+    }
+}
+
 impl News {
+    /// The lines by the game they are about, those about everything first (`None`). One part alone keeps its lines as they are.
+    pub fn by_game(&self, l: Lang) -> Vec<(Option<&'static str>, Vec<String>)> {
+        let lines = self.lines(l);
+        let of: Vec<_> = lines.iter().map(|s| about(s)).collect();
+        let part = |g: Option<&'static str>| (g, of.iter().filter(|o| o.0 == g).map(|o| o.1.clone()).collect::<Vec<_>>());
+        let mut all: Vec<_> = std::iter::once(None).chain(PARTS.map(Some)).map(part).filter(|p| !p.1.is_empty()).collect();
+        if let [one] = &mut all[..] {
+            *one = (None, lines.iter().map(|s| s.to_string()).collect());
+        }
+        all
+    }
+
     /// The lines in this language, without their dashes; lines that are no news (comments, notes about macOS) are left out.
     pub fn lines(&self, l: Lang) -> Vec<&str> {
         let t = self.words.get(l.tag()).unwrap_or(&self.text);
