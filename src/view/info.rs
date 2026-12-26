@@ -111,11 +111,13 @@ fn warning(c: &Ctx) -> Markup {
     let file = "Wusel-Engine-Online-Setup.exe";
     let says = c.f("warn-edge-says", &[("file", file)]);
     let button = |key: &str, hit: bool| html!(span.key.hit[hit] { (c.t(key)) });
+    let sure = c.f("warn-edge-sure", &[("file", file)]);
+    let delete = |hit: bool| html!(span.key.main { (c.t("warn-edge-delete")) span.arrow.hit[hit] { "⌄" } });
     let edge = [
         html!(p.say { (says) } span.dots.hit { "…" }),
         html!(p.say { (says) } span.list { (button("warn-edge-delete", false)) (button("warn-edge-keep", true)) }),
-        html!(p.say { (says) } span.link.hit { (c.t("warn-edge-more")) } span.keys { (button("warn-edge-delete", false)) }),
-        html!(p.say { (says) } span.link.hit { (c.t("warn-edge-anyway")) } span.keys { (button("warn-edge-delete", false)) }),
+        html!(p.sure { (sure) } span.keys { (button("warn-edge-cancel", false)) (delete(true)) }),
+        html!(p.sure { (sure) } span.keys { (button("warn-edge-cancel", false)) (delete(false)) } span.list.under { (button("warn-edge-anyway", true)) }),
     ];
     let win = [
         html!(p.big { (c.t("warn-win-says")) } span.link.hit { (c.t("warn-win-more")) } span.keys { (button("warn-win-dont", false)) }),

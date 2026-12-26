@@ -230,12 +230,13 @@ warn-edge = "Ensuite dans Microsoft Edge"
 warn-edge-says = "{file} n’est pas souvent téléchargé. Vérifiez que vous lui faites confiance."
 warn-edge-delete = "Supprimer"
 warn-edge-keep = "Conserver"
-warn-edge-more = "Afficher plus"
+warn-edge-sure = "Vérifiez que vous faites confiance à {file} avant de l’ouvrir."
+warn-edge-cancel = "Annuler"
 warn-edge-anyway = "Conserver quand même"
 warn-edge-steps = """
 Passe la souris sur le message et appuie sur les trois points **…**
 Choisis **Conserver**
-Dans la fenêtre qui s’ouvre, appuie sur **Afficher plus**
+Dans la fenêtre qui s’ouvre, appuie sur la petite flèche à côté de **Supprimer** (dans les anciennes versions : **Afficher plus**)
 Appuie sur **Conserver quand même**"""
 warn-win = "Et au lancement dans Windows"
 warn-win-says = "Windows a protégé votre ordinateur"

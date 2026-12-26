@@ -233,12 +233,13 @@ warn-edge = "Then in Microsoft Edge"
 warn-edge-says = "{file} isn't commonly downloaded. Make sure you trust it before you open it."
 warn-edge-delete = "Delete"
 warn-edge-keep = "Keep"
-warn-edge-more = "Show more"
+warn-edge-sure = "Make sure you trust {file} before you open it."
+warn-edge-cancel = "Cancel"
 warn-edge-anyway = "Keep anyway"
 warn-edge-steps = """
 Move the mouse over the message and press the three dots **…**
 Choose **Keep**
-In the window that opens, press **Show more**
+In the window that opens, press the small arrow beside **Delete** (in older versions: **Show more**)
 Press **Keep anyway**"""
 warn-win = "And when Windows starts it"
 warn-win-says = "Windows protected your PC"

@@ -229,12 +229,13 @@ warn-edge = "然后在 Microsoft Edge 中"
 warn-edge-says = "{file} 不常被下载。打开前请确保你信任它。"
 warn-edge-delete = "删除"
 warn-edge-keep = "保留"
-warn-edge-more = "显示更多"
+warn-edge-sure = "打开 {file} 前，请确保你信任它。"
+warn-edge-cancel = "取消"
 warn-edge-anyway = "仍然保留"
 warn-edge-steps = """
 把鼠标移到提示上，点击三个点 **…**
 选择**保留**
-在打开的窗口中点击**显示更多**
+在打开的窗口中点击**删除**旁边的小箭头（旧版本中为**显示更多**）
 点击**仍然保留**"""
 warn-win = "以及在 Windows 中启动时"
 warn-win-says = "Windows 已保护你的电脑"

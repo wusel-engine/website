@@ -230,12 +230,13 @@ warn-edge = "Después, en Microsoft Edge"
 warn-edge-says = "{file} no se descarga habitualmente. Asegúrese de que confía en él."
 warn-edge-delete = "Eliminar"
 warn-edge-keep = "Conservar"
-warn-edge-more = "Mostrar más"
+warn-edge-sure = "Asegúrese de que confía en {file} antes de abrirlo."
+warn-edge-cancel = "Cancelar"
 warn-edge-anyway = "Conservar de todos modos"
 warn-edge-steps = """
 Pasa el ratón por el aviso y pulsa los tres puntos **…**
 Elige **Conservar**
-En la ventana que se abre, pulsa **Mostrar más**
+En la ventana que se abre, pulsa la flechita junto a **Eliminar** (en versiones anteriores: **Mostrar más**)
 Pulsa **Conservar de todos modos**"""
 warn-win = "Y al abrirlo en Windows"
 warn-win-says = "Windows protegió su PC"
