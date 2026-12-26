@@ -307,6 +307,7 @@ fn coast(c: &Ctx) -> Markup {
                         a href=(repo) { (c.t("foot-source")) }
                         a href={ (repo) "/wiki" } { (c.t("foot-wiki")) }
                         a href={ (repo) "/issues" } { (c.t("foot-report")) }
+                        @if !c.cfg.discord.is_empty() { a href=(c.cfg.discord) { "Discord" } }
                         a href=(c.cfg.warpzone) { (c.t("foot-warpzone")) }
                         a href="https://github.com/wusel-engine/website" { (c.t("foot-site")) }
                     }

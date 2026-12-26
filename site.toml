@@ -1,5 +1,5 @@
 # Settings of the site. Everything can be set on the server, too, without a new release: SITE_URL, SITE_WARPZONE,
-# SITE_GITHUB, SITE_GAME, SITE_OFF (names of parts, with commas between them), SITE_LISTEN, SITE_STATE, SITE_UPDATE.
+# SITE_GITHUB, SITE_GAME, SITE_DISCORD, SITE_OFF (names of parts, with commas between them), SITE_LISTEN, SITE_STATE, SITE_UPDATE.
 
 # Where the site lives. Links, the feed and the map of the site begin with it; other names that lead here are forwarded.
 url = "https://wusel.warpzone.gg"
@@ -8,6 +8,9 @@ url = "https://wusel.warpzone.gg"
 warpzone = "https://warpzone.gg"
 github = "wusel-engine/wusel-engine"
 game = "wusel-engine"
+
+# The invitation to the Discord server. Empty: no link.
+discord = "https://discord.gg/fzqeXfgyVQ"
 
 # Parts that are switched off: ladder, achievements, tournaments, watch, replays, players, play (the little game)
 off = []

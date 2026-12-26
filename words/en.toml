@@ -53,7 +53,8 @@ foot-free = "Free software under the GNU General Public License, version 3 or la
 # ---- first page
 home-title = "Wusel Engine: The Settlers I to IV on today's computers and phones"
 home-claim = "The Settlers I to IV, at home on today's computers and phones"
-home-lead = "One engine for all four games, and for Widelands: each as you remember it, or freely mixed. Free and open source. All you need is your own copy."
+home-lead = "One engine for all four games, and for Widelands: each as you remember it, or freely mixed. Free and open source."
+need-games = "**You must own the original games.** Nothing of them is in Wusel Engine: no picture, no sound, no map. [Where to buy them](/download#own)"
 get-for = "Download for {os}"
 get-any = "Download"
 get-phone = "Get it for your computer"
@@ -113,6 +114,8 @@ inn-text = "On one screen, on your local network, straight from address to addre
 inn-now = "Open now"
 inn-none = "Nobody has an open game at the moment. Open one yourself: it appears here at once."
 inn-all = "All open games"
+inn-discord = "Find people to play with, ask questions, share ideas: our Discord server is the place, in English and German."
+inn-discord-go = "Join the Discord server"
 
 arena-title = "The arena"
 arena-text = "Ranked matches, one against one, over Warpzone. Everybody begins with five placement matches, and every quarter of a year a new season starts."
@@ -211,7 +214,7 @@ dl-help = "More about installing, and help if something goes wrong: [the handboo
 dl-warpzone = "With Warpzone"
 dl-warpzone-text = "Warpzone is a free launcher and platform for games. It installs the same engine, keeps it up to date and adds online play: open rooms, friends, the ladder, achievements and savegames that follow you. Get the launcher, choose **Wusel Engine**, done."
 dl-warpzone-go = "To Warpzone"
-dl-own = "You need your own games"
+dl-own = "You need the original games"
 dl-own-text = "The engine contains nothing of the games. You need at least one of them: the History Edition from Ubisoft, or the edition from GOG for II, III and IV. Widelands is free, and the engine loads it for you."
 dl-own-links = "Where to buy them. These are plain links, nobody pays us for them:"
 dl-all = "All together"

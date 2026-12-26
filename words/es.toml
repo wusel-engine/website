@@ -50,7 +50,8 @@ foot-free = "Software libre bajo la GNU General Public License, versión 3 o pos
 # ---- inicio
 home-title = "Wusel Engine: The Settlers I a IV en los ordenadores y móviles de hoy"
 home-claim = "The Settlers I a IV, en casa en los ordenadores y móviles de hoy"
-home-lead = "Un solo motor para los cuatro juegos y para Widelands: cada uno como lo recuerdas, o mezclados a tu gusto. Gratis y de código abierto. Solo necesitas tu propia copia."
+home-lead = "Un solo motor para los cuatro juegos y para Widelands: cada uno como lo recuerdas, o mezclados a tu gusto. Gratis y de código abierto."
+need-games = "**Debes tener los juegos originales.** Wusel Engine no contiene nada de ellos: ni imágenes, ni sonidos, ni mapas. [Dónde comprarlos](/download#own)"
 get-for = "Descargar para {os}"
 get-any = "Descargar"
 get-phone = "Consíguelo para tu ordenador"
@@ -110,6 +111,8 @@ inn-text = "En una sola pantalla, en tu red local, directamente de dirección a 
 inn-now = "Abiertas ahora"
 inn-none = "Ahora mismo nadie tiene una partida abierta. Abre una tú: aparece aquí al instante."
 inn-all = "Todas las partidas abiertas"
+inn-discord = "Encontrar compañeros, preguntar, proponer ideas: para eso está nuestro servidor de Discord, en inglés y alemán."
+inn-discord-go = "Entrar en el servidor de Discord"
 
 arena-title = "La arena"
 arena-text = "Partidas clasificatorias, uno contra uno, por Warpzone. Todo el mundo empieza con cinco partidas de posicionamiento, y cada trimestre comienza una nueva temporada."
@@ -208,7 +211,7 @@ dl-help = "Más sobre la instalación, y ayuda si algo sale mal: [el manual](htt
 dl-warpzone = "Con Warpzone"
 dl-warpzone-text = "Warpzone es un lanzador y una plataforma de juegos gratuita. Instala el mismo motor, lo mantiene al día y añade el juego en línea: partidas abiertas, amigos, la clasificación, logros y partidas guardadas que te acompañan. Consigue el lanzador, elige **Wusel Engine** y listo."
 dl-warpzone-go = "A Warpzone"
-dl-own = "Necesitas tus propios juegos"
+dl-own = "Necesitas los juegos originales"
 dl-own-text = "El motor no contiene nada de los juegos. Necesitas al menos uno de ellos: la History Edition de Ubisoft o la edición de GOG para II, III y IV. Widelands es gratis, y el motor lo descarga por ti."
 dl-own-links = "Dónde comprarlos. Son enlaces sencillos, nadie nos paga por ellos:"
 dl-all = "Todos juntos"

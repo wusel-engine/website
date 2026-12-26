@@ -15,6 +15,9 @@ pub struct Config {
     pub warpzone: String,
     pub github: String,
     pub game: String,
+    /// The invitation to the Discord server; empty: no link.
+    #[serde(default)]
+    pub discord: String,
     #[serde(default)]
     pub off: Vec<String>,
     #[serde(default)]
@@ -37,7 +40,7 @@ impl Config {
     pub fn load() -> Result<Config, String> {
         let mut c: Config = toml::from_str(include_str!("../site.toml")).map_err(|e| format!("site.toml: {e}"))?;
         let var = |n: &str| env::var(n).ok().filter(|v| !v.is_empty());
-        for (n, to) in [("SITE_URL", &mut c.url), ("SITE_WARPZONE", &mut c.warpzone), ("SITE_GITHUB", &mut c.github), ("SITE_GAME", &mut c.game)] {
+        for (n, to) in [("SITE_URL", &mut c.url), ("SITE_WARPZONE", &mut c.warpzone), ("SITE_GITHUB", &mut c.github), ("SITE_GAME", &mut c.game), ("SITE_DISCORD", &mut c.discord)] {
             if let Some(v) = var(n) {
                 *to = v;
             }

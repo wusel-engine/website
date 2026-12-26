@@ -50,7 +50,8 @@ foot-free = "Freie Software unter der GNU General Public License, Version 3 oder
 # ---- Startseite
 home-title = "Wusel Engine: Die Siedler I bis IV auf heutigen Rechnern und Handys"
 home-claim = "Die Siedler I bis IV, zu Hause auf heutigen Rechnern und Handys"
-home-lead = "Eine Engine für alle vier Spiele und für Widelands: jedes so, wie du es kennst, oder frei gemischt. Kostenlos und quelloffen. Du brauchst nur deine eigene Ausgabe."
+home-lead = "Eine Engine für alle vier Spiele und für Widelands: jedes so, wie du es kennst, oder frei gemischt. Kostenlos und quelloffen."
+need-games = "**Du musst die Originalspiele besitzen.** In der Wusel Engine steckt nichts davon: kein Bild, kein Ton, keine Karte. [Hier gibt es sie](/download#own)"
 get-for = "Herunterladen für {os}"
 get-any = "Herunterladen"
 get-phone = "Für deinen Rechner holen"
@@ -110,6 +111,8 @@ inn-text = "An einem Bildschirm, im lokalen Netz, direkt von Adresse zu Adresse 
 inn-now = "Jetzt offen"
 inn-none = "Gerade hat niemand ein offenes Spiel. Mach selbst eins auf: Es erscheint sofort hier."
 inn-all = "Alle offenen Spiele"
+inn-discord = "Mitspieler finden, Fragen stellen, Ideen loswerden: Das geht auf unserem Discord-Server, auf Deutsch und Englisch."
+inn-discord-go = "Zum Discord-Server"
 
 arena-title = "Die Arena"
 arena-text = "Ranglistenspiele eins gegen eins, über Warpzone. Alle beginnen mit fünf Einstufungsspielen, und jedes Vierteljahr startet eine neue Saison."
@@ -208,7 +211,7 @@ dl-help = "Mehr zum Installieren, und Hilfe, wenn etwas nicht klappt: [das Handb
 dl-warpzone = "Mit Warpzone"
 dl-warpzone-text = "Warpzone ist ein kostenloser Launcher und eine Plattform für Spiele. Es installiert dieselbe Engine, hält sie aktuell und bringt das Spielen im Internet mit: offene Räume, Freunde, die Rangliste, Erfolge und Spielstände, die mit dir umziehen. Launcher holen, **Wusel Engine** wählen, fertig."
 dl-warpzone-go = "Zu Warpzone"
-dl-own = "Du brauchst deine eigenen Spiele"
+dl-own = "Du brauchst die Originalspiele"
 dl-own-text = "Die Engine enthält nichts aus den Spielen. Du brauchst mindestens eines davon: die History Edition von Ubisoft, oder für II, III und IV auch die Ausgabe von GOG. Widelands ist frei, die Engine lädt es für dich."
 dl-own-links = "Hier gibt es sie. Das sind einfache Links, niemand bezahlt uns dafür:"
 dl-all = "Alle zusammen"

@@ -50,7 +50,8 @@ foot-free = "自由软件，采用 GNU 通用公共许可证第 3 版或更新�
 # ---- 首页
 home-title = "Wusel Engine：在今天的电脑和手机上玩《工人物语》一至四代"
 home-claim = "《工人物语》一至四代，在今天的电脑和手机上安家"
-home-lead = "一个引擎，容纳全部四代和 Widelands：每一款都如你记忆中的样子，也可以自由混搭。免费且开源。你只需要自己的游戏。"
+home-lead = "一个引擎，容纳全部四代和 Widelands：每一款都如你记忆中的样子，也可以自由混搭。免费且开源。"
+need-games = "**你必须拥有原版游戏。** Wusel Engine 不包含其中的任何内容：没有图片、没有声音、没有地图。[在哪里购买](/download#own)"
 get-for = "下载 {os} 版"
 get-any = "下载"
 get-phone = "下载到你的电脑"
@@ -110,6 +111,8 @@ inn-text = "同一块屏幕、本地网络、直接按地址连接，或者通�
 inn-now = "正在开放"
 inn-none = "目前没有人开放游戏。你来开一局吧：它会立刻出现在这里。"
 inn-all = "所有开放的游戏"
+inn-discord = "找人一起玩、提问、提建议：欢迎来我们的 Discord 服务器，使用英语和德语。"
+inn-discord-go = "加入 Discord 服务器"
 
 arena-title = "竞技场"
 arena-text = "通过 Warpzone 进行一对一排位赛。每个人先打五场定级赛，每个季度开始一个新赛季。"
@@ -207,7 +210,7 @@ dl-help = "更多安装说明，以及遇到问题时的帮助：[手册](https:
 dl-warpzone = "通过 Warpzone"
 dl-warpzone-text = "Warpzone 是免费的游戏启动器和平台。它安装同样的引擎，保持更新，并加入在线游戏：开放的房间、好友、天梯、成就，以及随你同行的存档。获取启动器，选择 **Wusel Engine**，就完成了。"
 dl-warpzone-go = "前往 Warpzone"
-dl-own = "你需要自己的游戏"
+dl-own = "你需要原版游戏"
 dl-own-text = "引擎不包含任何游戏内容。你至少需要其中一款：Ubisoft 的 History Edition，或者 GOG 的 2、3、4 代版本。Widelands 是免费的，引擎会替你下载。"
 dl-own-links = "在哪里购买。这些只是普通链接，没有人为此付钱给我们："
 dl-all = "合集"

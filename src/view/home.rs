@@ -40,6 +40,10 @@ pub fn page(c: &Ctx) -> Page {
                     div data-live="rooms/few" { (play::open_rooms(c, 3)) }
                     p.go { (plank(&c.to("/watch"), c.t("inn-all"))) }
                 }
+                @if !c.cfg.discord.is_empty() {
+                    p { (c.t("inn-discord")) }
+                    p.go { (plank(&c.cfg.discord, c.t("inn-discord-go"))) }
+                }
             })))
             @if c.on("ladder") {
                 (place("arena", "right", board("arena", c.t("arena-title"), &html! {
@@ -91,6 +95,7 @@ fn hero(c: &Ctx) -> Markup {
             div.claim {
                 h1 { (c.t("home-claim")) }
                 p { (c.t("home-lead")) }
+                p.need { (c.rich("need-games")) }
                 (get(c))
                 @if let Some(r) = c.data.releases.first() {
                     p.newest {

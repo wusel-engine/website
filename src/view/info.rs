@@ -59,7 +59,7 @@ pub fn download(c: &Ctx) -> Page {
         }
     };
     let body = html! {
-        (room("harbour", c.t("dl-title"), &html!(p { (c.t("dl-lead")) }), &html! {
+        (room("harbour", c.t("dl-title"), &html!(p { (c.t("dl-lead")) } p.need { (c.rich("need-games")) }), &html! {
             @if any { (home::get(c)) } @else { p { (c.t("dl-none")) } p.go { (plank(&github, c.t("dl-github"))) } }
             @if let Some(r) = c.data.releases.first() { p.newest { a href=(c.to(&format!("/news/{}", r.version()))) { (c.f("get-version", &[("v", r.version()), ("date", &c.date(r.date()))])) } } }
         }))

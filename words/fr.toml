@@ -50,7 +50,8 @@ foot-free = "Logiciel libre sous la GNU General Public License, version 3 ou ult
 # ---- accueil
 home-title = "Wusel Engine : The Settlers I à IV sur les ordinateurs et téléphones d'aujourd'hui"
 home-claim = "The Settlers I à IV, chez eux sur les ordinateurs et téléphones d'aujourd'hui"
-home-lead = "Un seul moteur pour les quatre jeux et pour Widelands : chacun comme dans tes souvenirs, ou librement mélangés. Gratuit et open source. Il ne te faut que ton propre exemplaire."
+home-lead = "Un seul moteur pour les quatre jeux et pour Widelands : chacun comme dans tes souvenirs, ou librement mélangés. Gratuit et open source."
+need-games = "**Tu dois posséder les jeux originaux.** Rien d'eux ne se trouve dans Wusel Engine : ni image, ni son, ni carte. [Où les acheter](/download#own)"
 get-for = "Télécharger pour {os}"
 get-any = "Télécharger"
 get-phone = "L'obtenir pour ton ordinateur"
@@ -110,6 +111,8 @@ inn-text = "Sur un seul écran, sur ton réseau local, directement d'adresse à 
 inn-now = "Ouvertes maintenant"
 inn-none = "Personne n'a de partie ouverte pour le moment. Ouvres-en une : elle apparaît ici aussitôt."
 inn-all = "Toutes les parties ouvertes"
+inn-discord = "Trouver des partenaires, poser des questions, proposer des idées : rendez-vous sur notre serveur Discord, en anglais et en allemand."
+inn-discord-go = "Rejoindre le serveur Discord"
 
 arena-title = "L'arène"
 arena-text = "Des parties classées, un contre un, par Warpzone. Tout le monde commence par cinq parties de placement, et une nouvelle saison débute chaque trimestre."
@@ -208,7 +211,7 @@ dl-help = "Plus sur l'installation, et de l'aide si quelque chose coince : [le m
 dl-warpzone = "Avec Warpzone"
 dl-warpzone-text = "Warpzone est un lanceur et une plateforme de jeux gratuits. Il installe le même moteur, le tient à jour et ajoute le jeu en ligne : parties ouvertes, amis, classement, succès et sauvegardes qui te suivent. Prends le lanceur, choisis **Wusel Engine**, c'est fait."
 dl-warpzone-go = "Vers Warpzone"
-dl-own = "Il te faut tes propres jeux"
+dl-own = "Il te faut les jeux originaux"
 dl-own-text = "Le moteur ne contient rien des jeux. Il t'en faut au moins un : la History Edition d'Ubisoft, ou l'édition de GOG pour II, III et IV. Widelands est gratuit, et le moteur le télécharge pour toi."
 dl-own-links = "Où les acheter. Ce sont de simples liens, personne ne nous paie pour eux :"
 dl-all = "Tous ensemble"
