@@ -8,11 +8,9 @@
   "name": "Settlers 4 HD Patch",
   "page": "https://settlers4-hd.com/",
   "people": [
-   "WizzardMaker",
-   "Cydra",
-   "kdsystem1337",
-   "nyfrk"
+   "WizzardMaker"
   ],
+  "more_people": true,
   "licence": "not-stated",
   "permission": "open",
   "about": {
