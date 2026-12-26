@@ -72,7 +72,7 @@ pub fn download(c: &Ctx) -> Page {
                             h2 { (c.t(&format!("os-{w}"))) @if w == "linux" { small { " · " (c.t("os-deck")) } } }
                         }
                         @for (i, (k, (r, a))) in all.iter().enumerate() {
-                            p.go { a class=(if i == 0 { "red small" } else { "plank" }) href=(a.browser_download_url) {
+                            p.go { a class=(if i == 0 { "red small" } else { "plank" }) href=(files::address(c.data, r, a)) {
                                 span { b { (c.t(&format!("file-{}", k.id()))) } small { @if *k == Kind::Online { (c.t("file-online-does")) } @else { (c.size(a.size)) " · " (r.version()) } } }
                             } }
                         }

@@ -90,17 +90,17 @@ pub fn get(c: &Ctx) -> Markup {
         div.getting {
             div.pick {
                 @match first {
-                    Some((k, _, a)) => {
+                    Some((k, r, a)) => {
                         @let name = c.t(&format!("file-{}", k.id()));
                         // the small setup fetches the rest itself: its own size would only mislead
-                        (red(&a.browser_download_url, Some(way), &c.f("get-for", &[("os", os(way))]), &if k == Kind::Online { format!("{name} · {}", c.t("file-online-does")) } else { format!("{name} · {}", c.size(a.size)) }))
+                        (red(&files::address(c.data, r, a), Some(way), &c.f("get-for", &[("os", os(way))]), &if k == Kind::Online { format!("{name} · {}", c.t("file-online-does")) } else { format!("{name} · {}", c.size(a.size)) }))
                     }
                     None => (red(&c.to("/download"), None, if c.os == Os::Ios { c.t("get-phone") } else { c.t("get-any") }, "")),
                 }
                 details.drop.others {
                     summary { (c.t(if rest.is_empty() { "get-systems" } else { "get-more" })) }
                     ul {
-                        @for (k, _, a) in &rest { li { a href=(a.browser_download_url) { (c.t(&format!("file-{}", k.id()))) " " small { (c.size(a.size)) } } } }
+                        @for (k, r, a) in &rest { li { a href=(files::address(c.data, r, a)) { (c.t(&format!("file-{}", k.id()))) " " small { (c.size(a.size)) } } } }
                         @if !rest.is_empty() { li.head { (c.t("get-systems")) } }
                         @for w in SYSTEMS.into_iter().filter(|w| *w != way) { li { a href=(c.to(&format!("/download#{}", if w == "deck" { "linux" } else { w }))) { (os(w)) } } }
                     }

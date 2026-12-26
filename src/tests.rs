@@ -466,6 +466,13 @@ fn the_right_file() {
     assert!(page.contains("wusel-engine-setup.exe\""));
     assert!(shown("X11; Linux x86_64").contains("-linux-x86_64.tar.gz\""));
     assert!(!shown("iPhone").contains(".apk\""));
+    // the address of a button stays the same with every release; beside a checksum stands the file it belongs to
+    let on = |r: usize, n: &str| Asset { name: n.into(), browser_download_url: format!("https://github.com/a/b/releases/download/{}/{n}", d.releases[r].tag_name), ..Asset::default() };
+    let from = |r: usize, n: &str| files::address(&d, &d.releases[r], &on(r, n));
+    assert_eq!(from(0, "Wusel-Engine-Online-Setup.exe"), "https://github.com/a/b/releases/latest/download/Wusel-Engine-Online-Setup.exe");
+    let named = format!("wusel-engine-{}-macos.zip", d.releases[0].version());
+    assert_eq!(from(0, &named), on(0, &named).browser_download_url);
+    assert_eq!(from(1, "Wusel-Engine-Online-Setup.exe"), on(1, "Wusel-Engine-Online-Setup.exe").browser_download_url);
     // a release without a file for macOS: the last one that has one, and said so
     let mut d = demo::data();
     assert!(d.releases.len() > 1 && !shown("Macintosh; Intel Mac OS X").contains("not there for macOS yet"));
