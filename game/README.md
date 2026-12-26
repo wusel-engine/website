@@ -34,7 +34,7 @@ The page needs one element. The picture in it is shown until the game is ready, 
 
 - The addresses are free (names with a mark of the contents are fine): the game reads them from the attributes.
 - `data-get` is the download page in the visitor's language; a button and the end of the game lead there.
-- The language comes from `<html lang>`: en, de, es, fr, ru, zh-Hans. The words of the game are in `words.js`.
+- The language comes from `<html lang>`: en, de, es, fr, ru, zh-Hans, pl. The words of the game are in `words.js`.
 - The page's text is in the site's own `words/*.toml` (`play-…`). The game says du, tu and tú; in Russian вы, as the site does.
 - Privacy: the game keeps nothing and sends nothing. No cookie, no `localStorage`.
 - Content policy: `script-src 'self'; style-src 'self'; img-src 'self'` are enough. No eval, no inline script or style.
@@ -58,7 +58,7 @@ deno run -A game/tools/look.mjs dev/play.html OUT 390x844@2touch run:60 wait:2 s
 | `land.js` | the piece of land, made by `tools/land.mjs` |
 | `view.js` | draws a state, never changes it |
 | `play.js`, `play.css` | the page: buttons, hints, fingers, keys |
-| `words.js` | six languages |
+| `words.js` | seven languages |
 | `atlas.js` | where each picture lies; made by `tools/pack.py` |
 | `art/` | the Blender scripts the pictures come from |
 

@@ -1,0 +1,506 @@
+# Teksty strony po polsku. Miarą jest en.toml: tam na początku jest wyjaśnione, jak się je pisze. Zwracamy się na „ty”.
+# Liczby mają trzy formy: …-one (1), …-few (2–4, 22–24), …-other (5–21, 25).
+
+# ---- everywhere
+months = "stycznia lutego marca kwietnia maja czerwca lipca sierpnia września października listopada grudnia"
+date = "{d} {month} {y}"
+tagline = "The Settlers od I do IV i Widelands w jednym darmowym silniku o otwartym kodzie. Na Windows, Linuksa, macOS i Androida, z twoimi własnymi kopiami gier."
+skip = "Do treści"
+menu = "Menu"
+home = "Strona główna"
+nav-games = "Gry"
+nav-content = "Mapy i nie tylko"
+nav-news = "Nowości"
+nav-ladder = "Ranking"
+nav-achievements = "Osiągnięcia"
+nav-tournaments = "Turnieje"
+nav-watch = "Oglądaj"
+nav-replays = "Powtórki"
+nav-play = "Wypróbuj"
+nav-download = "Pobierz"
+nav-players = "Gracze"
+language = "Język"
+daytime = "Dzień lub noc"
+demo = "DEMO: wszystkie nazwy i liczby na tej stronie są zmyślone"
+stale = "Warpzone chwilowo nie odpowiada. Tak było: {when}."
+by = "autor: {who}"
+and-others = "i inni"
+
+s1 = "The Settlers"
+s2 = "The Settlers II"
+s3 = "The Settlers III"
+s4 = "The Settlers IV"
+wl = "Widelands"
+
+# ---- the end of every page
+foot-project = "Projekt"
+foot-play = "Graj"
+foot-know = "Warto wiedzieć"
+foot-source = "Kod źródłowy"
+foot-wiki = "Podręcznik (wiki)"
+foot-report = "Zgłoś błąd"
+foot-warpzone = "Warpzone"
+foot-thanks = "Podziękowania"
+foot-privacy = "Prywatność"
+foot-legal = "Informacje prawne"
+foot-feed = "Nowości jako kanał"
+foot-site = "Kod źródłowy tej strony"
+foot-fan = "Wusel Engine to niezależny projekt fanów. Nie jest powiązany z firmami Ubisoft i Blue Byte ani przez nie wspierany czy zatwierdzony. „The Settlers” to znak towarowy Ubisoft Entertainment. Silnik nie zawiera żadnych danych z gier: potrzebujesz własnych kopii. Obrazy z gier pochodzą z takich właśnie kopii."
+foot-free = "Wolne oprogramowanie na licencji GNU General Public License w wersji 3 lub nowszej."
+
+# ---- first page
+home-title = "Wusel Engine: The Settlers od I do IV na dzisiejszych komputerach i telefonach"
+home-claim = "The Settlers od I do IV, jak u siebie na dzisiejszych komputerach i telefonach"
+home-lead = "Jeden silnik dla wszystkich czterech gier i dla Widelands: każda taka, jaką pamiętasz, albo dowolnie wymieszane. Za darmo i z otwartym kodem."
+need-games = "**Musisz mieć oryginalne gry.** Wusel Engine niczego z nich nie zawiera: ani obrazka, ani dźwięku, ani mapy. [Gdzie je kupić](/download#own)"
+get-for = "Pobierz: {os}"
+get-any = "Pobierz"
+get-phone = "Pobierz na komputer"
+get-ios = "Nie ma wersji na iPhone’a i iPada. Na komputerze lub urządzeniu z Androidem możesz zacząć od razu."
+get-others = "Windows, Linux, Steam Deck, macOS, Android"
+get-version = "Wersja {v}, {date}"
+get-older = "{os}: najnowszej wersji jeszcze nie ma. Ta to {v}."
+news-new = "Nowość"
+
+see-title = "Rozejrzyj się"
+see-text = "Silnik wczytuje mapy, grafikę, dźwięki i filmy z twojej kopii gry i odtwarza je bez starego programu: w oknie dowolnej wielkości, na dużym ekranie, telefonie lub konsolce, myszą, palcami albo kontrolerem."
+see-more = "Wszystkie obrazy tutaj powstały w samym silniku."
+shot-town = "The Settlers IV: rzymskie miasto"
+shot-two-games = "Jedna rozgrywka, dwie gry: Rzymianie z The Settlers II kontra Majowie z The Settlers IV"
+shot-two-styles = "Jedno miasto, dwa style: The Settlers II z własną grafiką i z grafiką The Settlers IV"
+shot-settlers-3 = "The Settlers III z własnym interfejsem, w dowolnej rozdzielczości"
+shot-split-screen = "Czworo przyjaciół, jeden ekran: każdy z własnym kontrolerem lub myszą"
+shot-hd = "The Settlers IV z łatką HD, którą stworzyli WizzardMaker i Cydra, z bliska"
+shot-island = "Wyspa widziana z daleka"
+shot-campaigns = "Kampanie ze wszystkich twoich gier w jednym miejscu"
+shot-campaign = "Kampania i jej misje"
+shot-map-editor = "Jeden edytor map dla The Settlers II, III i IV"
+shot-sketch = "Szybki szkic i mapa, która z niego powstała"
+shot-settlers-1 = "The Settlers: zamek i znaki, które pokazują, gdzie jest miejsce na budowę"
+shot-widelands = "Widelands: miasto po czterdziestu minutach"
+shot-menu = "Menu główne: wioska, w której każdy dom to część gry"
+shot-mixed = "Plemiona z kilku gier na jednej mapie"
+
+games-title = "Pięć gier pod jednym dachem"
+games-text = "Każda gra zachowuje własne zasady, grafikę, dźwięki i interfejs. Jeśli masz ich kilka, możesz je też mieszać: plemię przeciw plemieniu, ponad granicami gier."
+games-all = "Co działa w której grze"
+state-full = "kompletna"
+state-young = "grywalna, jeszcze młoda"
+state-good = "grywalna"
+
+preset-title = "Tak jak dawniej albo trochę lepiej"
+preset-text = "To, czego nie potrafiły oryginały, jest osobną opcją. Dwa profile wybierają za ciebie, a ty możesz zmienić każdą z nich."
+preset-plus = "**{@page-preset-vanilla-plus}** sprawia wrażenie oryginału, z oczywistymi udogodnieniami i naprawionymi błędami."
+preset-recommended = "**{@page-preset-recommended}** idzie nieco dalej, na przykład z powtórkami i podzielonym ekranem, ale nie zmienia samej gry."
+preset-vanilla = "A jeśli chcesz, by było dokładnie jak dawniej, z każdym błędem i ograniczeniem, jest na to przełącznik."
+preset-more = "Przy pierwszym uruchomieniu silnik zapyta, co wolisz."
+
+maps-title = "Mapy twojej roboty"
+maps-text = "Narysuj szybki szkic lądu, wody i gór, a powstanie z niego naturalnie wyglądająca mapa z wybrzeżami, wzgórzami i lasami. Albo namaluj każde wzgórze samodzielnie w edytorze map i od razu wypróbuj."
+maps-line = "**Losowe mapy** dla The Settlers od I do IV: od małych i przytulnych po 4096 × 4096 punktów"
+maps-line2 = "**Jeden edytor** dla The Settlers II, III i IV, który sprawdza też, czy mapa jest sprawiedliwa"
+maps-line3 = "**Powtarzanie mapy** obok siebie: z mapy dla 4 robi się mapa dla 16"
+
+lab-title = "Sprytni przeciwnicy"
+lab-text = "Do wyboru jest wielu graczy komputerowych, a w edytorze zbudujesz też własnego. Ten, który oszukuje, zawsze się do tego przyznaje."
+lab-line = "**Łańcuchy produkcji** pokazują, kto co z czego wytwarza, zawsze według zasad twojej rozgrywki"
+lab-line2 = "**Warsztaty, które same się tłumaczą**: jak dobrze pracują i dlaczego stoją"
+lab-line3 = "**Własne liczby** dla budynków i jednostek, do przekazania jako krótki tekst"
+
+inn-title = "Razem raźniej"
+inn-text = "Na jednym ekranie, w sieci lokalnej, bezpośrednio z adresu na adres albo przez Warpzone. Kogo rozłączy, ten wraca do własnej osady. Gdy odejdzie gospodarz, przejmuje to ktoś inny i gra toczy się dalej."
+inn-now = "Teraz otwarte"
+inn-none = "W tej chwili nikt nie ma otwartej gry. Otwórz własną: od razu się tu pojawi."
+inn-all = "Wszystkie otwarte gry"
+inn-discord = "Szukasz ludzi do gry, masz pytania lub pomysły? Miejscem na to jest nasz serwer Discord, po angielsku i niemiecku."
+inn-discord-go = "Dołącz do serwera Discord"
+
+arena-title = "Arena"
+arena-text = "Mecze rankingowe, jeden na jednego, przez Warpzone. Każdy zaczyna od pięciu meczów kwalifikacyjnych, a co kwartał rusza nowy sezon."
+arena-text-soon = "Mecze rankingowe, jeden na jednego, przez Warpzone: pojawią się w jednej z następnych wersji. Każdy zaczyna od pięciu meczów kwalifikacyjnych, a co kwartał rusza nowy sezon."
+arena-none = "W rankingu tego sezonu nie ma jeszcze nikogo. Pierwsze miejsce wciąż jest wolne."
+arena-soon = "Następne w kolejce są ligi i turnieje."
+arena-ladder = "Do rankingu"
+arena-tournaments = "Do turniejów"
+
+honour-title = "Na złotą półkę"
+honour-text = "Wygraj kampanię, zbuduj miasto z 500 osadnikami, zdobądź wieżę: przez Warpzone silnik pamięta, czego udało ci się dokonać."
+honour-all = "Wszystkie osiągnięcia"
+
+stall-title = "Ponad 25 lat map"
+stall-text = "Od lat dziewięćdziesiątych gracze tworzą do tych gier kampanie, zestawy map i nową grafikę. Pokazujemy, gdzie je znaleźć, kto je zrobił i jak silnik je przyjmuje."
+stall-all = "Do straganu z mapami"
+stall-count = "Miejsca, w których znajdziesz więcej: {n}"
+
+lookout-title = "Co nowego"
+lookout-text = "Nowa wersja wychodzi zawsze, gdy coś jest gotowe, często kilka razy w tygodniu. Silnik aktualizuje się sam."
+lookout-all = "Wszystkie wersje"
+lookout-more-one = "i jeszcze jedna rzecz"
+lookout-more-few = "i jeszcze {n} rzeczy"
+lookout-more-other = "i jeszcze {n} rzeczy"
+
+coast-title = "Wszyscy na pokład"
+coast-text = "Za darmo, bez konta, bez reklam. Pobierz, uruchom, wybierz swoje gry."
+
+play-title = "Wypróbuj tutaj, prosto w przeglądarce"
+play-text = "Nasza mała zabawka: las, kilkoro zapracowanych ludzi i deski do zrobienia."
+play-go = "Graj"
+play-how = "Wybierz dom poniżej, a potem zielony punkt. Celem jest 30 desek, a to trwa około czterech minut. Na klawiaturze: od 1 do 3, strzałki, Enter; P to pauza."
+play-own = "Nasza własna mała gra: narysowana, napisana i zaprogramowana dla tej strony. Nie ma nic wspólnego z firmą Ubisoft i nie ma w niej niczego z oryginalnych gier."
+play-still = "Mała osada na polanie: chata drwala, magazyn i ludzie przy pracy."
+play-nojs = "Mała gra potrzebuje JavaScriptu. Tak wygląda."
+
+# ---- download
+dl-title = "Pobierz"
+dl-lead = "Za darmo, bez konta i bez reklam. Potem silnik sam dba o aktualizacje; możesz to wyłączyć."
+dl-none = "Listy plików nie da się teraz odczytać. Wszystkie są na GitHubie:"
+dl-github = "Wszystkie wersje na GitHubie"
+dl-files = "Wszystkie pliki"
+dl-file = "Plik"
+dl-size = "Rozmiar"
+dl-check = "Suma kontrolna (SHA-256)"
+dl-check-about = "Nikt nie musi patrzeć na sumę kontrolną. Jest dla tych, którzy chcą się upewnić, że plik dotarł taki, jaki powstał."
+dl-copy = "Kopiuj"
+dl-copied = "Skopiowano"
+dl-kind-setup = "Windows, wszystko w jednym pliku: instaluje się też bez internetu"
+dl-kind-online = "Windows, mały instalator, który pobiera najnowszą wersję"
+dl-kind-windows = "Windows, bez instalacji"
+dl-kind-linux = "Linux i Steam Deck"
+dl-kind-appimage = "Linux, w jednym pliku (AppImage)"
+dl-kind-macos = "macOS (Apple Silicon i Intel)"
+dl-kind-android = "Android (64-bitowy ARM)"
+dl-kind-portmaster = "Konsolki z PortMasterem (eksperymentalne)"
+dl-kind-tool-windows = "Dla twórców map: narzędzie do terminala (Windows)"
+dl-kind-tool-linux = "Dla twórców map: narzędzie do terminala (Linux)"
+dl-kind-sums = "Sumy kontrolne wszystkich plików"
+os-windows = "Windows"
+os-linux = "Linux"
+os-deck = "Steam Deck"
+os-macos = "macOS"
+os-android = "Android"
+os-portmaster = "PortMaster"
+steps-setup = """
+Uruchom plik: pobierze najnowszą wersję. Potem naciśnij **{@page-setup-install-ok}**. Uprawnienia administratora nie są potrzebne.
+Windows mówi, że program jest nieznany: tak robi z każdym programem bez płatnego certyfikatu. Wybierz **Więcej informacji**, a potem **Uruchom mimo to**.
+Instalator sam szuka twoich gier. Może też umieścić wszystko w jednym folderze, na przykład na pendrivie, albo tylko uruchomić grę.
+Usuwanie: Ustawienia → Aplikacje, jak każdy inny program. Zapisy gry zostaną, jeśli chcesz."""
+steps-windows = """
+Rozpakuj plik do osobnego folderu i uruchom `wusel-engine.exe`.
+Windows mówi, że program jest nieznany: tak robi z każdym programem bez płatnego certyfikatu. Wybierz **Więcej informacji**, a potem **Uruchom mimo to**.
+Silnik sam szuka twoich gier. Jeśli którejś nie znajdzie, wskaż jej folder na stronie **{@page-sources}**."""
+steps-linux = """
+Rozpakuj plik i uruchom `wusel-engine`. Działa z dowolnego folderu.
+Silnik sam szuka twoich gier. Jeśli którejś nie znajdzie, wskaż jej folder na stronie **{@page-sources}**."""
+steps-linux-setup = """
+Rozpakuj plik i uruchom `wusel-engine`. Działa z dowolnego folderu.
+Chcesz go mieć w menu? Uruchom zamiast tego raz `wusel-engine-setup`. Uprawnienia administratora nie są potrzebne.
+Silnik sam szuka twoich gier. Jeśli którejś nie znajdzie, wskaż jej folder na stronie **{@page-sources}**.
+Możesz też wziąć AppImage: we właściwościach pliku pozwól go uruchamiać i włącz. Nie trzeba niczego rozpakowywać, a jeśli chcesz, sam się aktualizuje."""
+steps-deck = """
+Rozpakuj plik w trybie pulpitu.
+W Steam wybierz **Gry → Dodaj do Biblioteki grę spoza Steam…** i wskaż `wusel-engine`.
+Po powrocie do trybu gry silnik uruchamia się na pełnym ekranie i reaguje na przyciski Decka."""
+steps-macos = """
+Otwórz plik i przenieś **Wusel Engine** do Aplikacji.
+macOS mówi, że nie może sprawdzić programu, bo nie ma on płatnego certyfikatu. Kliknij go prawym przyciskiem i wybierz **Otwórz**. Jeśli tego nie ma: Ustawienia systemowe → Prywatność i ochrona → **Otwórz mimo to**.
+Skopiuj foldery swoich gier z innego komputera do `Games` w swoim katalogu domowym.
+macOS to u nas nowość: [napisz nam](https://github.com/wusel-engine/wusel-engine/issues), jeśli coś nie działa."""
+steps-android = """
+Otwórz plik na telefonie lub tablecie. Android zapyta, czy przeglądarka może instalować aplikacje: pozwól na to ten jeden raz.
+Skopiuj foldery swoich gier na urządzenie, najlepiej do folderu o nazwie `WuselEngine`.
+Potrzebny jest Android 8 lub nowszy, 64 bity i Vulkan: ma je prawie każde urządzenie z ostatnich lat."""
+steps-portmaster = """
+Rozpakuj plik do folderu `ports` na karcie SD i skopiuj swoje gry do `ports/wuselengine/gamedata`.
+To eksperyment: na konsolkach bez pulpitu, a takich jest większość, silnik **jeszcze nie działa**."""
+dl-help = "Więcej o instalacji i pomoc, gdy coś pójdzie nie tak: [podręcznik](https://github.com/wusel-engine/wusel-engine/wiki)"
+dl-warpzone = "Z Warpzone"
+dl-warpzone-text = "Warpzone to darmowy launcher i platforma z grami. Instaluje ten sam silnik, dba o aktualizacje i dodaje grę online: otwarte pokoje, znajomych, ranking, osiągnięcia i zapisy gry, które wędrują za tobą. Pobierz launcher, wybierz **Wusel Engine**, gotowe."
+dl-warpzone-go = "Do Warpzone"
+dl-own = "Potrzebujesz oryginalnych gier"
+dl-own-text = "Silnik nie zawiera niczego z tych gier. Potrzebujesz co najmniej jednej z nich: History Edition od Ubisoftu albo wydania z GOG w przypadku II, III i IV. Widelands jest za darmo i silnik pobierze je za ciebie."
+dl-own-links = "Gdzie je kupić. To zwykłe linki, nikt nam za nie nie płaci:"
+dl-all = "Wszystkie razem"
+dl-free = "za darmo"
+dl-wl-note = "Wystarczy jedno naciśnięcie w silniku"
+
+# ---- games
+gm-title = "Gry"
+gm-lead = "Pięć gier, każda z własnymi zasadami, grafiką, dźwiękami i interfejsem. Tu przeczytasz, co działa, a czego jeszcze brakuje."
+gm-works = "Co działa"
+gm-not = "Jeszcze nie"
+gm-tribes = "Plemiona"
+gm-get = "Skąd ją wziąć"
+gm-look = "Obrazy"
+gm-other = "Pozostałe gry"
+gm-mix = "Mieszanie gier"
+gm-mix-text = "Potrzebujesz plików każdej gry, która bierze udział."
+gm-mix-lines = """
+**Plemiona z II, III i IV na jednej mapie**: każde zachowuje własną gospodarkę, zasady i ekran. Równowaga między grami jest jeszcze młoda.
+**Goście**: Wikingowie, Majowie, Trojanie i Rzymianie z IV jako plemiona w III, a Egipcjanie, Azjaci, Amazonki i Rzymianie z III jako plemiona w IV. Żyją według zasad gry, którą odwiedzają, z własnymi budynkami, napojami, machinami wojennymi i zaklęciami.
+**Plemiona z Widelands na mapach The Settlers II**.
+**Jedna gra z grafiką drugiej**: I, II lub Widelands z grafiką III lub IV, III z grafiką IV i z powrotem w środku rozgrywki.
+Jeśli jakaś gra nigdy nie miała budynku, którego potrzebuje taka mieszanka, narysowaliśmy własny."""
+gm-presets = "Tak blisko oryginału, jak chcesz"
+
+s1-line = "Tu wszystko się zaczęło: drogi, flagi i rycerze"
+s1-works = """
+Każdy świat według numeru, jak w oryginale
+Wszystkie 30 misji i gry treningowe
+Gracze komputerowi
+Oryginalny interfejs i podzielony ekran dla dwóch lub więcej osób
+Spokojne tempo oryginału albo szybsze"""
+s1-not = """
+Edytor map
+Plemiona z The Settlers II na tej samej mapie"""
+s1-tribes = "Jeden lud i wielu rycerzy"
+s2-line = "Drogi, flagi i cały szeroki świat"
+s2-works = """
+Swobodne gry i wszystkie kampanie, także te od graczy
+Wojna, żegluga i handel
+Gracze komputerowi, losowe mapy i edytor map
+Oryginalny interfejs
+Wszystkie dodatki, które gracze znają z Return to the Roots, każdy jako opcja"""
+s2-not = ""
+s2-tribes = "Rzymianie, Wikingowie, Nubijczycy, Japończycy; oraz Babilończycy z Return to the Roots"
+s3-line = "Bez dróg, za to z magią"
+s3-works = """
+Swobodne gry i misje
+Wszystkie cztery plemiona, a jako goście także te z The Settlers IV
+Magia, statki i machiny wojenne
+Gracze komputerowi, losowe mapy i edytor map
+Oryginalny interfejs, a na życzenie balans z monoSettlers"""
+s3-not = "Niektóre szczegóły wciąż różnią się od oryginału. Jeśli jakiś znajdziesz, napisz nam."
+s3-tribes = "Rzymianie, Egipcjanie, Azjaci, Amazonki; jako goście: Wikingowie, Majowie, Trojanie"
+s4-line = "Od tej gry zaczął się ten silnik"
+s4-works = """
+Wszystkie plemiona, wszystkie kampanie i wszystkie dodatki
+Swobodne gry i gry sieciowe, skrypty map, losowe mapy, edytor map
+Mroczne Plemię, którym możesz grać
+Tylu osadników, ilu wyżywi twoja ziemia, i duże grupy żołnierzy
+Grafika HD, jeśli masz łatkę HD"""
+s4-not = ""
+s4-tribes = "Rzymianie, Wikingowie, Majowie, Trojanie, Mroczne Plemię; jako goście: Egipcjanie, Azjaci, Amazonki"
+wl-line = "Darmowa gra w duchu The Settlers II"
+wl-works = """
+Swobodne gry z pięcioma plemionami i wszystkimi sposobami na zwycięstwo
+Samouczki i kampanie
+Statki, promy, wyprawy i targowiska
+Gracze komputerowi, dźwięki i muzyka, oryginalny interfejs
+Dane gry pobierasz jednym naciśnięciem, prosto ze strony projektu"""
+wl-not = """
+Bitwy morskie
+Gracze komputerowi, którzy budują statki
+Dodatki do Widelands"""
+wl-tribes = "Barbarzyńcy, Imperium, Atlanci, Fryzowie, Amazonki"
+
+# ---- content
+ct-title = "Mapy, kampanie i grafika"
+ct-lead = "Co gracze stworzyli przez ponad 25 lat. To strony samych twórców: ich prac nie rozdajemy. Pobierz je tam i przekaż silnikowi tak, jak są, a on już wie, co z nimi zrobić."
+ct-how = "Jak to trafia do gry"
+ct-how-steps = """
+Otwórz stronę twórcy i pobierz plik. Nie rozpakowuj go: ZIP i 7z są w porządku.
+W silniku otwórz **{@page-sources}** i upuść plik na okno albo pozwól mu przejrzeć pobrane pliki.
+Mapy i misje znajdziesz potem obok tych z gry."""
+ct-all = "Wszystko"
+ct-game = "Gra"
+ct-kind = "Rodzaj"
+ct-pictures = "Grafika"
+ct-maps = "Mapy"
+ct-campaign = "Kampanie"
+ct-add-ons = "Dodatki"
+ct-page = "Na stronę twórcy"
+ct-one-press = "Pobierzesz to w silniku jednym naciśnięciem"
+ct-licence = "Licencja: {l}"
+ct-no-licence = "Nie podano licencji: jedynym źródłem jest strona twórcy"
+ct-missions-one = "jedna misja"
+ct-missions-few = "{n} misje"
+ct-missions-other = "{n} misji"
+ct-unknown = "Autor nieznany"
+ct-you = "Należysz do twórców i coś się nie zgadza albo wolisz nie być na tej liście? [Napisz nam](https://github.com/wusel-engine/wusel-engine/issues), a to zmienimy."
+ct-none = "Dla tej gry nie ma tu jeszcze nic takiego."
+
+# ---- news
+nw-title = "Nowości"
+nw-lead = "Nowa wersja wychodzi zawsze, gdy coś jest gotowe. Po każdej aktualizacji silnik pokazuje, co się zmieniło."
+nw-none = "Listy wersji nie da się teraz odczytać. Jest też [na GitHubie](https://github.com/wusel-engine/wusel-engine/releases)."
+nw-version = "Wersja {v}"
+nw-english = "Ta wersja jest opisana tylko po angielsku."
+nw-small = "Drobne poprawki."
+nw-feed = "Jako kanał do twojego czytnika"
+nw-files = "Pliki tej wersji"
+nw-older = "Starsze"
+nw-newer = "Nowsze"
+nw-newest = "najnowsza"
+
+# ---- ladder
+ld-title = "Ranking"
+ld-lead = "Mecze rankingowe przez Warpzone, jeden na jednego. Im lepiej grasz, tym wyżej się wspinasz."
+ld-season = "Sezon {s}"
+ld-now = "teraz"
+ld-seasons = "Sezony"
+ld-place = "Miejsce"
+ld-player = "Gracz"
+ld-rating = "Punkty"
+ld-games = "Mecze"
+ld-won = "Wygrane"
+ld-none = "W rankingu tego sezonu nie ma jeszcze nikogo"
+ld-none-text = "Każdy rozgrywa najpierw pięć meczów, żeby ranking mógł ocenić sprawiedliwie. Pierwsze miejsce wciąż jest wolne."
+ld-soon = "Ranking wkrótce ruszy"
+ld-soon-text = "Mecze rankingowe pojawią się w jednej z następnych wersji silnika. Każdy rozegra wtedy najpierw pięć meczów, żeby ranking mógł ocenić sprawiedliwie. Pierwsze miejsce wciąż jest wolne."
+ld-placing-one = "Jeden gracz jest w drodze."
+ld-placing-few = "{n} graczy jest w drodze."
+ld-placing-other = "{n} graczy jest w drodze."
+ld-how = "Jak wziąć udział"
+ld-how-steps = """
+Zainstaluj silnik przez [Warpzone](https://warpzone.gg) i wybierz nazwę.
+W silniku otwórz **{@page-ranked}**. Znajdzie kogoś na twoim poziomie.
+Po pięciu meczach trafisz na tę listę. Mecz liczy się do bieżącego sezonu; co kwartał zaczyna się nowy."""
+ld-fair = "Zasady są takie same dla obu stron, a wyjście z niedokończonego meczu go nie unieważnia."
+ld-top = "Na szczycie"
+ld-off = "Ranking ma teraz przerwę."
+
+# ---- achievements
+ac-title = "Osiągnięcia"
+ac-lead = "Co silnik zapamiętuje, gdy grasz przez Warpzone. Każde z nich można zdobyć w jednej z gier."
+ac-rare = "Ma je {p}% graczy"
+ac-few = "Nikt go jeszcze nie ma"
+ac-hidden = "Tajemnica"
+ac-hidden-text = "Dowiesz się, gdy je zdobędziesz."
+ac-points = "Punkty: {n}"
+ac-none = "Listy nie da się teraz odczytać."
+ac-leaders = "Najlepsi zbieracze"
+ac-players-one = "Policzone dla jednego gracza."
+ac-players-few = "Policzone dla {n} graczy."
+ac-players-other = "Policzone dla {n} graczy."
+ac-players-zero = "Nikt jeszcze żadnego nie zdobył. Kto dziś zagra przez Warpzone, może być pierwszy."
+
+# ---- players
+pl-title = "Gracze"
+pl-lead = "Ranking i osiągnięcia gracza, tak jak Warpzone pokazuje je wszystkim."
+pl-find = "Nazwa gracza"
+pl-go = "Szukaj"
+pl-since = "W Warpzone od: {when}"
+pl-looking = "Szukam: {name} …"
+pl-looking-text = "Pytamy Warpzone. Ta strona zaraz się odświeży."
+pl-unknown = "Nikt nie nazywa się {name}"
+pl-unknown-text = "Może nazwę pisze się inaczej albo została zmieniona."
+pl-ratings = "Ranking"
+pl-no-ratings = "Nie ma jeszcze meczów rankingowych."
+pl-placing = "jeszcze w meczach kwalifikacyjnych"
+pl-earned = "Zdobyte"
+pl-none = "Nie ma jeszcze osiągnięć."
+pl-of = "{a} z {b}"
+pl-replays = "Powtórki"
+
+# ---- tournaments
+tm-title = "Turnieje"
+tm-lead = "Jeden wieczór, jedna drabinka, jeden zwycięzca: taki jest plan."
+tm-soon = "Jeszcze żadnych nie ma"
+tm-soon-text = "Turnieje pojawią się wkrótce, razem z ligami. Gdy tylko zapowiemy pierwszy, znajdziesz go tutaj: z drabinką, trwającymi meczami i możliwością oglądania."
+tm-soon-until = "Do tego czasu zawsze możesz poszukać [otwartych gier](/watch)."
+tm-none = "W tej chwili nie ma zapowiedzianego turnieju."
+tm-upcoming = "Wkrótce"
+tm-running = "Trwa"
+tm-finished = "Zakończony"
+tm-cancelled = "Odwołany"
+tm-starts = "Początek: {when}"
+tm-until = "Zapisy do: {when}"
+tm-sign-up = "Zapisz się"
+tm-players = "Gracze: {a} z {b}"
+tm-best-of = "Format BO{n}"
+tm-bracket = "Drabinka"
+tm-lower = "Druga szansa"
+tm-r-final = "Finał"
+tm-r-grand = "Wielki finał"
+tm-r-semi = "Półfinały"
+tm-r-quarter = "Ćwierćfinały"
+tm-r-last = "Najlepsza {n}"
+tm-r-n = "Runda {n}"
+tm-winner = "Zwycięzca"
+tm-second = "Drugie miejsce"
+tm-third = "Trzecie miejsce"
+tm-open = "nierozstrzygnięte"
+tm-live = "trwa teraz"
+tm-look = "Oglądaj"
+tm-hosts = "Organizuje {who}"
+tm-replay = "Powtórka"
+tm-win = "wygrana"
+
+# ---- watch
+wt-title = "Kto teraz gra?"
+wt-lead = "Otwarte gry przez Warpzone. Dołącz do którejś albo popatrz. Ta strona sama się odświeża."
+wt-join = "Dołącz"
+wt-watch = "Oglądaj"
+wt-open = "Otwarte gry"
+wt-running = "Rozgrywki do oglądania"
+wt-none = "W tej chwili nikt nie ma otwartej gry"
+wt-none-text = "Otwórz własną: w silniku wybierz **{@page-free}** i ustaw **{@page-door}** na **{@page-door-public}**. Od razu się tu pojawi, a inni dołączą jednym kliknięciem."
+wt-watch-none = "W tej chwili nie ma rozgrywki do oglądania."
+wt-map = "Mapa"
+wt-players = "Gracze: {a} z {b}"
+wt-seen-by-one = "ogląda jedna osoba"
+wt-seen-by-few = "oglądają {n} osoby"
+wt-seen-by-other = "ogląda {n} osób"
+wt-delay = "Z opóźnieniem {s} s, żeby nikt nie mógł podpowiadać"
+wt-ranked = "rankingowa"
+wt-host = "gospodarz: {who}"
+wt-need = "Aby dołączyć, potrzebujesz silnika z launchera Warpzone i własnej kopii gry."
+wt-with = "Grają też:"
+
+# ---- replays
+rp-title = "Powtórki"
+rp-lead = "Mecze rankingowe każdy może obejrzeć jeszcze raz. Od dowolnej chwili możesz też grać dalej."
+rp-none = "Jeszcze żadnych nie ma"
+rp-none-text = "Gdy tylko skończy się pierwszy mecz rankingowy, znajdziesz go tutaj."
+rp-how = "Jak je oglądać"
+rp-how-steps = """
+Pobierz plik i otwórz go w silniku albo upuść na jego okno.
+Przewijaj do przodu i do tyłu na osi czasu. Znaczniki pokazują, gdzie toczyły się walki i padały domy.
+**{@replay-play-on}** robi z tego rozgrywkę: w pojedynkę albo ze znajomymi."""
+rp-get = "Pobierz powtórkę"
+rp-length = "{n} min"
+rp-version = "Wersja {v}"
+rp-against = "kontra"
+rp-gone = "Tej powtórki (już) nie ma"
+rp-gone-text = "Gracze mogą usuwać swoje powtórki."
+
+# ---- thanks
+th-title = "Dziękujemy"
+th-lead = "Ten silnik stoi na latach pracy ludzi, którzy kochają te gry."
+th-code = "Ich kod żyje dalej w naszym"
+th-learned = "Od nich się uczyliśmy albo korzystamy z tego, co stworzyli"
+th-everybody = "I wszyscy, którzy tworzą mapy, kampanie i grafikę"
+th-everybody-text = "[Stragan z mapami](/content) wymienia ich i prowadzi na ich strony. Nie rozdajemy ich prac: pobierasz je od nich."
+th-games = "I Blue Byte, za same gry"
+th-games-text = "Jeśli jeszcze ich nie masz, [kup je](/download)."
+th-forgot = "Kogoś tu brakuje albo wolisz inny podpis? [Napisz nam](https://github.com/wusel-engine/wusel-engine/issues)."
+th-rttr = "prawie wszystko, co wiemy i robimy w sprawie The Settlers II"
+th-jsettlers = "to samo dla The Settlers III"
+th-mono = "gracze komputerowi z charakterem do The Settlers III i pomysły na generator map"
+th-ts = "autor: Thomas Zeugner; ten projekt otworzył nam pliki The Settlers IV"
+th-widelands = "odczyt plemion, światów i map tej gry; sama w sobie wspaniała i darmowa"
+th-freeserf = "pokazał światu, jak działa pierwsza część The Settlers"
+th-united = "utrzymuje The Settlers III i IV przy życiu dzięki poprawkom i poczekalni"
+th-hd = "autorzy: WizzardMaker, Cydra i pomocnicy; każdy osadnik, dom i drzewo w wysokiej rozdzielczości. Jeśli masz tę łatkę, silnik z niej rysuje"
+th-wiki = "lata liczenia i mierzenia przez ludzi, którzy chcieli wiedzieć dokładnie"
+th-portmaster = "przenosi gry na konsolki"
+th-made = "Jak powstaje"
+th-made-text = "Wusel Engine prowadzi sztuczna inteligencja: agenci, których wysyła i nadzoruje człowiek, piszą kod, sprawdzają go, testują na danych z gier i odpowiadają na pytania. Silnik powstaje na podstawie formatów plików, plików danych samych gier, ich zaobserwowanego działania i wymienionych wyżej otwartych projektów. Nie zawiera kodu oryginalnych gier."
+th-site = "Obrazy na tej stronie też są nasze: wioska powstała w Blenderze dla menu głównego silnika. Krój pisma to [Alegreya](https://github.com/huertatipografica/Alegreya), autor: Juan Pablo del Peral."
+
+# ---- privacy
+pv-title = "Prywatność"
+pv-lead = "Krótko i prawdziwie."
+pv-lines = """
+**Bez ciasteczek.** Jeśli ręcznie wybierzesz dzień lub noc, przeglądarka zapamięta to tylko dla siebie. Do nas nic nie trafia.
+**Bez śledzenia, bez reklam, bez liczenia odwiedzin.** Nic na tych stronach nie jest ładowane od nikogo innego.
+**Co widzi serwer**: jak każdy serwer WWW, twój adres i to, o którą stronę prosisz. Odpowiada stroną i nie prowadzi listy adresów odwiedzających.
+**Nazwy w rankingu, w pokojach i na stronach graczy** pochodzą z Warpzone, które pokazuje je wszystkim. Kto zmieni tam nazwę lub usunie konto, zniknie stąd w ciągu kilku minut.
+**Linki** do GitHuba, Warpzone, sklepów i twórców prowadzą na strony z własnymi zasadami."""
+pv-game = "Co wysyła sam silnik (aktualizacje, raporty o błędach) i jak to wyłączyć, przeczytasz [w podręczniku](https://github.com/wusel-engine/wusel-engine/wiki/Privacy)."
+pv-who = "Kto odpowiada za tę stronę: [informacje prawne](https://warpzone.gg/legal)"
+
+# ---- not found
+nf-title = "Tu jest tylko łąka"
+nf-lead = "Ta strona nie istnieje albo się przeniosła."
+nf-home = "Z powrotem do wioski"

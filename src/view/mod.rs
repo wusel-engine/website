@@ -276,6 +276,7 @@ fn short(l: Lang) -> &'static str {
         Lang::Fr => "FR",
         Lang::Ru => "RU",
         Lang::Zh => "中文",
+        Lang::Pl => "PL",
     }
 }
 

@@ -509,9 +509,11 @@ fn small_things() {
     assert_eq!(words::n(Lang::Ru, "ct-missions", 1), "1 миссия");
     assert_eq!(words::n(Lang::Ru, "ct-missions", 23), "23 миссии");
     assert_eq!(words::n(Lang::Ru, "ct-missions", 12), "12 миссий");
+    let polish = [1, 2, 5, 12, 21, 22, 25, 112].map(|n| words::n(Lang::Pl, "ct-missions", n));
+    assert_eq!(polish, ["jedna misja", "2 misje", "5 misji", "12 misji", "21 misji", "22 misje", "25 misji", "112 misji"]);
     assert_eq!(words::n(Lang::En, "ct-missions", 1), "one mission");
     assert_eq!(words::n(Lang::Zh, "ct-missions", 1), "1 个任务");
-    for (h, l) in [("", Lang::En), ("zh-CN,zh;q=0.9", Lang::Zh), ("ja, ru;q=0.4, es;q=0.8", Lang::Es), ("de;q=0", Lang::En), ("*", Lang::En)] {
+    for (h, l) in [("", Lang::En), ("zh-CN,zh;q=0.9", Lang::Zh), ("ja, ru;q=0.4, es;q=0.8", Lang::Es), ("de;q=0", Lang::En), ("pl-PL,pl;q=0.9,en;q=0.8", Lang::Pl), ("*", Lang::En)] {
         assert_eq!(Lang::wanted(h), l, "{h}");
     }
     assert_eq!(words::rich(Lang::De, "a **b** `c` [d](/news) [e](javascript:x) <i>").into_string(), "a <strong>b</strong> <code>c</code> <a href=\"/de/news\">d</a> [e](javascript:x) &lt;i&gt;");

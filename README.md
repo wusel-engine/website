@@ -4,7 +4,7 @@ The source of <https://wusel.warpzone.gg>, the players' site of [Wusel Engine](h
 an open-source engine for The Settlers I to IV and Widelands.
 
 It is one village. The first page is a landscape that goes on while you scroll, with a house for every part of the site;
-every other page is the inside of its house. Six languages, day and night, no cookies, no tracking, nothing loaded from
+every other page is the inside of its house. Seven languages, day and night, no cookies, no tracking, nothing loaded from
 anybody else. Without JavaScript everything is there, too.
 
 One Rust program with everything in it: pages, pictures, texts. It asks [Warpzone](https://warpzone.gg) (ladder, open

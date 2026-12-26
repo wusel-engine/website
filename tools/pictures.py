@@ -381,7 +381,7 @@ def marks():
 def fonts():
     from fontTools import subset
     src = ENGINE / "art/menu/village/fonts"
-    latin = "U+0020-007E,U+00A0-00FF,U+0152-0153,U+0160-0161,U+0178,U+017D-017E,U+2010-2015,U+2018-201E,U+2020-2022,U+2026,U+2030,U+2039-203A,U+20AC,U+2190-2193,U+2212,U+00D7"
+    latin = "U+0020-007E,U+00A0-00FF,U+0152-0153,U+0160-0161,U+0178,U+017D-017E,U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C,U+2010-2015,U+2018-201E,U+2020-2022,U+2026,U+2030,U+2039-203A,U+20AC,U+2190-2193,U+2212,U+00D7"
     russian = "U+0400-045F,U+0490-0491,U+2116"
     for f, to in (("AlegreyaSC-Black", "title"), ("AlegreyaSans-Medium", "text"), ("AlegreyaSans-ExtraBold", "strong"), ("Alegreya-wght", "book")):
         for part, u in (("latin", latin), ("cyrillic", russian)):

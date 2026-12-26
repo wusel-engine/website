@@ -58,9 +58,9 @@ meadow. Texts are short, friendly and plain, for players and not for programmers
 
 ## Usual changes
 
-**A text.** Change it in all six `words/*.toml`; the tests say what is missing. German says "du", French "tu", Spanish "tú",
-Russian "вы". What the engine calls something in its own menu is written as `{@page-sources}`: look for the key in the
-engine's `crates/wusel-menu/i18n/en.ftl`, use it, and run `ENGINE=<checkout of the engine> tools/engine.py`. Russian has a
+**A text.** Change it in all seven `words/*.toml`; the tests say what is missing. German says "du", French "tu", Spanish "tú",
+Russian "вы", Polish "ty". What the engine calls something in its own menu is written as `{@page-sources}`: look for the key in the
+engine's `crates/wusel-menu/i18n/en.ftl`, use it, and run `ENGINE=<checkout of the engine> tools/engine.py`. Russian and Polish have a
 third form for numbers (`…-few`), Chinese only `…-other`.
 
 **The look.** `web/site.css`. Colours are `light-dark(day, night)`; frames and wood are pictures stretched with

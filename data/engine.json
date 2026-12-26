@@ -43,6 +43,17 @@
   "page-sources": "Jeux et ajouts",
   "replay-play-on": "Reprendre la partie ici"
  },
+ "pl": {
+  "page-door": "Otwarta dla",
+  "page-door-public": "Wszyscy",
+  "page-free": "Swobodna gra",
+  "page-preset-recommended": "Nowoczesny",
+  "page-preset-vanilla-plus": "Klasyczny",
+  "page-ranked": "Mecz rankingowy",
+  "page-setup-install-ok": "Zainstaluj",
+  "page-sources": "Gry i dodatki",
+  "replay-play-on": "Graj dalej od tego miejsca"
+ },
  "ru": {
   "page-door": "Доступ",
   "page-door-public": "Все",

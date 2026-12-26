@@ -134,7 +134,7 @@ test('wild play: houses anywhere for an hour, as many as there may be, lose no g
 test('words: every language says everything, with the same gaps and strong parts', () => {
   const flat = (o, at = '') => Object.entries(o).flatMap(([k, v]) => typeof v === 'string' ? [[at + k, v]] : flat(v, at + k + '.'));
   const en = new Map(flat(WORDS.en)), gaps = t => [...t.matchAll(/\{(\w+)\}/g)].map(m => m[1]).sort().join();
-  assert.deepEqual(Object.keys(WORDS), ['en', 'de', 'es', 'fr', 'ru', 'zh-Hans']);
+  assert.deepEqual(Object.keys(WORDS), ['en', 'de', 'es', 'fr', 'ru', 'zh-Hans', 'pl']);
   for (const lang in WORDS) {
     const own = new Map(flat(WORDS[lang]));
     assert.deepEqual([...own.keys()].sort(), [...en.keys()].sort(), lang);
@@ -143,7 +143,7 @@ test('words: every language says everything, with the same gaps and strong parts
       assert.equal(v.split('**').length, en.get(k).split('**').length, `${lang} ${k}`);
       if (lang !== 'en' && k !== 'name') assert(v !== en.get(k) || v.length < 7, `${lang} ${k} is not translated: ${v}`);
     }
-    assert(!/settler|siedler|colon|поселенц/i.test(WORDS[lang].name), `the name in ${lang}`);
+    assert(!/settler|siedler|colon|поселенц|osadni/i.test(WORDS[lang].name), `the name in ${lang}`);
   }
 });
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// What the little game says, in the six languages of the site. {n} etc. are filled in, **strong** parts stand out.
+// What the little game says, in the seven languages of the site. {n} etc. are filled in, **strong** parts stand out.
 export const WORDS = {
   en: {
     name: 'Wusel in the Woods',
@@ -132,6 +132,28 @@ export const WORDS = {
     won: '**{goal} 块木板！**《工人物语》一至四代有 200 多种建筑，Wusel Engine 让这些游戏在今天的电脑和手机上运行，用你自己的正版游戏。',
     get: '获取 Wusel Engine',
     ready: '{house}建好了。', failed: '小游戏没有加载成功。请刷新页面再试一次。',
+  },
+  pl: {
+    name: 'Leśny Wusel',
+    land: 'Teren. Gdy dom jest wybrany, strzałki przesuwają plac budowy, a Enter buduje.',
+    build: 'Buduj', goal: 'Deski w magazynie: {n} z {goal}', pause: 'Pauza', go: 'Dalej',
+    woodcutter: 'Drwal', forester: 'Leśnik', sawmill: 'Tartak',
+    does: { woodcutter: 'Ścina wyrośnięte drzewa w pobliżu.', forester: 'Sadzi młode drzewa w pobliżu.', sawmill: 'Robi dwie deski z każdej kłody.' },
+    cost: 'deski: {n}',
+    hint: {
+      saw: 'Drwal już pracuje. Zbuduj **tartak**, żeby z kłód powstawały deski.',
+      put: 'Dotknij zielonego punktu.', putMouse: 'Kliknij zielony punkt.',
+      not: 'Tutaj się nie zmieści. Wybierz zielony punkt.',
+      boards: 'Za mało desek, potrzeba: {n}.',
+      wait: 'Budowniczowie wyrównują teren, tragarze przynoszą deski.',
+      plant: 'Teraz **leśnik**. Bez niego las wkrótce się skończy.',
+      more: 'Drugi **drwal** przyniesie więcej kłód. Najlepiej blisko lasu.',
+      goal: 'Cel: **{goal} desek** w magazynie. Im więcej drwali i leśników, tym szybciej.',
+      trees: 'Drwal nie znajduje wyrośniętego drzewa. Pomoże kolejny **leśnik**.',
+    },
+    won: '**{goal} desek!** W The Settlers od I do IV jest ponad 200 budynków, a Wusel Engine przenosi te gry na dzisiejsze komputery i telefony, z twoimi własnymi kopiami.',
+    get: 'Pobierz Wusel Engine',
+    ready: '{house}: gotowe.', failed: 'Mała gra się nie wczytała. Odśwież stronę, żeby spróbować ponownie.',
   },
 };
 /** The words of a language; what is missing comes in English. */

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! The six languages. `words/<tag>.toml` has the texts; English is the measure, the tests find what is missing.
+//! The seven languages. `words/<tag>.toml` has the texts; English is the measure, the tests find what is missing.
 
 use std::collections::HashMap;
 use std::sync::LazyLock;
@@ -14,9 +14,10 @@ pub enum Lang {
     Fr,
     Ru,
     Zh,
+    Pl,
 }
 
-pub const ALL: [Lang; 6] = [Lang::En, Lang::De, Lang::Es, Lang::Fr, Lang::Ru, Lang::Zh];
+pub const ALL: [Lang; 7] = [Lang::En, Lang::De, Lang::Es, Lang::Fr, Lang::Ru, Lang::Zh, Lang::Pl];
 
 impl Lang {
     /// As in HTML, in Warpzone's texts and in the engine's.
@@ -28,6 +29,7 @@ impl Lang {
             Lang::Fr => "fr",
             Lang::Ru => "ru",
             Lang::Zh => "zh-Hans",
+            Lang::Pl => "pl",
         }
     }
 
@@ -39,6 +41,7 @@ impl Lang {
             Lang::Fr => "Français",
             Lang::Ru => "Русский",
             Lang::Zh => "简体中文",
+            Lang::Pl => "Polski",
         }
     }
 
@@ -86,7 +89,7 @@ fn with_engine(l: Lang, mut texts: HashMap<String, String>) -> HashMap<String, S
     texts
 }
 
-static WORDS: LazyLock<[HashMap<String, String>; 6]> = LazyLock::new(|| {
+static WORDS: LazyLock<[HashMap<String, String>; 7]> = LazyLock::new(|| {
     [
         (Lang::En, include_str!("../words/en.toml")),
         (Lang::De, include_str!("../words/de.toml")),
@@ -94,6 +97,7 @@ static WORDS: LazyLock<[HashMap<String, String>; 6]> = LazyLock::new(|| {
         (Lang::Fr, include_str!("../words/fr.toml")),
         (Lang::Ru, include_str!("../words/ru.toml")),
         (Lang::Zh, include_str!("../words/zh-Hans.toml")),
+        (Lang::Pl, include_str!("../words/pl.toml")),
     ]
     .map(|(l, t)| with_engine(l, toml::from_str(t).unwrap_or_else(|e| panic!("words/{}.toml: {e}", l.tag()))))
 });
@@ -130,6 +134,8 @@ pub fn n(l: Lang, key: &str, n: u64) -> String {
             (2..=4, x) if !(12..=14).contains(&x) => "few",
             _ => "other",
         },
+        // 1 misja, 2 and 22 misje, 5, 12 and 21 misji
+        Lang::Pl if n != 1 && matches!(n % 10, 2..=4) && !matches!(n % 100, 12..=14) => "few",
         _ if n == 1 => "one",
         _ => "other",
     };
@@ -143,7 +149,7 @@ pub fn number(l: Lang, n: u64) -> String {
     let gap = match l {
         Lang::En | Lang::Zh => ",",
         Lang::De | Lang::Es => ".",
-        Lang::Fr | Lang::Ru => "\u{202f}",
+        Lang::Fr | Lang::Ru | Lang::Pl => "\u{202f}",
     };
     let s = n.to_string();
     let mut out = String::new();
