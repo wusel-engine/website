@@ -88,10 +88,10 @@ state-young = "可玩，尚不成熟"
 state-good = "可玩"
 
 preset-title = "原汁原味，或者更方便一点"
-preset-text = "凡是原版做不到的，都是单独的选项。三套预设替你选择，每一项都可以更改。"
-preset-vanilla = "**Vanilla**：尽可能贴近原版。"
-preset-plus = "**Vanilla+**：感觉不变，加上显而易见的便利，并修复了错误。"
+preset-text = "凡是原版做不到的，都是单独的选项。两套预设替你选择，每一项都可以更改。"
+preset-plus = "**{@page-preset-vanilla-plus}**：感觉与原版一样，加上显而易见的便利，并修复了错误。"
 preset-recommended = "**{@page-preset-recommended}**：再进一步，例如录像和分屏，但不改变游戏的玩法。"
+preset-vanilla = "如果想要与当年完全一样，包括所有错误和限制，也有一个开关。"
 preset-more = "第一次启动时会询问你喜欢哪一种。"
 
 maps-title = "亲手绘制的地图"

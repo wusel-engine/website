@@ -88,10 +88,10 @@ state-young = "spielbar, noch jung"
 state-good = "spielbar"
 
 preset-title = "Wie damals, oder etwas bequemer"
-preset-text = "Alles, was die Originale nicht konnten, ist eine eigene Einstellung. Drei Vorgaben wählen für dich, und jede einzelne kannst du ändern."
-preset-vanilla = "**Vanilla** spielt so nah am Original wie möglich."
-preset-plus = "**Vanilla+** fühlt sich genauso an, mit naheliegenden Erleichterungen und behobenen Fehlern."
+preset-text = "Alles, was die Originale nicht konnten, ist eine eigene Einstellung. Zwei Vorgaben wählen für dich, und jede einzelne kannst du ändern."
+preset-plus = "**{@page-preset-vanilla-plus}** fühlt sich an wie das Original, mit naheliegenden Erleichterungen und behobenen Fehlern."
 preset-recommended = "**{@page-preset-recommended}** geht ein Stück weiter, zum Beispiel mit Wiederholungen und geteiltem Bildschirm, ohne das Spiel selbst zu verändern."
+preset-vanilla = "Und wer es ganz genau wie damals möchte, mit allen Fehlern und Grenzen, findet dafür einen Schalter."
 preset-more = "Der allererste Start fragt, was dir lieber ist."
 
 maps-title = "Karten aus deiner Hand"

@@ -91,10 +91,10 @@ state-young = "playable, still young"
 state-good = "playable"
 
 preset-title = "As it was, or a little better"
-preset-text = "What the originals could not do is an option of its own. Three sets choose for you, and you can change every single one."
-preset-vanilla = "**Vanilla** plays as close to the original as possible."
-preset-plus = "**Vanilla+** feels the same, with obvious conveniences and repaired faults."
+preset-text = "What the originals could not do is an option of its own. Two sets choose for you, and you can change every single one."
+preset-plus = "**{@page-preset-vanilla-plus}** feels like the original, with obvious conveniences and repaired faults."
 preset-recommended = "**{@page-preset-recommended}** goes a bit further, for example with replays and split screen, without changing how the game is played."
+preset-vanilla = "And if you want it exactly as it was, with every fault and limit, there is a switch for that."
 preset-more = "The very first start asks which one you would like."
 
 maps-title = "Maps from your own hand"

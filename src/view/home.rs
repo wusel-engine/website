@@ -21,7 +21,8 @@ pub fn page(c: &Ctx) -> Page {
             (place("castle", "left", board("games", c.t("games-title"), &castle(c))))
             (place("smithy", "right", board("presets", c.t("preset-title"), &html! {
                 p { (c.rich("preset-text")) }
-                ul { @for k in ["preset-vanilla", "preset-plus", "preset-recommended"] { li { (c.rich(k)) } } }
+                ul { @for k in ["preset-plus", "preset-recommended"] { li { (c.rich(k)) } } }
+                p { (c.t("preset-vanilla")) }
                 p { (c.t("preset-more")) }
             })))
             (place("table", "left", board("maps", c.t("maps-title"), &html! {

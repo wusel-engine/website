@@ -200,7 +200,8 @@ fn presets(c: &Ctx) -> Markup {
         c.t("gm-presets"),
         &html! {
             p { (c.rich("preset-text")) }
-            ul { @for k in ["preset-vanilla", "preset-plus", "preset-recommended"] { li { (c.rich(k)) } } }
+            ul { @for k in ["preset-plus", "preset-recommended"] { li { (c.rich(k)) } } }
+            p { (c.t("preset-vanilla")) }
             p { (c.t("preset-more")) }
         },
     )
