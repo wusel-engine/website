@@ -213,7 +213,7 @@ fn one(job: &str, cfg: &Config, store: &Store, web: &mut Web) -> Result<bool, St
         }
         "releases" => {
             let Some(mut r) = web.json::<Vec<Release>>(&format!("https://api.github.com/repos/{}/releases?per_page=100", cfg.github))? else { return Ok(false) };
-            r.retain(|r| !r.draft);
+            r.retain(Release::finished);
             // the notes in all languages come with the newest release that has them
             let words = r.iter().find_map(|r| r.assets.iter().find(|a| a.name == "whats-new.json"));
             let mut news: Vec<News> = match words {

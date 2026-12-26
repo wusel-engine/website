@@ -303,6 +303,20 @@ fn strangers_cannot_write_html() {
 }
 
 /// The news of a version stand under the games they are about.
+/// As GitHub lists them, newest first.
+#[test]
+fn test_versions_are_not_for_everybody() {
+    let list = r#"[
+        {"tag_name": "v0.6.1", "draft": true, "prerelease": false},
+        {"tag_name": "v0.6.0-17", "draft": false, "prerelease": true},
+        {"tag_name": "v0.6.0", "draft": false, "prerelease": false},
+        {"tag_name": "v0.5.9"}
+    ]"#;
+    let mut all: Vec<Release> = serde_json::from_str(list).unwrap();
+    all.retain(Release::finished);
+    assert_eq!(all.iter().map(Release::version).collect::<Vec<_>>(), ["0.6.0", "0.5.9"]);
+}
+
 #[test]
 fn news_by_game() {
     let one = |text: &str| News { version: "0.5.1".into(), text: text.into(), ..Default::default() };

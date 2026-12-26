@@ -61,6 +61,10 @@ impl Release {
     pub fn date(&self) -> &str {
         self.published_at.get(..10).unwrap_or("")
     }
+    /// For everybody. The engine's test versions are for those who chose them in its options: nothing here leads to one.
+    pub fn finished(&self) -> bool {
+        !self.draft && !self.prerelease
+    }
 }
 
 #[derive(Serialize, Deserialize, Default, Clone, Debug, PartialEq)]
