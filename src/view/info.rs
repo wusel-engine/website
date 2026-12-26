@@ -87,6 +87,8 @@ pub fn download(c: &Ctx) -> Page {
                     header { img src=(url("way-warpzone.webp")) width="66" height="66" alt=""; h2 { (c.t("dl-warpzone")) } }
                     p { (c.rich("dl-warpzone-text")) }
                     p.go { (plank(&c.cfg.warpzone, c.t("dl-warpzone-go"))) }
+                    h3 { (c.rich("dl-old")) }
+                    p { (c.rich("dl-old-text")) }
                 }
             }
             (warning(c))

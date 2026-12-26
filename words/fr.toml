@@ -215,9 +215,11 @@ steps-portmaster = """
 Décompresse le fichier dans le dossier `ports` de ta carte SD et copie tes jeux dans `ports/wuselengine/gamedata`.
 C'est une expérience : sur les consoles sans bureau, c'est-à-dire la plupart, cela **ne fonctionne pas encore**."""
 dl-help = "Plus sur l'installation, et de l'aide si quelque chose coince : [le manuel](https://github.com/wusel-engine/wusel-engine/wiki) (en anglais)"
-dl-warpzone = "Avec Warpzone"
-dl-warpzone-text = "Warpzone est un lanceur et une plateforme de jeux gratuits. Il installe le même moteur, le tient à jour et ajoute le jeu en ligne : parties ouvertes, amis, classement, succès et sauvegardes qui te suivent. Prends le lanceur, choisis **Wusel Engine**, c'est fait."
+dl-warpzone = "Jouer par Internet"
+dl-warpzone-text = "Tous les fichiers de cette page savent le faire. Ouvre **{@page-online}** dans le moteur, dis oui une fois et choisis un nom : parties ouvertes, amis, classement et succès viennent de [Warpzone](https://warpzone.gg), une plateforme de jeux gratuite. Tant que tu n'as pas dit oui, rien n'y est envoyé. Si tu veux, le lanceur de Warpzone installe le même moteur et le tient à jour ; il n'est pas nécessaire."
 dl-warpzone-go = "Vers Warpzone"
+dl-old = "Ton fichier s'appelle `wusel-engine-wz-…` ?"
+dl-old-text = "C'était une édition à part, et sans le lanceur de Warpzone elle ne se met pas à jour toute seule. Prends une fois sur cette page le fichier pour ton système et lance désormais celui-là. Il retrouve de lui-même tes sauvegardes, réglages, rediffusions et succès."
 warn-title = "Si ton navigateur ou Windows t’avertit"
 warn-why = "Le message ne dit pas que quelque chose a été trouvé. Il dit que peu de gens ont téléchargé ce fichier jusqu’ici et qu’il n’a pas de signature payante. [Microsoft compte pour chaque fichier séparément](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation). Notre installateur web change rarement : son avertissement devrait disparaître avec le temps. L’installateur hors ligne est un nouveau fichier à chaque version et repart chaque fois de zéro."
 warn-sure = "D’abord : le fichier vient-il vraiment de nous ?"
@@ -384,7 +386,7 @@ ld-placing-one = "Un joueur est en chemin."
 ld-placing-other = "{n} joueurs sont en chemin."
 ld-how = "Comment participer"
 ld-how-steps = """
-Installe le moteur par [Warpzone](https://warpzone.gg) et choisis un nom.
+[Installe le moteur](/download), ouvre **{@page-online}**, dis oui et choisis un nom.
 Dans le moteur, ouvre **{@page-ranked}**. Il trouve quelqu'un de ta force.
 Après cinq parties, tu figures ici. Une partie compte pour la saison en cours ; une nouvelle commence chaque trimestre."""
 ld-fair = "Les règles sont les mêmes pour les deux, et quitter une partie ne l'annule pas."
@@ -474,7 +476,7 @@ wt-seen-by-other = "{n} personnes regardent"
 wt-delay = "Montrée {s} secondes plus tard, pour que personne ne puisse souffler"
 wt-ranked = "classée"
 wt-host = "ouverte par {who}"
-wt-need = "Pour rejoindre, il te faut le moteur du lanceur Warpzone et ton propre exemplaire du jeu."
+wt-need = "Pour rejoindre, il te faut le moteur et ton propre exemplaire du jeu."
 wt-with = "Avec"
 
 # ---- rediffusions

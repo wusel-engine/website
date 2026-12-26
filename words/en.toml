@@ -218,9 +218,11 @@ steps-portmaster = """
 Unpack the file into the folder `ports` of your SD card and copy your games into `ports/wuselengine/gamedata`.
 This is an experiment: on handhelds without a desktop, which are most of them, it **does not run yet**."""
 dl-help = "More about installing, and help if something goes wrong: [the handbook](https://github.com/wusel-engine/wusel-engine/wiki)"
-dl-warpzone = "With Warpzone"
-dl-warpzone-text = "Warpzone is a free launcher and platform for games. It installs the same engine, keeps it up to date and adds online play: open rooms, friends, the ladder, achievements and savegames that follow you. Get the launcher, choose **Wusel Engine**, done."
+dl-warpzone = "Playing over the internet"
+dl-warpzone-text = "Every download on this page can do it. Open **{@page-online}** in the engine, say yes once and choose a name: open rooms, friends, the ladder and achievements come from [Warpzone](https://warpzone.gg), a free platform for games. Until you say yes, nothing is sent there. If you like, Warpzone's launcher installs the same engine and keeps it up to date; you don't need it."
 dl-warpzone-go = "To Warpzone"
+dl-old = "You have a file whose name begins with `wusel-engine-wz-`?"
+dl-old-text = "That was a build of its own, and without Warpzone's launcher it does not update itself. Load the file for your system on this page once and start that one from now on. Your savegames, settings, replays and achievements are found by themselves."
 warn-title = "If your browser or Windows warns you"
 warn-why = "The warning does not say that something was found. It says that few people have loaded this file so far, and that it has no paid signature. [Microsoft counts for every file on its own](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation). Our web installer rarely changes, so its warning should go away with time. The offline installer is a new file with every version and begins from the start each time."
 warn-sure = "First: is the file really ours?"
@@ -387,7 +389,7 @@ ld-placing-one = "One player is on the way there."
 ld-placing-other = "{n} players are on the way there."
 ld-how = "How to take part"
 ld-how-steps = """
-Install the engine through [Warpzone](https://warpzone.gg) and choose a name.
+[Install the engine](/download), open **{@page-online}**, say yes and choose a name.
 In the engine, open **{@page-ranked}**. It finds somebody of your strength.
 After five matches you stand here. A match counts for the current season; every quarter of a year a new one begins."""
 ld-fair = "The rules are the same for both, and an unfinished match cannot be undone by leaving it."
@@ -477,7 +479,7 @@ wt-seen-by-other = "{n} look on"
 wt-delay = "Shown {s} seconds later, so that nobody can be told"
 wt-ranked = "ranked"
 wt-host = "opened by {who}"
-wt-need = "To join you need the engine from the Warpzone launcher and your own copy of the game."
+wt-need = "To join you need the engine and your own copy of the game."
 wt-with = "With"
 
 # ---- replays

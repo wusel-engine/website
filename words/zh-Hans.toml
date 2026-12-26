@@ -214,9 +214,11 @@ steps-portmaster = """
 把文件解压到 SD 卡的 `ports` 文件夹，并把游戏复制到 `ports/wuselengine/gamedata`。
 这是一项实验：在没有桌面环境的掌机（也就是大多数掌机）上**还不能运行**。"""
 dl-help = "更多安装说明，以及遇到问题时的帮助：[手册](https://github.com/wusel-engine/wusel-engine/wiki)（英文）"
-dl-warpzone = "通过 Warpzone"
-dl-warpzone-text = "Warpzone 是免费的游戏启动器和平台。它安装同样的引擎，保持更新，并加入在线游戏：开放的房间、好友、天梯、成就，以及随你同行的存档。获取启动器，选择 **Wusel Engine**，就完成了。"
+dl-warpzone = "通过互联网对战"
+dl-warpzone-text = "本页的每个文件都可以。在引擎中打开 **{@page-online}**，同意一次并取一个名字：开放的房间、好友、天梯和成就都来自免费的游戏平台 [Warpzone](https://warpzone.gg)。在你同意之前，不会向那里发送任何内容。如果愿意，Warpzone 的启动器也可以安装同样的引擎并保持更新；但它不是必需的。"
 dl-warpzone-go = "前往 Warpzone"
+dl-old = "你的文件名是 `wusel-engine-wz-…`？"
+dl-old-text = "那是以前单独的版本，没有 Warpzone 启动器就不会自动更新。请从本页下载一次适合你系统的文件，以后就用它。你的存档、设置、录像和成就，它会自己找到。"
 warn-title = "如果浏览器或 Windows 发出警告"
 warn-why = "这条提示并不是说发现了什么问题，而是说目前下载过这个文件的人还不多，而且它没有付费签名。[微软会对每个文件单独统计](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation)。我们的在线安装程序很少改变，所以它的警告应该会随时间消失。离线安装程序每个版本都是新文件，每次都要从头开始。"
 warn-sure = "首先：这个文件真的来自我们吗？"
@@ -381,7 +383,7 @@ ld-soon-text = "排位赛将在引擎接下来的某个版本中推出。届时�
 ld-placing-other = "有 {n} 名玩家正在定级。"
 ld-how = "如何参加"
 ld-how-steps = """
-通过 [Warpzone](https://warpzone.gg) 安装引擎，并取一个名字。
+[安装引擎](/download)，打开 **{@page-online}**，同意并取一个名字。
 在引擎中打开**{@page-ranked}**。它会找到与你实力相当的人。
 五场之后，你就会出现在这里。比赛计入当前赛季；每个季度开始一个新赛季。"""
 ld-fair = "双方规则相同，中途离开也不会让比赛作废。"
@@ -469,7 +471,7 @@ wt-seen-by-other = "{n} 人观战"
 wt-delay = "延迟 {s} 秒显示，以免有人通风报信"
 wt-ranked = "排位"
 wt-host = "由 {who} 开设"
-wt-need = "加入需要 Warpzone 启动器中的引擎，以及你自己的游戏。"
+wt-need = "加入需要引擎，以及你自己的游戏。"
 wt-with = "同场"
 
 # ---- 录像
