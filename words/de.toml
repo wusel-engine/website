@@ -161,8 +161,10 @@ dl-check-about = "Die Prüfsumme muss niemand ansehen. Sie ist für alle, die si
 dl-copy = "Kopieren"
 dl-copied = "Kopiert"
 dl-kind-setup = "Windows, zum Installieren"
+dl-kind-online = "Windows, kleines Setup, das die neueste Version lädt"
 dl-kind-windows = "Windows, ohne Installation"
 dl-kind-linux = "Linux und Steam Deck"
+dl-kind-appimage = "Linux, als eine Datei (AppImage)"
 dl-kind-macos = "macOS (Apple Silicon und Intel)"
 dl-kind-android = "Android (64-Bit-ARM)"
 dl-kind-portmaster = "Handhelds mit PortMaster (Versuch)"
@@ -190,7 +192,8 @@ Die Engine sucht deine Spiele selbst. Fehlt eines, wähle seinen Ordner auf der 
 steps-linux-setup = """
 Entpacke die Datei und starte `wusel-engine`. Es läuft aus jedem Ordner.
 Möchtest du es im Startmenü haben? Dann starte stattdessen einmal `wusel-engine-setup`. Administratorrechte braucht es nicht.
-Die Engine sucht deine Spiele selbst. Fehlt eines, wähle seinen Ordner auf der Seite **{@page-sources}**."""
+Die Engine sucht deine Spiele selbst. Fehlt eines, wähle seinen Ordner auf der Seite **{@page-sources}**.
+Oder nimm das AppImage: Mach die Datei in ihren Eigenschaften ausführbar und starte sie. Auszupacken gibt es nichts, und wenn du willst, hält sie sich selbst aktuell."""
 steps-deck = """
 Entpacke die Datei im Desktop-Modus.
 Wähle in Steam **Spiele → Steam-fremdes Spiel zu meiner Bibliothek hinzufügen …** und nimm `wusel-engine`.

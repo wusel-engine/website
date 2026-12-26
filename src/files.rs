@@ -7,8 +7,11 @@ use crate::data::{Asset, Data, Release};
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Kind {
     Setup,
+    /// The small setup that loads the newest one.
+    Online,
     Windows,
     Linux,
+    AppImage,
     Mac,
     Android,
     PortMaster,
@@ -17,15 +20,17 @@ pub enum Kind {
     Sums,
 }
 
-pub const KINDS: [Kind; 9] = [Kind::Setup, Kind::Windows, Kind::Linux, Kind::Mac, Kind::Android, Kind::PortMaster, Kind::ToolWindows, Kind::ToolLinux, Kind::Sums];
+pub const KINDS: [Kind; 11] = [Kind::Setup, Kind::Online, Kind::Windows, Kind::Linux, Kind::AppImage, Kind::Mac, Kind::Android, Kind::PortMaster, Kind::ToolWindows, Kind::ToolLinux, Kind::Sums];
 
 impl Kind {
     /// As in the keys of the words: `dl-kind-setup`.
     pub fn id(self) -> &'static str {
         match self {
             Kind::Setup => "setup",
+            Kind::Online => "online",
             Kind::Windows => "windows",
             Kind::Linux => "linux",
+            Kind::AppImage => "appimage",
             Kind::Mac => "macos",
             Kind::Android => "android",
             Kind::PortMaster => "portmaster",
@@ -44,7 +49,10 @@ impl Kind {
             () if tool && n.contains("windows") => Kind::ToolWindows,
             () if tool && n.contains("linux") => Kind::ToolLinux,
             () if tool => return None,
+            // (packed as .zip it is the same once more, for whoever may not load programs)
+            () if n.contains("online-setup") => return n.ends_with(".exe").then_some(Kind::Online),
             () if n.ends_with("setup.exe") => Kind::Setup,
+            () if n.ends_with(".appimage") => Kind::AppImage,
             () if n.contains("portmaster") => Kind::PortMaster,
             () if n.ends_with(".apk") => Kind::Android,
             () if n.contains("windows") => Kind::Windows,

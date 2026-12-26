@@ -161,8 +161,10 @@ dl-check-about = "Personne n'a besoin de regarder la somme de contrôle. Elle es
 dl-copy = "Copier"
 dl-copied = "Copié"
 dl-kind-setup = "Windows, avec installateur"
+dl-kind-online = "Windows, petit installateur qui télécharge la dernière version"
 dl-kind-windows = "Windows, sans installation"
 dl-kind-linux = "Linux et Steam Deck"
+dl-kind-appimage = "Linux, en un seul fichier (AppImage)"
 dl-kind-macos = "macOS (Apple Silicon et Intel)"
 dl-kind-android = "Android (ARM 64 bits)"
 dl-kind-portmaster = "Consoles portables avec PortMaster (expérimental)"
@@ -190,7 +192,8 @@ Le moteur cherche tes jeux tout seul. S'il en manque un, choisis son dossier sur
 steps-linux-setup = """
 Décompresse le fichier et lance `wusel-engine`. Il fonctionne depuis n'importe quel dossier.
 Tu le veux dans ton menu ? Lance une fois `wusel-engine-setup` à la place. Il n'a pas besoin d'administrateur.
-Le moteur cherche tes jeux tout seul. S'il en manque un, choisis son dossier sur la page **{@page-sources}**."""
+Le moteur cherche tes jeux tout seul. S'il en manque un, choisis son dossier sur la page **{@page-sources}**.
+Ou prenez l'AppImage : rendez le fichier exécutable dans ses propriétés et lancez-le. Rien à décompresser, et si vous le voulez, il se met à jour tout seul."""
 steps-deck = """
 Décompresse le fichier en mode Bureau.
 Dans Steam, choisis **Jeux → Ajouter un jeu non Steam à ma bibliothèque…** et prends `wusel-engine`.

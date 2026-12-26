@@ -164,8 +164,10 @@ dl-check-about = "Nobody has to look at the checksum. It is there for people who
 dl-copy = "Copy"
 dl-copied = "Copied"
 dl-kind-setup = "Windows, with setup"
+dl-kind-online = "Windows, small setup that loads the newest version"
 dl-kind-windows = "Windows, without installing"
 dl-kind-linux = "Linux and Steam Deck"
+dl-kind-appimage = "Linux, as one file (AppImage)"
 dl-kind-macos = "macOS (Apple Silicon and Intel)"
 dl-kind-android = "Android (64-bit ARM)"
 dl-kind-portmaster = "Handhelds with PortMaster (experimental)"
@@ -193,7 +195,8 @@ The engine looks for your games by itself. If it misses one, choose its folder o
 steps-linux-setup = """
 Unpack the file and start `wusel-engine`. It runs from any folder.
 Would you like it in your menu? Start `wusel-engine-setup` once instead. It needs no administrator.
-The engine looks for your games by itself. If it misses one, choose its folder on the page **{@page-sources}**."""
+The engine looks for your games by itself. If it misses one, choose its folder on the page **{@page-sources}**.
+Or take the AppImage: make the file executable in its properties and start it. There is nothing to unpack, and if you want it keeps itself up to date."""
 steps-deck = """
 Unpack the file in Desktop Mode.
 In Steam choose **Games → Add a Non-Steam Game to My Library…** and pick `wusel-engine`.

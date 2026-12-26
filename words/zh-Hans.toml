@@ -160,8 +160,10 @@ dl-check-about = "不看校验和也没关系。它是给想确认文件完好�
 dl-copy = "复制"
 dl-copied = "已复制"
 dl-kind-setup = "Windows，安装版"
+dl-kind-online = "Windows，小型安装程序，会下载最新版本"
 dl-kind-windows = "Windows，免安装版"
 dl-kind-linux = "Linux 和 Steam Deck"
+dl-kind-appimage = "Linux，单个文件（AppImage）"
 dl-kind-macos = "macOS（Apple 芯片和 Intel）"
 dl-kind-android = "Android（64 位 ARM）"
 dl-kind-portmaster = "使用 PortMaster 的掌机（实验性）"
@@ -189,7 +191,8 @@ steps-linux = """
 steps-linux-setup = """
 解压文件，启动 `wusel-engine`。它可以在任何文件夹中运行。
 想让它出现在菜单里？改为启动一次 `wusel-engine-setup`。不需要管理员权限。
-引擎会自动寻找你的游戏。如果漏了哪一款，请在**{@page-sources}**页面选择它的文件夹。"""
+引擎会自动寻找你的游戏。如果漏了哪一款，请在**{@page-sources}**页面选择它的文件夹。
+也可以使用 AppImage：在文件属性中允许执行，然后直接启动。无需解压，需要时还能自动更新。"""
 steps-deck = """
 在桌面模式下解压文件。
 在 Steam 中选择**游戏 → 添加非 Steam 游戏到我的库…**，然后选中 `wusel-engine`。

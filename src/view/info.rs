@@ -35,7 +35,7 @@ pub fn missing(c: &Ctx) -> Page {
 // ---- download --------------------------------------------------------------------------------------------------------------------
 
 /// The systems and the files that are for them, best one first.
-const WAYS: [(&str, &[Kind]); 5] = [("windows", &[Kind::Setup, Kind::Windows]), ("linux", &[Kind::Linux]), ("macos", &[Kind::Mac]), ("android", &[Kind::Android]), ("portmaster", &[Kind::PortMaster])];
+const WAYS: [(&str, &[Kind]); 5] = [("windows", &[Kind::Setup, Kind::Online, Kind::Windows]), ("linux", &[Kind::Linux, Kind::AppImage]), ("macos", &[Kind::Mac]), ("android", &[Kind::Android]), ("portmaster", &[Kind::PortMaster])];
 
 pub fn download(c: &Ctx) -> Page {
     let github = format!("https://github.com/{}/releases", c.cfg.github);
@@ -74,7 +74,7 @@ pub fn download(c: &Ctx) -> Page {
                         }
                         @for (i, (k, (r, a))) in all.iter().enumerate() {
                             p.go { a class=(if i == 0 { "red small" } else { "plank" }) href=(a.browser_download_url) {
-                                span { b { @if *k == Kind::Windows && i > 0 { (c.t("dl-kind-windows")) } @else { (c.t("nav-download")) } } small { (c.size(a.size)) " · " (r.version()) } }
+                                span { b { @if i > 0 { (c.t(&format!("dl-kind-{}", k.id()))) } @else { (c.t("nav-download")) } } small { (c.size(a.size)) " · " (r.version()) } }
                             } }
                         }
                         @for (h, key) in steps(w) {

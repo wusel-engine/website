@@ -441,7 +441,18 @@ fn the_right_file() {
     assert_eq!(name(Setup), Some("wusel-engine-setup.exe"));
     assert!(name(Windows).unwrap().contains("windows"));
     assert!(name(Android).unwrap().ends_with(".apk"));
-    for (n, k) in [("wusel-engine-linux-x86_64.tar.gz", Some(Linux)), ("wusel-tool-linux-x86_64.tar.gz", Some(ToolLinux)), ("whats-new.json", None), ("SHA256SUMS", Some(Sums)), ("something.txt", None)] {
+    for (n, k) in [
+        ("wusel-engine-linux-x86_64.tar.gz", Some(Linux)),
+        ("wusel-tool-linux-x86_64.tar.gz", Some(ToolLinux)),
+        ("whats-new.json", None),
+        ("Wusel-Engine-Setup.exe", Some(Setup)),
+        ("Wusel-Engine-Online-Setup.exe", Some(Online)),
+        ("Wusel-Engine-Online-Setup.zip", None),
+        ("Wusel-Engine-x86_64.AppImage", Some(AppImage)),
+        ("Wusel-Engine-x86_64.AppImage.zsync", None),
+        ("SHA256SUMS", Some(Sums)),
+        ("something.txt", None),
+    ] {
         assert_eq!(files::Kind::of(n), k, "{n}");
     }
     let s = busy();
