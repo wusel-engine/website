@@ -112,14 +112,14 @@ state-good-text = "A preview: you can play it, but some details still differ fro
 state-young-text = "Experimental: playable, but expect mistakes and gaps."
 
 preset-title = "As it was, or a little better"
-why-presets = "**{@page-preset-vanilla-plus}**, **{@page-preset-recommended}** or exactly like the original: you choose at the first start, and you can change every detail."
+why-presets = "**{@page-preset-vanilla-plus}**, **{@page-preset-recommended}** or exactly like the original: switch in the options at any time, and change every detail if you like."
 why-mix-title = "Freely mixed"
 why-mix = "Tribes of II, III and IV on one map, or one game with the pictures of another."
 preset-text = "What the originals could not do is an option of its own. Two sets choose for you, and you can change every single one."
 preset-plus = "**{@page-preset-vanilla-plus}** feels like the original, with obvious conveniences and repaired faults."
 preset-recommended = "**{@page-preset-recommended}** goes a bit further, for example with replays and split screen, without changing how the game is played."
 preset-vanilla = "And if you want it exactly as it was, with every fault and limit, there is a switch for that."
-preset-more = "The very first start asks which one you would like."
+preset-more = "It starts with {@page-preset-recommended}; you can switch in the options at any time."
 
 maps-title = "Maps from your own hand"
 why-maps = "Sketch land and water, and a natural map comes of it. There are random maps, too, and an editor for all five games."

@@ -109,14 +109,14 @@ state-good-text = "Una vista previa: se puede jugar, pero algunos detalles aún 
 state-young-text = "Experimental: se puede jugar, pero cuenta con errores y lagunas."
 
 preset-title = "Como entonces, o un poco mejor"
-why-presets = "**{@page-preset-vanilla-plus}**, **{@page-preset-recommended}** o exactamente como el original: eliges al abrirlo por primera vez y puedes cambiar cada detalle."
+why-presets = "**{@page-preset-vanilla-plus}**, **{@page-preset-recommended}** o exactamente como el original: cámbialo cuando quieras en las opciones, también cada detalle por separado."
 why-mix-title = "Mezclados a tu gusto"
 why-mix = "Pueblos de II, III y IV en un mismo mapa, o un juego con las imágenes de otro."
 preset-text = "Todo lo que los originales no podían hacer es una opción aparte. Dos ajustes eligen por ti, y puedes cambiar cada opción."
 preset-plus = "**{@page-preset-vanilla-plus}** se siente como el original, con comodidades evidentes y fallos corregidos."
 preset-recommended = "**{@page-preset-recommended}** va un poco más allá, por ejemplo con repeticiones y pantalla dividida, sin cambiar la forma de jugar."
 preset-vanilla = "Y si lo quieres exactamente como entonces, con todos sus fallos y límites, hay un interruptor para eso."
-preset-more = "El primer arranque te pregunta cuál prefieres."
+preset-more = "Empieza con {@page-preset-recommended}; puedes cambiarlo cuando quieras en las opciones."
 
 maps-title = "Mapas de tu propia mano"
 why-maps = "Esboza tierra y agua, y sale un mapa natural. También hay mapas aleatorios y un editor para los cinco juegos."
