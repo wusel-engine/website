@@ -323,6 +323,7 @@ def signs():
 
 
 def walkers():
+    # (of the first site; build.rs leaves these, the houses, the road, the coast and the bays out of the program)
     im = Image.open(RAW / "walkers.png").convert("RGBA")
     of = json.loads((RAW / "walkers.json").read_text())
     im.putalpha(im.getchannel("A").point(lambda a: max(0, round((a - 10) * 255 / 245))))

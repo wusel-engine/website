@@ -61,20 +61,37 @@ if (live.length) {
   if (document.querySelector("[data-live] .looking")) for (const s of [1200, 3000, 6000, 10000]) setTimeout(() => { if (document.querySelector("[data-live] .looking")) live.forEach(renew); }, s);
 }
 
-// ---- pictures on the easel
-for (const g of all("[data-gallery]")) {
-  const canvas = document.querySelector("[data-canvas]"), img = canvas.querySelector("img"), caption = document.querySelector("[data-caption]"), links = all("a", g);
-  g.addEventListener("click", e => {
-    const a = e.target.closest("a");
-    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+// ---- pictures: large, in the page. Arrows, Escape, a finger to the side.
+const shots = all("a[data-view]");
+if (shots.length && window.HTMLDialogElement) {
+  const [prev, next, close] = document.querySelector("[data-words]").dataset.words.split("|");
+  const d = document.createElement("dialog"), img = new Image(), said = document.createElement("p");
+  let at = 0, from = null;
+  const show = i => {
+    at = (i + shots.length) % shots.length;
+    const small = shots[at].querySelector("img");
+    img.src = shots[at].href; img.alt = said.textContent = small.alt;
+  };
+  const key = (name, sign, does) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = name; b.textContent = sign; b.addEventListener("click", does);
+    b.setAttribute("aria-label", { prev, next, close }[name]);
+    return b;
+  };
+  d.className = "large";
+  said.setAttribute("aria-live", "polite");
+  d.append(img, said, key("prev", "‹", () => show(at - 1)), key("next", "›", () => show(at + 1)), key("close", "×", () => d.close()));
+  document.body.append(d);
+  shots.forEach((a, i) => a.addEventListener("click", e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
-    if (a.hasAttribute("aria-current")) { location.href = a.href; return; }
-    links.forEach(x => x.removeAttribute("aria-current"));
-    a.setAttribute("aria-current", "true");
-    const alt = a.querySelector("img").alt;
-    img.srcset = a.dataset.set; img.src = a.href; img.alt = alt;
-    canvas.href = a.href; caption.textContent = alt;
-  });
+    show(i);
+    d.showModal();
+  }));
+  d.addEventListener("keydown", e => { const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (by) { e.preventDefault(); show(at + by); } });
+  d.addEventListener("click", e => { if (e.target == d) d.close(); });
+  d.addEventListener("touchstart", e => { from = e.touches.length == 1 ? e.touches[0].clientX : null; }, { passive: true });
+  d.addEventListener("touchend", e => { const by = from === null || visualViewport?.scale > 1.05 ? 0 : e.changedTouches[0].clientX - from; from = null; if (Math.abs(by) > 45) show(at + (by < 0 ? 1 : -1)); });
 }
 
 // ---- checksums
@@ -89,60 +106,10 @@ const market = document.querySelector(".market");
 if (market) {
   const show = () => market.querySelector(".nothing").style.display = all(".good", market).some(g => g.offsetParent) ? "none" : "block";
   market.addEventListener("change", show);
+  // a link to the things for one game: /content#g-s2
+  const pick = document.getElementById(location.hash.slice(1));
+  if (pick?.type == "radio") { pick.checked = true; market.scrollIntoView(); }
   show();
 }
 
-// ---- people on the road. Few, and only while somebody looks; whoever asked for calm sees them stand.
-const land = document.querySelector("[data-walkers]");
-if (land && !(navigator.deviceMemory < 2)) {
-  const PEOPLE = JSON.parse('WALKERS');
-  const PERIOD = 600, SWING = 46, SHIFT = 75, names = Object.keys(PEOPLE), steps = 12;
-  const x = y => SWING * Math.sin(2 * Math.PI * (y - SHIFT) / PERIOD);
-  let people = [], height = 0, running = 0, last = 0;
-  const make = () => {
-    height = land.offsetHeight;
-    const n = Math.min(26, Math.round(height / 330));
-    while (people.length > n) people.pop().e.remove();
-    while (people.length < n) {
-      const i = people.length, name = names[i % names.length], p = PEOPLE[name], e = document.createElement("i");
-      e.style.cssText = `width:${p.w}px;height:${p.h}px;background:url(${p.u}) 0 0/${p.w * steps}px ${p.h * 2}px`;
-      land.append(e);
-      people.push({ e, p, y: (i + .3 + .4 * ((i * 7) % 5) / 5) * height / n, down: i % 2 == 0, v: name == "cart" ? 26 : 30 + (i * 5) % 9, t: i * 3 });
-    }
-    draw(0);
-  };
-  const draw = dt => {
-    const top = -land.getBoundingClientRect().top - 200, end = top + innerHeight + 400;
-    for (const w of people) {
-      w.y += (w.down ? 1 : -1) * w.v * dt;
-      w.t += dt * w.v / 5.2;
-      if (w.y > height - 20) w.y = 10; else if (w.y < 10) w.y = height - 20;
-      const seen = w.y > top && w.y < end;
-      if (seen != w.seen) { w.seen = seen; w.e.style.visibility = seen ? "" : "hidden"; }
-      if (!seen) continue;
-      // on the right side of the road, as seen by those who walk
-      const side = w.down ? -17 : 17;
-      w.e.style.transform = `translate(${(x(w.y) + side - w.p.x).toFixed(1)}px,${(w.y - w.p.y).toFixed(1)}px)`;
-      const f = Math.floor(w.t) % steps;
-      if (f != w.f) { w.f = f; w.e.style.backgroundPosition = `${-f * w.p.w}px ${w.down ? 0 : -w.p.h}px`; }
-    }
-  };
-  const go = now => {
-    if (!running) return;
-    // thirty pictures a second are enough
-    if (now - last > 30) { draw(Math.min(.1, (now - last) / 1000)); last = now; }
-    requestAnimationFrame(go);
-  };
-  const set = () => {
-    const on = !document.hidden && !calm.matches && visible;
-    if (on && !running) { running = 1; last = performance.now(); requestAnimationFrame(go); } else if (!on) running = 0;
-  };
-  let visible = false;
-  new IntersectionObserver(l => { visible = l[l.length - 1].isIntersecting; set(); }).observe(land);
-  new ResizeObserver(() => { if (Math.abs(land.offsetHeight - height) > 40) make(); }).observe(land);
-  document.addEventListener("visibilitychange", set);
-  calm.addEventListener("change", set);
-  addEventListener("pageshow", make);
-  make();
-}
 })();

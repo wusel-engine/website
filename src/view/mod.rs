@@ -143,14 +143,13 @@ pub fn page(c: &Ctx) -> Page {
 /// A piece of a page that renews itself (`/live/<language>/<part>`).
 pub fn live(c: &Ctx, part: &str) -> Option<Markup> {
     Some(match part.split_once('/').unwrap_or((part, "")) {
-        ("rooms", "") => play::open_rooms(c, usize::MAX),
-        ("rooms", "few") => play::open_rooms(c, 3),
+        ("rooms", "") => play::open_rooms(c),
+        ("now", "") => play::now(c),
         ("matches", "") => play::running(c),
         ("ladder", id) => {
             let mut p = id.split('/');
             play::standings(c, p.next()?, p.next()?)?
         }
-        ("top", "") => play::top(c),
         ("replays", "") => play::replay_list(c, None),
         ("tournament", id) => play::tournament_body(c, c.data.tournaments.iter().find(|t| t.id == id)?),
         ("tournaments", "") => play::tournament_list(c),
@@ -210,29 +209,17 @@ pub fn document(c: &Ctx, p: &Page) -> Markup {
                 (beam(c))
                 @if c.cfg.demo { p.strip.demo { (c.t("demo")) } }
                 @if let Some(n) = c.cfg.notice(c.l) { p.strip { (n) } }
-                main #main tabindex="-1" { (p.body) }
-                (coast(c))
+                main #main tabindex="-1" data-words=(format!("{}|{}|{}", c.t("view-prev"), c.t("view-next"), c.t("view-close"))) { (p.body) }
+                (foot(c))
             }
         }
     }
 }
 
-/// The parts of the site, in the order of the menu.
+/// The menu, beside the download: few entries, everything about playing together behind one of them.
 fn parts(c: &Ctx) -> Vec<(&'static str, &'static str)> {
-    [
-        ("nav-games", "/games"),
-        ("nav-content", "/content"),
-        ("nav-news", "/news"),
-        ("nav-ladder", "/ladder"),
-        ("nav-achievements", "/achievements"),
-        ("nav-tournaments", "/tournaments"),
-        ("nav-watch", "/watch"),
-        ("nav-replays", "/replays"),
-        ("nav-play", "/play"),
-    ]
-    .into_iter()
-    .filter(|(_, p)| c.on(&p[1..]))
-    .collect()
+    let online = play::PLACES.into_iter().find(|(_, p)| c.on(&p[1..])).map(|(_, p)| ("nav-online", p));
+    [("nav-games", "/games"), ("nav-content", "/content"), ("nav-news", "/news")].into_iter().chain(online).collect()
 }
 
 /// The beam on top: name, parts, language, day and night, download.
@@ -240,7 +227,8 @@ fn beam(c: &Ctx) -> Markup {
     let here = c.route.path();
     let links = html! {
         @for (k, p) in parts(c) {
-            a href=(c.to(p)) aria-current=[here.starts_with(p).then_some("page")] { (c.t(k)) }
+            @let inside = here.starts_with(p) || (k == "nav-online" && play::PLACES.iter().any(|(_, p)| here.starts_with(p)));
+            a href=(c.to(p)) aria-current=[inside.then_some("page")] { (c.t(k)) }
         }
     };
     html! {
@@ -288,19 +276,19 @@ fn sun() -> Markup {
     }
 }
 
-/// The end of every page: the coast, and on the sea what is good to know.
-fn coast(c: &Ctx) -> Markup {
+/// The end of every page: all places, and what is good to know.
+fn foot(c: &Ctx) -> Markup {
     let repo = format!("https://github.com/{}", c.cfg.github);
     html! {
-        footer.coast {
-            div.shore { (scene("coast-wide", "wide", "100vw", "")) (scene("coast-phone", "phone", "100vw", "")) }
-            div.sea {
+        footer.foot {
                 div.cols {
                     nav aria-label=(c.t("foot-play")) {
                         h2 { (c.t("foot-play")) }
                         a href=(c.to("/download")) { (c.t("nav-download")) }
-                        @for (k, p) in parts(c) { a href=(c.to(p)) { (c.t(k)) } }
-                        @if c.on("players") { a href=(c.to("/players")) { (c.t("nav-players")) } }
+                        @for (k, p) in parts(c).into_iter().filter(|(k, _)| *k != "nav-online") { a href=(c.to(p)) { (c.t(k)) } }
+                        @for (k, p) in play::PLACES.into_iter().filter(|(_, p)| c.on(&p[1..])) { a href=(c.to(p)) { (c.t(k)) } }
+                        // (a toy, not the engine: down here, not in the menu)
+                        @if c.on("play") { a href=(c.to("/play")) { (c.t("nav-play")) } }
                     }
                     nav aria-label=(c.t("foot-project")) {
                         h2 { (c.t("foot-project")) }
@@ -320,7 +308,6 @@ fn coast(c: &Ctx) -> Markup {
                     }
                 }
                 div.fine { p { (c.t("foot-fan")) } p { (c.t("foot-free")) } }
-            }
         }
     }
 }
@@ -372,20 +359,25 @@ pub fn red(href: &str, way: Option<&str>, text: &str, under: &str) -> Markup {
     }
 }
 
-/// The inside of a house: every page but the first begins in one. On both sides of it the house goes on: the same room turned
-/// round, without anybody in it. Three of them fill every window (`--h` in the stylesheet).
+/// The top of a page: the wall of a house with the title on it, below it what the page is about.
 pub fn room(house: &str, title: &str, lead: &Markup, rest: &Markup) -> Markup {
     html! {
         div.room {
-            div.bays { @for (which, class) in [("bay", "wide turned"), ("wide", "wide"), ("bay", "wide turned")] {
-                (scene(&format!("room-{house}-{which}"), class, "(min-width: 1524px) max(1216px, 50vw), 80vw", ""))
-            } }
+            (scene(&format!("room-{house}-wide"), "wide", "100vw", ""))
             (scene(&format!("room-{house}-phone"), "phone", "100vw", ""))
-            div.wall {
-                h1 { (title) }
-                div.lead { (lead) }
-                (rest)
-            }
+            h1 { (title) }
+        }
+        div.lead { (lead) (rest) }
+    }
+}
+
+/// A picture of the engine with its caption. Pressed it opens as large as it is: in the page (`site.js`), else by itself.
+pub fn shot(c: &Ctx, name: &str, sizes: &str) -> Markup {
+    let (stem, said) = (format!("shot-{name}"), c.t(&format!("shot-{name}")));
+    html! {
+        figure.shot {
+            a href=(assets::widths(&stem).last().map_or("", |f| f.url)) data-view { (picture(&stem, "", sizes, said, true)) }
+            figcaption { (said) }
         }
     }
 }

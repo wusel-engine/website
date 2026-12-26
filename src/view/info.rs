@@ -7,7 +7,6 @@ use maud::{Markup, html};
 use serde::Deserialize;
 
 use super::*;
-use crate::assets::widths;
 use crate::data::{Release, Texts, said};
 use crate::files::{self, Kind};
 use crate::route::GAMES;
@@ -59,8 +58,8 @@ pub fn download(c: &Ctx) -> Page {
         }
     };
     let body = html! {
-        (room("harbour", c.t("dl-title"), &html!(p { (c.t("dl-lead")) } p.need { (c.rich("need-games")) }), &html! {
-            @if any { (home::get(c)) } @else { p { (c.t("dl-none")) } p.go { (plank(&github, c.t("dl-github"))) } }
+        (room("harbour", c.t("dl-title"), &html!(p { (c.t("dl-lead")) }), &html! {
+            @if any { (home::get(c)) p.need { (c.rich("need-games")) } } @else { p { (c.t("dl-none")) } p.go { (plank(&github, c.t("dl-github"))) } }
             @if let Some(r) = c.data.releases.first() { p.newest { a href=(c.to(&format!("/news/{}", r.version()))) { (c.f("get-version", &[("v", r.version()), ("date", &c.date(r.date()))])) } } }
         }))
         div.yard {
@@ -74,7 +73,7 @@ pub fn download(c: &Ctx) -> Page {
                         }
                         @for (i, (k, (r, a))) in all.iter().enumerate() {
                             p.go { a class=(if i == 0 { "red small" } else { "plank" }) href=(a.browser_download_url) {
-                                span { b { @if i > 0 { (c.t(&format!("dl-kind-{}", k.id()))) } @else { (c.t("nav-download")) } } small { (c.size(a.size)) " · " (r.version()) } }
+                                span { b { (c.t(&format!("file-{}", k.id()))) } small { @if *k == Kind::Online { (c.t("file-online-does")) } @else { (c.size(a.size)) " · " (r.version()) } } }
                             } }
                         }
                         @for (h, key) in steps(w) {
@@ -90,6 +89,7 @@ pub fn download(c: &Ctx) -> Page {
                     p.go { (plank(&c.cfg.warpzone, c.t("dl-warpzone-go"))) }
                 }
             }
+            (warning(c))
             (board("own", c.t("dl-own"), &html! {
                 p { (c.rich("dl-own-text")) }
                 p { (c.t("dl-own-links")) }
@@ -103,6 +103,40 @@ pub fn download(c: &Ctx) -> Page {
         }
     };
     found(c.t("dl-title"), c.t("tagline"), body)
+}
+
+/// What browsers and Windows say about a file that few people have loaded, how to be sure of ours, and what to press. The
+/// little windows are drawn here (nobody's screenshots): the thing to press has a ring.
+fn warning(c: &Ctx) -> Markup {
+    let file = "Wusel-Engine-Online-Setup.exe";
+    let says = c.f("warn-edge-says", &[("file", file)]);
+    let button = |key: &str, hit: bool| html!(span.key.hit[hit] { (c.t(key)) });
+    let edge = [
+        html!(p.say { (says) } span.dots.hit { "…" }),
+        html!(p.say { (says) } span.list { (button("warn-edge-delete", false)) (button("warn-edge-keep", true)) }),
+        html!(p.say { (says) } span.link.hit { (c.t("warn-edge-more")) } span.keys { (button("warn-edge-delete", false)) }),
+        html!(p.say { (says) } span.link.hit { (c.t("warn-edge-anyway")) } span.keys { (button("warn-edge-delete", false)) }),
+    ];
+    let win = [
+        html!(p.big { (c.t("warn-win-says")) } span.link.hit { (c.t("warn-win-more")) } span.keys { (button("warn-win-dont", false)) }),
+        html!(p.big { (c.t("warn-win-says")) } p.say { (file) } span.keys { (button("warn-win-run", true)) (button("warn-win-dont", false)) }),
+    ];
+    let clicks = |class: &str, all: &[Markup], key: &str| html!(ol.clicks { @for (pane, text) in all.iter().zip(c.lines(key)) { li { div class={ "pane " (class) } aria-hidden="true" { (pane) } p { (text) } } } });
+    board(
+        "warning",
+        c.t("warn-title"),
+        &html! {
+            p { (c.rich("warn-why")) }
+            h3 { (c.t("warn-sure")) }
+            ul { @for s in c.lines("warn-sure-lines") { li { (s) } } }
+            h3 { (c.t("warn-edge")) }
+            (clicks("edge", &edge, "warn-edge-steps"))
+            h3 { (c.t("warn-win")) }
+            (clicks("win", &win, "warn-win-steps"))
+            h3 { (c.t("warn-others")) }
+            ul { @for s in c.lines("warn-others-lines") { li { (s) } } }
+        },
+    )
 }
 
 fn file_table(c: &Ctx, all: &[(Kind, &Release, &crate::data::Asset)]) -> Markup {
@@ -123,15 +157,16 @@ fn file_table(c: &Ctx, all: &[(Kind, &Release, &crate::data::Asset)]) -> Markup 
 const UBISOFT: &str = "https://www.ubisoft.com/en-gb/games/";
 const GOG: &str = "https://www.gog.com/en/game/";
 
-/// Where each game can be bought.
-fn sellers(game: &str) -> Vec<(&'static str, String)> {
+/// Where each game can be bought: the edition, the shop, its page.
+fn sellers(game: &str) -> Vec<(&'static str, &'static str, String)> {
+    const HE: &str = "History Edition";
     match game {
-        "s1" => vec![("Ubisoft", format!("{UBISOFT}the-settlers-history-edition"))],
-        "s2" => vec![("GOG", format!("{GOG}the_settlers_2_gold_edition")), ("Ubisoft", format!("{UBISOFT}the-settlers-ii-veni-vidi-vici-history-edition"))],
-        "s3" => vec![("GOG", format!("{GOG}the_settlers_3_ultimate_collection")), ("Ubisoft", format!("{UBISOFT}the-settlers-iii-history-edition"))],
-        "s4" => vec![("GOG", format!("{GOG}the_settlers_4_gold_edition")), ("Ubisoft", format!("{UBISOFT}the-settlers-iv-history-edition"))],
-        "wl" => vec![("widelands.org", "https://www.widelands.org/".into())],
-        _ => vec![("GOG", format!("{GOG}settlers_bundle")), ("Ubisoft", format!("{UBISOFT}the-settlers-history-collection"))],
+        "s1" => vec![(HE, "Ubisoft", format!("{UBISOFT}the-settlers-history-edition"))],
+        "s2" => vec![("Gold Edition", "GOG", format!("{GOG}the_settlers_2_gold_edition")), (HE, "Ubisoft", format!("{UBISOFT}the-settlers-ii-veni-vidi-vici-history-edition"))],
+        "s3" => vec![("Ultimate Collection", "GOG", format!("{GOG}the_settlers_3_ultimate_collection")), (HE, "Ubisoft", format!("{UBISOFT}the-settlers-iii-history-edition"))],
+        "s4" => vec![("Gold Edition", "GOG", format!("{GOG}the_settlers_4_gold_edition")), (HE, "Ubisoft", format!("{UBISOFT}the-settlers-iv-history-edition"))],
+        "wl" => vec![("Widelands", "widelands.org", "https://www.widelands.org/".into())],
+        _ => vec![("Settlers Bundle", "GOG", format!("{GOG}settlers_bundle")), ("History Collection", "Ubisoft", format!("{UBISOFT}the-settlers-history-collection"))],
     }
 }
 
@@ -140,7 +175,7 @@ fn shops(c: &Ctx) -> Markup {
         html! {
             tr {
                 th scope="row" { (name) }
-                td { @for (i, (n, u)) in sellers(game).iter().enumerate() { @if i > 0 { " · " } a href=(u) rel="noopener" { (n) } } @if game == "wl" { " (" (c.t("dl-free")) ")" } }
+                td { @for (i, (e, n, u)) in sellers(game).iter().enumerate() { @if i > 0 { " · " } a href=(u) rel="noopener" { @if game == "wl" { (n) } @else { (e) " (" (n) ")" } } } @if game == "wl" { " (" (c.t("dl-free")) ")" } }
             }
         }
     };
@@ -149,10 +184,10 @@ fn shops(c: &Ctx) -> Markup {
 
 // ---- games -----------------------------------------------------------------------------------------------------------------------
 
-fn state(id: &str) -> &'static str {
+pub fn state(id: &str) -> &'static str {
     match id {
         "s4" => "state-full",
-        "s2" => "state-good",
+        "s3" => "state-good",
         _ => "state-young",
     }
 }
@@ -167,14 +202,24 @@ pub fn games(c: &Ctx) -> Page {
                     a.view href=(to) tabindex="-1" aria-hidden="true" { (picture(&format!("shot-{}", shots(id)[0]), "", "(min-width: 1100px) 520px, 92vw", "", true)) }
                     div {
                         h2 { a href=(to) { (c.t(id)) } }
-                        p.state { (c.t(state(id))) }
+                        p { (badge(c, id)) }
                         p { (c.t(&format!("{id}-line"))) }
                         p.tribes { (c.t(&format!("{id}-tribes"))) }
                     }
                 }
             } }
-            (mixing(c))
+            (sheet("", "", &html!(p { (c.rich("see-text")) })))
             (presets(c))
+            (mixing(c))
+            (board("maps", c.t("maps-title"), &html! {
+                p { (c.rich("maps-text")) }
+                ul { @for k in ["maps-line", "maps-line2", "maps-line3"] { li { (c.rich(k)) } } }
+                p.go { (plank(&c.to("/content"), c.t("nav-content"))) }
+            }))
+            (board("opponents", c.t("lab-title"), &html! {
+                p { (c.rich("lab-text")) }
+                ul { @for k in ["lab-line", "lab-line2", "lab-line3"] { li { (c.rich(k)) } } }
+            }))
         }
     };
     found(c.t("gm-title"), c.t("gm-lead"), body)
@@ -188,7 +233,7 @@ fn mixing(c: &Ctx) -> Markup {
             p { (c.t("gm-mix-text")) }
             div.half {
                 ul { @for s in c.lines("gm-mix-lines") { li { (s) } } }
-                figure { (picture("shot-two-games", "", "(min-width: 1100px) 480px, 90vw", c.t("shot-two-games"), true)) figcaption { (c.t("shot-two-games")) } }
+                (shot(c, "two-games", "(min-width: 1100px) 480px, 90vw"))
             }
         },
     )
@@ -207,41 +252,53 @@ fn presets(c: &Ctx) -> Markup {
     )
 }
 
-fn shots(id: &str) -> &'static [&'static str] {
+/// The pictures of a game, the one that shows it best first.
+pub fn shots(id: &str) -> &'static [&'static str] {
     match id {
-        "s1" => &["settlers-1"],
-        "s2" => &["two-styles", "split-screen", "map-editor"],
+        "s1" => &["settlers-1", "campaigns"],
+        "s2" => &["settlers-2", "settlers-2-iv", "split-screen"],
         "s3" => &["settlers-3", "mixed"],
-        "s4" => &["town", "hd", "island", "sketch"],
-        _ => &["widelands"],
+        "s4" => &["town", "hd-town", "island", "hd", "campaign"],
+        _ => &["widelands", "widelands-iv"],
     }
 }
 
 pub fn game(c: &Ctx, id: &str) -> Page {
     let k = |s: &str| format!("{id}-{s}");
     let not = c.lines(&k("not"));
+    let all = shots(id);
     let body = html! {
-        (room("hall", c.t(id), &html!(p { (c.t(&k("line"))) }), &html!(p.state { (c.t(state(id))) })))
-        div.yard {
+        div.yard.of-game {
+            header.title {
+                h1 { (c.t(id)) }
+                p { (c.t(&k("line"))) " " (badge(c, id)) }
+            }
+            section.gallery aria-label=(c.t("gm-look")) { @for (i, s) in all.iter().enumerate() {
+                (shot(c, s, if i == 0 || (i == 1 && all.len() == 2) { "(min-width: 1180px) 1140px, 95vw" } else { "(min-width: 700px) 570px, 95vw" }))
+            } }
             (board("works", c.t("gm-works"), &html! {
                 ul { @for s in c.lines(&k("works")) { li { (s) } } }
-                @if !not.is_empty() { h3 { (c.t("gm-not")) } ul.not { @for s in not { li { (s) } } } }
+                h3 { (c.t("gm-not")) }
+                p { (c.t(&format!("{}-text", state(id)))) }
+                @if !not.is_empty() { ul.not { @for s in not { li { (s) } } } }
             }))
-            (board("tribes", c.t("gm-tribes"), &html! {
+            (board("edition", c.t("gm-edition"), &html! {
+                p { @if id == "wl" { (c.t("dl-wl-note")) } @else { (c.t("gm-edition-text")) } }
+                p.go { @for (e, n, u) in sellers(id) { (plank(&u, &if id == "wl" { n.to_string() } else { format!("{e} ({n})") })) } }
+                h3 { (c.t("gm-tribes")) }
                 p { (c.t(&k("tribes"))) }
-                h3 { (c.t("gm-get")) }
-                p.go { @for (n, u) in sellers(id) { (plank(&u, n)) } }
-                p { @if id == "wl" { (c.t("dl-wl-note")) } @else { (c.rich("dl-own-text")) } }
+                @if SOURCES.iter().any(|s| s.games.iter().any(|g| g == id)) { p.go { (plank(&c.to(&format!("/content#g-{id}")), c.t("gm-more-maps"))) } }
             }))
-            section.gallery aria-label=(c.t("gm-look")) { @for s in shots(id) {
-                @let w = widths(&format!("shot-{s}"));
-                figure { a href=(w.last().map_or("", |f| f.url)) { (picture(&format!("shot-{s}"), "", "(min-width: 1100px) 560px, 92vw", c.t(&format!("shot-{s}")), true)) } figcaption { (c.t(&format!("shot-{s}"))) } }
-            } }
-            (mixing(c))
+            div.once { (home::get(c)) }
             nav.more aria-label=(c.t("gm-other")) { h2 { (c.t("gm-other")) } p.go { @for (o, slug) in GAMES.into_iter().filter(|g| g.0 != id) { (plank(&c.to(&format!("/games/{slug}")), c.t(o))) } } }
         }
     };
     found(c.t(id), format!("{}: {}", c.t(id), c.t(&k("line"))), body)
+}
+
+/// How far the engine is with a game.
+pub fn badge(c: &Ctx, id: &str) -> Markup {
+    html!(span class={ "badge " (state(id)) } { (c.t(state(id))) })
 }
 
 // ---- maps and more -----------------------------------------------------------------------------------------------------------------
@@ -452,6 +509,7 @@ pub fn little_game(c: &Ctx) -> Page {
         script defer src=(url("play.js")) {}
         div.playing {
             h1 { (c.t("play-title")) }
+            p.toy { (c.t("play-text")) }
             div.wg data-game data-land=(url("play-land.avif")) data-land2=(url("play-land.webp")) data-atlas=(url("play-atlas.avif")) data-atlas2=(url("play-atlas.webp")) data-get=(c.to("/download")) {
                 picture {
                     source media="(min-aspect-ratio: 1/1)" type="image/avif" srcset=(url("play-still-wide.avif"));
