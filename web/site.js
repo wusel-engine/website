@@ -21,6 +21,14 @@ for (const b of all("[data-time-switch]")) b.addEventListener("click", () => {
 document.addEventListener("click", e => { for (const d of all("details.drop[open]")) if (!d.contains(e.target)) d.open = false; });
 document.addEventListener("keydown", e => { if (e.key == "Escape") for (const d of all("details.drop[open]")) { d.open = false; d.querySelector("summary").focus(); } });
 
+// ---- a link to something folded opens it
+const unfold = () => {
+  const d = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (d && d.matches("details:not([open])")) { d.open = true; d.scrollIntoView(); }
+};
+unfold();
+addEventListener("hashchange", unfold);
+
 // ---- "3 minutes ago"
 const ago = new Intl.RelativeTimeFormat(root.lang, { numeric: "auto" });
 const times = (e = document) => {

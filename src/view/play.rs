@@ -382,17 +382,36 @@ pub fn watch(c: &Ctx) -> Page {
             (board("together", c.t("inn-title"), &html! {
                 p { (c.rich("inn-text")) }
                 p { (c.t("wt-need")) }
-                @if !c.cfg.discord.is_empty() { p { (c.t("inn-discord")) } p.go { (plank(&c.cfg.discord, c.t("inn-discord-go"))) } }
+                // (with nobody there it stands above)
+                @if c.data.rooms.iter().any(Room::can_join) { (discord(c)) }
             }))
         }
     };
     found(c.t("wt-title"), c.t("wt-lead"), body)
 }
 
+fn discord(c: &Ctx) -> Markup {
+    html!(@if !c.cfg.discord.is_empty() { p { (c.t("inn-discord")) } p.go { (plank(&c.cfg.discord, c.t("inn-discord-go"))) } })
+}
+
+/// Nobody there: how to open a game, when somebody last played, what comes next, and where people are found.
+fn nobody(c: &Ctx) -> Markup {
+    let next = c.data.tournaments.iter().filter(|t| c.on("tournaments") && c.data.features.contains("tournaments") && t.known() && t.state == "upcoming" && t.starts > c.now).min_by_key(|t| t.starts);
+    html! {
+        div.empty {
+            h3 { (c.t("wt-none")) }
+            p { (c.rich("wt-none-text")) }
+            @if let Some(t) = c.data.last_played() { p { (c.with("wt-last", "when", &c.when(t))) } }
+            @if let Some(t) = next { p { (c.t("wt-next")) ": " a href=(c.to(&format!("/tournaments/{}", t.id))) { (t.title(c.l)) } " · " (c.with("tm-starts", "when", &c.at(t.starts))) } }
+            (discord(c))
+        }
+    }
+}
+
 pub fn open_rooms(c: &Ctx) -> Markup {
     let all: Vec<&Room> = c.data.rooms.iter().filter(|r| r.can_join()).collect();
     if all.is_empty() {
-        return empty(c.t("wt-none"), &c.rich("wt-none-text"));
+        return nobody(c);
     }
     html!(ul.rooms { @for r in all { (table(c, r)) } })
 }

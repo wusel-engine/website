@@ -33,6 +33,8 @@ pub struct Data {
     /// `queue/season` → standings.
     pub ladders: BTreeMap<String, Standings>,
     pub rooms: Vec<Room>,
+    /// When people were last seen together in a room, to ten minutes (Unix time; 0: never yet).
+    pub played: i64,
     pub replays: Vec<Replay>,
     pub tournaments: Vec<Tournament>,
     pub leaders: Vec<Leader>,
@@ -190,11 +192,19 @@ fn without(s: &str, bracket: Option<usize>) -> &str {
     }
 }
 
+/// What follows a beginning, as a text of its own: "(only on Windows)." becomes "Only on Windows".
+fn after(rest: &str) -> String {
+    let rest = rest.trim().trim_start_matches([' ', '.', ':', ';', '!', '?', '。', '：', '；', '！', '？']);
+    let inside = rest.trim_end_matches(['.', '。']).strip_prefix(['(', '（']).and_then(|s| s.strip_suffix([')', '）'])).filter(|s| !s.contains(['(', ')', '（', '）']));
+    let mut rest = inside.unwrap_or(rest).chars();
+    rest.next().map(|c| c.to_uppercase().chain(rest).collect()).unwrap_or_default()
+}
+
 impl News {
     /// One short line that says what this version brings: the shortest beginning among its first lines, in its own words.
     /// The English notes choose the line, so that every language has the same one. `None` if nothing there is short enough.
-    /// With it comes the number of the line if the headline is all it says.
-    pub fn headline(&self, l: Lang) -> Option<(String, Option<usize>)> {
+    /// With it comes the number of that line and what else the line says, so that nobody has to say the same twice.
+    pub fn headline(&self, l: Lang) -> Option<(String, usize, String)> {
         const FIRST: usize = 5;
         const LONGEST: usize = 120;
         let (lines, english) = (self.lines(l), self.lines(Lang::En));
@@ -208,8 +218,7 @@ impl News {
         // a translation is cut where the English line is; its words may be shorter
         let how = if l == Lang::En { colon(line) } else { colon(line).map(|_| 20) };
         let text = beginning(lines[at], how);
-        let all = text.len() + 3 >= lines[at].len() && lines[at][text.len()..].trim_matches([' ', '.', '。', '!', '！']).is_empty();
-        (!text.is_empty() && wide(text) <= LONGEST).then(|| (text.to_string(), all.then_some(at)))
+        (!text.is_empty() && wide(text) <= LONGEST).then(|| (text.to_string(), at, after(&lines[at][text.len()..])))
     }
 
     /// The lines by the game they are about, those about everything first (`None`). One part alone keeps its lines as they are.
@@ -324,6 +333,13 @@ pub struct Room {
     pub spectators: String,
     pub spectator_delay_s: u64,
     pub spectator_count: u64,
+}
+
+impl Data {
+    /// When a match was last played, as far as anybody can know it from outside.
+    pub fn last_played(&self) -> Option<i64> {
+        self.replays.iter().map(|r| r.created).chain([self.played]).max().filter(|t| *t > 0)
+    }
 }
 
 impl Room {
