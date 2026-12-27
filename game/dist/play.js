@@ -591,6 +591,7 @@ this.w = Math.max(1, r.width); this.h = Math.max(1, r.height); this.dpr = dpr;
 this.canvas.width = Math.round(this.w * dpr); this.canvas.height = Math.round(this.h * dpr);
 const high = HIGH + SKY + 58;                      // trees reach over the far edge, the near one is as thick as the ground
 const z = this.zoom = Math.max(.2, Math.min(1.5, (this.w - left - right) / (WIDE + 50), (this.h - top - bottom) / high));
+this.spare = this.h - top - bottom - high * z;     // so much is left over
 this.x = WIDE / 2 - 8 - (left - right) / 2 / z; this.y = this.h / 2 / z - SKY - top / z;
 this.back = getComputedStyle(this.canvas).getPropertyValue('--wg-back').trim() || '#b7c8b4'; this.spots = null;
 }
@@ -1053,10 +1054,23 @@ thumb(`house/${kind}/3`, 84, 58), make('span.wg-name', {}, say(kind)), make('spa
 picks.set(kind, b); houses.append(b);
 }
 const end = make('div.wg-end', { role: 'status' }), top = make('div.wg-top', {}, goal, pauseButton), foot = make('div.wg-foot', {}, hint, end, houses);
+let below = 0, fitted = 0;                           // how high the last message between land and buttons is, and for which width
+const beside = () => top.getBoundingClientRect().left > root.getBoundingClientRect().left + 40;
 const view = new View(canvas, art, calm, () => {
 const r = root.getBoundingClientRect(), t = top.getBoundingClientRect(), h = houses.getBoundingClientRect();
-return t.left > r.left + 40 ? [8, r.right - t.left + 8, 8, r.right - t.right] : [t.bottom - r.top + 4, 0, r.bottom - h.top + 4, 0];
+return beside() ? [8, r.right - t.left + 8, 8, r.right - t.right] : [t.bottom - r.top + 4, 0, r.bottom - h.top + 4 + below, 0];
 });
+function makeRoom() {
+if (!s.won || fitted === root.clientWidth) return;
+fitted = root.clientWidth; below = 0; root.style.minHeight = '';
+view.resize();
+if (beside()) return;
+const was = end.hidden; end.hidden = false;
+const high = end.offsetHeight + 8, more = Math.max(0, high - view.spare);
+end.hidden = was; below = high;
+root.style.minHeight = Math.ceil(root.getBoundingClientRect().height + more) + 'px';
+view.resize();
+}
 function setPaused(on) { paused = on; pauseButton.replaceChildren(icon(on ? 'go' : 'pause')); pauseButton.title = say(on ? 'go' : 'pause'); pauseButton.setAttribute('aria-label', pauseButton.title); }
 function choose(kind) {
 if (kind && !S.affords(s, kind)) { flash(S.affords(s, 'sawmill') ? say('hint.saw') : say('hint.boards', { n: S.HOUSES[kind].cost })); kind = null; }
@@ -1090,7 +1104,11 @@ const now = what ? say('hint.' + what, { goal: S.GOAL }) : '';
 if (now !== lastHint) { lastHint = now; if (now) hint.replaceChildren(...rich(now)); }
 hint.classList.toggle('wg-off', !now);
 }
-function won() { end.replaceChildren(make('p', {}, ...rich(say('won', { goal: S.GOAL }))), make('a.wg-get', { href: get }, say('get'))); }
+function won() {
+end.replaceChildren(make('p', {}, ...rich(say('won', { goal: S.GOAL }))), make('a.wg-get', { href: get }, say('get')));
+flashUntil = 0; choose(null); makeRoom();
+end.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
+}
 const point = e => { const r = canvas.getBoundingClientRect(); return view.point(s, e.clientX - r.left, e.clientY - r.top); };
 canvas.addEventListener('click', e => { if (view.choice) set(point(e)); });
 canvas.addEventListener('pointermove', e => { if (view.choice && e.pointerType === 'mouse') { const c = point(e), at = c < 0 ? -1 : view.nearest(s, c); view.cursor = at >= 0 ? at : c; } });
@@ -1116,7 +1134,7 @@ if (!paused) {
 for (rest += dt * S.PER_SECOND; rest >= 1; rest--) S.tick(s);
 for (const e of s.$.events.splice(0)) {
 if (e.what === 'ready') told.textContent = say('ready', { house: say(S.houseOf(s, e.house).kind) });
-else if (e.what === 'won') { won(); choose(null); }
+else if (e.what === 'won') won();
 }
 }
 view.draw(s, rest, dt, !paused);
@@ -1126,6 +1144,7 @@ const run = () => { cancelAnimationFrame(frame); if (!document.hidden && seen) {
 root.setAttribute('role', 'region'); root.setAttribute('aria-label', say('name'));
 root.replaceChildren(canvas, top, foot, told);
 new IntersectionObserver(all => { const now = all[all.length - 1].isIntersecting; if (now !== seen) { seen = now; run(); } }).observe(root);
+addEventListener('resize', makeRoom);
 new ResizeObserver(() => { view.resize(); view.draw(s, rest, 0, false); }).observe(root);
 setPaused(false); refresh(); view.resize(); run();
 globalThis.wuselGame = { get state() { return s; }, view, S, refresh };   // for the tests and the curious

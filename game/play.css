@@ -41,7 +41,7 @@
 .wg-dear > * { opacity: .6; }
 .wg-next { border-color: var(--gold); animation: wg-next 1.5s ease-in-out infinite; }
 
-.wg-end { display: grid; gap: .6rem; margin: 0 0 .5rem; padding: .7rem .8rem .8rem; background: #f6e8c9; color: var(--ink); text-align: center; pointer-events: auto; animation: wg-come .5s ease-out; }
+.wg-end { scroll-margin: .5rem; display: grid; gap: .6rem; margin: 0 0 .5rem; padding: .7rem .8rem .8rem; background: #f6e8c9; color: var(--ink); text-align: center; pointer-events: auto; animation: wg-come .5s ease-out; }
 .wg-end p { margin: 0; text-wrap: balance; } .wg-end strong { display: block; font-size: 1.4rem; color: #7c2d12; }
 .wg a.wg-get { display: grid; place-items: center; min-height: 48px; padding: .3rem .8rem; border: 2px solid var(--edge); border-radius: .5rem; background: linear-gradient(#3b8a45, #2a7336); box-shadow: inset 0 1px 0 #ffffff55; color: #fff; font-size: 1.1rem; font-weight: 600; }
 

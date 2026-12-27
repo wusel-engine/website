@@ -36,6 +36,7 @@ The page needs one element. The picture in it is shown until the game is ready, 
 - `data-get` is the download page in the visitor's language; a button and the end of the game lead there.
 - The language comes from `<html lang>`: en, de, es, fr, ru, zh-Hans. The words of the game are in `words.js`.
 - The page's text is in the site's own `words/*.toml` (`play-…`). The game says du, tu and tú; in Russian вы, as the site does.
+- At the end the game makes its element higher (`min-height`) if the last message has no room under the land.
 - Privacy: the game keeps nothing and sends nothing. No cookie, no `localStorage`.
 - Content policy: `script-src 'self'; style-src 'self'; img-src 'self'` are enough. No eval, no inline script or style.
 - Layout: held upright, the land is above and the buttons below; in windows wider than high the buttons stand beside it.
