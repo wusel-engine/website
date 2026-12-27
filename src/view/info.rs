@@ -57,6 +57,8 @@ pub fn download(c: &Ctx) -> Page {
             w => vec![("", format!("steps-{w}"))],
         }
     };
+    // on a phone only its own system lies open: nobody has to scroll through the others
+    let phone = matches!(c.os, Os::Android | Os::Ios);
     let body = html! {
         (room("harbour", c.t("dl-title"), &html!(p { (c.t("dl-lead")) }), &html! {
             @if any { (home::get(c)) p.need { (c.rich("need-games")) } } @else { p { (c.t("dl-none")) } p.go { (plank(&github, c.t("dl-github"))) } }
@@ -66,11 +68,10 @@ pub fn download(c: &Ctx) -> Page {
             div.ways { @for (w, kinds) in ways {
                 @let all: Vec<_> = kinds.iter().filter_map(|k| Some((*k, files::newest(c.data, *k)?))).collect();
                 @if !all.is_empty() || !any {
-                    section.way #(w) {
-                        header {
-                            img src=(url(&format!("way-{w}.webp"))) width="66" height="66" alt="";
-                            h2 { (c.t(&format!("os-{w}"))) @if w == "linux" { small { " · " (c.t("os-deck")) } } }
-                        }
+                    (way(w, phone && w != mine, &html! {
+                        img src=(url(&format!("way-{w}.webp"))) width="66" height="66" alt="";
+                        h2 { (c.t(&format!("os-{w}"))) @if w == "linux" { small { " · " (c.t("os-deck")) } } }
+                    }, &html! {
                         @for (i, (k, (r, a))) in all.iter().enumerate() {
                             p.go { a class=(if i == 0 { "red small" } else { "plank" }) href=(files::address(c.data, r, a)) {
                                 span { b { (c.t(&format!("file-{}", k.id()))) } small { @if *k == Kind::Online { (c.t("file-online-does")) } @else { (c.size(a.size)) " · " (r.version()) } } }
@@ -80,7 +81,7 @@ pub fn download(c: &Ctx) -> Page {
                             @if !h.is_empty() { h3 { (c.t(h)) } }
                             ol.steps { @for s in c.lines(&key) { li { (s) } } }
                         }
-                    }
+                    }))
                 }
             }
                 section.way #warpzone {
@@ -91,7 +92,7 @@ pub fn download(c: &Ctx) -> Page {
                     p { (c.rich("dl-old-text")) }
                 }
             }
-            (warning(c))
+            (warning(c, phone))
             (board("own", c.t("dl-own"), &html! {
                 p { (c.rich("dl-own-text")) }
                 p { (c.t("dl-own-links")) }
@@ -99,7 +100,6 @@ pub fn download(c: &Ctx) -> Page {
             }))
             @if any { (sheet("files", c.t("dl-files"), &html! {
                 (file_table(c, &files::KINDS.into_iter().filter_map(|k| files::newest(c.data, k).map(|(r, a)| (k, r, a))).collect::<Vec<_>>()))
-                p.small { (c.t("dl-check-about")) }
                 p.small { a href=(github) { (c.t("dl-github")) } " · " (c.rich("dl-help")) }
             })) }
         }
@@ -107,9 +107,14 @@ pub fn download(c: &Ctx) -> Page {
     found(c.t("dl-title"), c.t("tagline"), body)
 }
 
+/// A box with a red head, open or to be opened with a tap.
+fn way(id: &str, folded: bool, head: &Markup, body: &Markup) -> Markup {
+    html!(@if folded { details.way #(id) { summary { (head) } (body) } } @else { section.way #(id) { header { (head) } (body) } })
+}
+
 /// What browsers and Windows say about a file that few people have loaded, how to be sure of ours, and what to press. The
 /// little windows are drawn here (nobody's screenshots): the thing to press has a ring.
-fn warning(c: &Ctx) -> Markup {
+fn warning(c: &Ctx, folded: bool) -> Markup {
     let file = "Wusel-Engine-Online-Setup.exe";
     let says = c.f("warn-edge-says", &[("file", file)]);
     let button = |key: &str, hit: bool| html!(span.key.hit[hit] { (c.t(key)) });
@@ -126,35 +131,39 @@ fn warning(c: &Ctx) -> Markup {
         html!(p.big { (c.t("warn-win-says")) } p.say { (file) } span.keys { (button("warn-win-run", true)) (button("warn-win-dont", false)) }),
     ];
     let clicks = |class: &str, all: &[Markup], key: &str| html!(ol.clicks { @for (pane, text) in all.iter().zip(c.lines(key)) { li { div class={ "pane " (class) } aria-hidden="true" { (pane) } p { (text) } } } });
-    board(
-        "warning",
-        c.t("warn-title"),
-        &html! {
-            p { (c.rich("warn-why")) }
-            h3 { (c.t("warn-sure")) }
-            ul { @for s in c.lines("warn-sure-lines") { li { (s) } } }
-            h3 { (c.t("warn-edge")) }
-            (clicks("edge", &edge, "warn-edge-steps"))
-            h3 { (c.t("warn-win")) }
-            (clicks("win", &win, "warn-win-steps"))
-            h3 { (c.t("warn-others")) }
-            ul { @for s in c.lines("warn-others-lines") { li { (s) } } }
-        },
-    )
+    let body = html! {
+        p { (c.rich("warn-why")) }
+        h3 { (c.t("warn-sure")) }
+        ul { @for s in c.lines("warn-sure-lines") { li { (s) } } }
+        h3 { (c.t("warn-edge")) }
+        (clicks("edge", &edge, "warn-edge-steps"))
+        h3 { (c.t("warn-win")) }
+        (clicks("win", &win, "warn-win-steps"))
+        h3 { (c.t("warn-others")) }
+        ul { @for s in c.lines("warn-others-lines") { li { (s) } } }
+    };
+    if folded { way("warning", true, &html!(h2 { (c.t("warn-title")) }), &html!(div.on { (body) })) } else { board("warning", c.t("warn-title"), &body) }
 }
 
 fn file_table(c: &Ctx, all: &[(Kind, &Release, &crate::data::Asset)]) -> Markup {
     html! {
         div.scroll { table.files {
-            thead { tr { th scope="col" { (c.t("dl-file")) } th.num scope="col" { (c.t("dl-size")) } th scope="col" { (c.t("dl-check")) } } }
+            thead { tr { th scope="col" { (c.t("dl-file")) } th.num scope="col" { (c.t("dl-size")) } } }
             tbody { @for (k, _, a) in all {
                 tr {
                     td { a href=(a.browser_download_url) { (a.name) } small { (c.t(&format!("dl-kind-{}", k.id()))) } }
                     td.num { (c.size(a.size)) }
-                    td.sum { @if let Some(s) = files::checksum(a) { code { (s) } button.copy type="button" data-copy=(s) data-done=(c.t("dl-copied")) { (c.t("dl-copy")) } } }
                 }
             } }
         } }
+        @let sums: Vec<_> = all.iter().filter_map(|(_, _, a)| Some((&a.name, files::checksum(a)?))).collect();
+        @if !sums.is_empty() {
+            details.fold {
+                summary { (c.t("dl-check")) }
+                p.small { (c.t("dl-check-about")) }
+                ul.sums { @for (name, s) in sums { li { b { (name) } code { (s) } button.copy type="button" data-copy=(s) data-done=(c.t("dl-copied")) { (c.t("dl-copy")) } } } }
+            }
+        }
     }
 }
 
@@ -365,18 +374,25 @@ fn good(c: &Ctx, s: &Source) -> Markup {
 
 // ---- news --------------------------------------------------------------------------------------------------------------------------
 
+/// So many versions are told on the page of news, those before them with one line each.
+const IN_FULL: usize = 5;
+
 pub fn news(c: &Ctx) -> Page {
     let body = html! {
         (room("tower", c.t("nw-title"), &html!(p { (c.t("nw-lead")) }), &html!()))
         div.yard {
             @if c.data.news.is_empty() { (sheet("", "", &html!(p { (c.rich("nw-none")) }))) }
-            @for (i, n) in c.data.news.iter().take(40).enumerate() {
+            @for (i, n) in c.data.news.iter().take(IN_FULL).enumerate() {
                 (sheet(&format!("v{}", n.version), "", &html! {
                     h2 { a href=(c.to(&format!("/news/{}", n.version))) { (c.f("nw-version", &[("v", &n.version)])) } " " small { (c.date(&n.date)) @if i == 0 { " · " (c.t("nw-newest")) } } }
-                    @if let Some((h, _)) = n.headline(c.l) { p.headline { (h) } }
+                    @if let Some((h, _, more)) = n.headline(c.l) { p.headline { (h) } @if !more.is_empty() { p.more-of { (more) } } }
                     (notes(c, n, if i == 0 { 8 } else { 4 }))
                 }))
             }
+            @if c.data.news.len() > IN_FULL { (sheet("older", c.t("nw-before"), &html!(ul.versions { @for n in &c.data.news[IN_FULL..] { li #(format!("v{}", n.version)) {
+                a href=(c.to(&format!("/news/{}", n.version))) { (c.f("nw-version", &[("v", &n.version)])) } " " small { (c.date(&n.date)) }
+                @if let Some((h, ..)) = n.headline(c.l) { p { (h) } }
+            } } }))) }
             p.go { (plank(&c.to("/news.xml"), c.t("nw-feed"))) (plank(&format!("https://github.com/{}/releases", c.cfg.github), c.t("dl-github"))) }
         }
     };
@@ -396,8 +412,9 @@ fn notes(c: &Ctx, n: &crate::data::News, max: usize) -> Markup {
                 ul.notes { @for s in lines { li { (s) } } }
             }
         } @else {
-            // (a line that stands above as the headline is not said twice)
-            @let above = if max == usize::MAX { None } else { n.headline(c.l).and_then(|h| h.1) };
+            // (the line that gave the headline stands above; on the page of a version only if it is one line of several and
+            // the headline is all it says)
+            @let above = n.headline(c.l).filter(|h| max != usize::MAX || (h.2.is_empty() && lines.len() > 1)).map(|h| h.1);
             @let below: Vec<_> = lines.iter().enumerate().take(max).filter(|(i, _)| Some(*i) != above).collect();
             @if !below.is_empty() { ul.notes { @for (_, s) in below { li { (s) } } } }
         }
@@ -412,7 +429,7 @@ pub fn version(c: &Ctx, v: &str) -> Page {
     let title = c.f("nw-version", &[("v", v)]);
     let release = c.data.releases.iter().find(|r| r.version() == v);
     let body = html! {
-        (room("tower", &title, &html!(p { (c.date(&n.date)) @if let Some((h, _)) = n.headline(c.l) { " · " (h) } }), &html!()))
+        (room("tower", &title, &html!(p { (c.date(&n.date)) @if let Some((h, ..)) = n.headline(c.l) { " · " (h) } }), &html!()))
         div.yard {
             (sheet("", c.t("nav-news"), &notes(c, n, usize::MAX)))
             @if let Some(r) = release { @let all = files::all_of(r); @if !all.is_empty() {
@@ -448,7 +465,7 @@ pub fn feed(c: &Ctx) -> String {
             @for n in c.data.news.iter().take(30) {
                 @let when = c.data.releases.iter().find(|r| r.version() == n.version).map_or_else(|| format!("{}T00:00:00Z", n.date), |r| r.published_at.clone());
                 entry {
-                    title { (c.f("nw-version", &[("v", &n.version)])) @if let Some((h, _)) = n.headline(c.l) { ": " (h) } }
+                    title { (c.f("nw-version", &[("v", &n.version)])) @if let Some((h, ..)) = n.headline(c.l) { ": " (h) } }
                     id { (c.cfg.url) "/en/news/" (n.version) "#" (c.l.tag()) }
                     link rel="alternate" type="text/html" href=(at(&format!("/news/{}", n.version))) {}
                     updated { (when) }

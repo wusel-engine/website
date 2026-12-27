@@ -374,9 +374,11 @@ fn headlines() {
     assert_eq!(head("- x", "- Zwei Ansichten, z. B. „Holz. Und Stein“, sind neu; mehr davon").1.unwrap().0, "Zwei Ansichten, z. B. „Holz. Und Stein“, sind neu");
     let pl = News { text: "- x".into(), words: [("pl".to_string(), "- Strona „Która gra? Ta” jest nowa. I jeszcze coś".to_string())].into(), ..Default::default() };
     assert_eq!(pl.headline(Lang::Pl).unwrap().0, "Strona „Która gra? Ta” jest nowa");
-    // a line that is said in full above is known by its number, one that says more stays in the list
-    assert_eq!(head("- Trees grow.", "").0.unwrap().1, Some(0));
-    assert_eq!(head("- Trees grow. And fall.", "").0.unwrap().1, None);
+    // the line it comes from is known, with what else it says
+    let rest = |s: &str| head(s, "").0.map(|h| (h.1, h.2)).unwrap();
+    assert_eq!(rest("- Trees grow."), (0, String::new()));
+    assert_eq!(rest("- Trees grow. And (often) fall."), (0, "And (often) fall.".into()));
+    assert_eq!(rest("- Trees and bushes and flowers grow (only by day)."), (0, "Only by day".into()));
     // nothing short, nothing at all: the number stands alone
     assert_eq!(en(&format!("- {}", "long ".repeat(40))), None);
     assert_eq!(en("_The macOS version may come later._\n<!-- x -->"), None);
@@ -388,6 +390,72 @@ fn headlines() {
     let page = html(&get(&s, "/en/news"));
     assert!(page.contains("<p class=\"headline\">Trees grow</p>") && !page.contains("<li>Trees grow"), "said once");
     assert!(html(&get(&s, "/en/news.xml")).contains(": Trees grow</title>"));
+    let of = format!("/en/news/{}", s.store.now().0.news[0].version);
+    assert!(!html(&get(&s, &of)).contains("<li>Trees grow"), "nor on its own page");
+}
+
+/// The newest versions are told, those before them have a line each and none is missing.
+#[test]
+fn older_versions_are_short() {
+    let mut d = demo::data();
+    while d.news.len() < 12 {
+        let n = News { version: format!("0.0.{}", d.news.len()), date: "2026-01-02".into(), text: "- Trees grow. And fall.\n- Houses stand still for a long time".into(), ..Default::default() };
+        d.news.push(n);
+    }
+    let page = html(&get(&site_with(d.clone(), false), "/en/news"));
+    assert_eq!(page.matches("class=\"headline\"").count(), 5);
+    let old = page.split("id=\"older\"").nth(1).unwrap().split("</section>").next().unwrap();
+    assert_eq!((old.matches("<li").count(), old.matches("<p>Trees grow</p>").count() > 0, old.contains("Houses")), (7, true, false));
+    d.news.truncate(5);
+    assert!(!html(&get(&site_with(d, false), "/en/news")).contains("id=\"older\""));
+}
+
+/// On a phone the other systems and what Windows says are folded; at a desk everything lies open. Nothing is left out.
+#[test]
+fn folded_on_a_phone() {
+    let s = busy();
+    let page = |agent| html(&s.answer(Ask { method: "GET", path: "/en/download", host: s.cfg.host(), agent, ..Ask::default() }));
+    let (android, iphone, desk) = (page("Mozilla/5.0 (Linux; Android 15; Pixel 9)"), page("iPhone"), page("Windows NT 10.0"));
+    for w in ["windows", "linux", "macos", "warning"] {
+        for p in [&android, &iphone] {
+            assert!(p.contains(&format!("<details class=\"way\" id=\"{w}\"")), "{w}");
+        }
+        assert!(desk.contains(&format!("id=\"{w}\"")) && !desk.contains("<details class=\"way\""), "{w}");
+    }
+    assert!(android.contains("<section class=\"way\" id=\"android\"") && iphone.contains("<details class=\"way\" id=\"android\""));
+    // checksums stand folded below the names, each with its file
+    let sums = desk.split("<details class=\"fold\"").nth(1).unwrap().split("</details>").next().unwrap();
+    assert!(sums.matches("data-copy=").count() > 3 && !sums.contains(" open"));
+}
+
+/// Nobody there: when a match was last played, what comes next, and where people are.
+#[test]
+fn nobody_plays() {
+    let shown = |f: &dyn Fn(&mut Data)| {
+        let mut d = demo::data();
+        d.rooms.clear();
+        f(&mut d);
+        html(&get(&site_with(d, false), "/en/watch"))
+    };
+    let page = shown(&|_| ());
+    let open = page.split("data-live=\"rooms\"").nth(1).unwrap().split("</section>").next().unwrap();
+    for x in ["Last played: <time", "Next tournament: <a href=\"/en/tournaments/demo-new-year\">New Year Cup</a>", "Discord"] {
+        assert!(open.contains(x), "{x}: {open}");
+    }
+    assert_eq!(page.matches("Join the Discord server").count(), 1);
+    let page = shown(&|d| {
+        d.replays.clear();
+        d.features.clear();
+    });
+    assert!(!page.contains("Last played") && !page.contains("Next tournament"));
+    assert!(
+        shown(&|d| {
+            d.replays.clear();
+            d.played = 1_798_156_800;
+        })
+        .contains("2026-12-25T00:00:00Z")
+    );
+    assert_eq!(html(&get(&busy(), "/en/watch")).matches("Join the Discord server").count(), 1);
 }
 
 #[test]

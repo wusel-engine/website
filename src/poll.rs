@@ -235,7 +235,13 @@ fn one(job: &str, cfg: &Config, store: &Store, web: &mut Web) -> Result<bool, St
             store.change(|d| (d.releases, d.news) = (r, news))
         }
         "rooms" => match web.json::<Vec<Room>>(&format!("{api}/rooms?game={}", cfg.game))? {
-            Some(r) => store.change(|d| d.rooms = r),
+            Some(r) => store.change(|d| {
+                if r.iter().any(|r| r.players > 1) {
+                    // (not to the second: the pages would be made anew all the time)
+                    d.played = now() / 600 * 600;
+                }
+                d.rooms = r;
+            }),
             None => false,
         },
         "ladder" => {
