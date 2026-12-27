@@ -373,6 +373,7 @@ pub fn news(c: &Ctx) -> Page {
             @for (i, n) in c.data.news.iter().take(40).enumerate() {
                 (sheet(&format!("v{}", n.version), "", &html! {
                     h2 { a href=(c.to(&format!("/news/{}", n.version))) { (c.f("nw-version", &[("v", &n.version)])) } " " small { (c.date(&n.date)) @if i == 0 { " · " (c.t("nw-newest")) } } }
+                    @if let Some((h, _)) = n.headline(c.l) { p.headline { (h) } }
                     (notes(c, n, if i == 0 { 8 } else { 4 }))
                 }))
             }
@@ -395,7 +396,10 @@ fn notes(c: &Ctx, n: &crate::data::News, max: usize) -> Markup {
                 ul.notes { @for s in lines { li { (s) } } }
             }
         } @else {
-            ul.notes { @for s in lines.iter().take(max) { li { (s) } } }
+            // (a line that stands above as the headline is not said twice)
+            @let above = if max == usize::MAX { None } else { n.headline(c.l).and_then(|h| h.1) };
+            @let below: Vec<_> = lines.iter().enumerate().take(max).filter(|(i, _)| Some(*i) != above).collect();
+            @if !below.is_empty() { ul.notes { @for (_, s) in below { li { (s) } } } }
         }
         @if lines.len() > max { p { a href=(c.to(&format!("/news/{}", n.version))) { "… " (c.n("lookout-more", (lines.len() - max) as u64)) } } }
         @if c.l != Lang::En && !n.words.contains_key(c.l.tag()) && !lines.is_empty() { p.small { (c.t("nw-english")) } }
@@ -408,7 +412,7 @@ pub fn version(c: &Ctx, v: &str) -> Page {
     let title = c.f("nw-version", &[("v", v)]);
     let release = c.data.releases.iter().find(|r| r.version() == v);
     let body = html! {
-        (room("tower", &title, &html!(p { (c.date(&n.date)) }), &html!()))
+        (room("tower", &title, &html!(p { (c.date(&n.date)) @if let Some((h, _)) = n.headline(c.l) { " · " (h) } }), &html!()))
         div.yard {
             (sheet("", c.t("nav-news"), &notes(c, n, usize::MAX)))
             @if let Some(r) = release { @let all = files::all_of(r); @if !all.is_empty() {
@@ -444,7 +448,7 @@ pub fn feed(c: &Ctx) -> String {
             @for n in c.data.news.iter().take(30) {
                 @let when = c.data.releases.iter().find(|r| r.version() == n.version).map_or_else(|| format!("{}T00:00:00Z", n.date), |r| r.published_at.clone());
                 entry {
-                    title { (c.f("nw-version", &[("v", &n.version)])) }
+                    title { (c.f("nw-version", &[("v", &n.version)])) @if let Some((h, _)) = n.headline(c.l) { ": " (h) } }
                     id { (c.cfg.url) "/en/news/" (n.version) "#" (c.l.tag()) }
                     link rel="alternate" type="text/html" href=(at(&format!("/news/{}", n.version))) {}
                     updated { (when) }

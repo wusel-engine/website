@@ -106,6 +106,7 @@ code{font:.85em/1.4 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;ove
 .on li::marker,.notes li::marker{color:light-dark(#a2351f,#f0ac3a)}
 .steps li::marker{font-weight:800}
 .notes{max-width:52em}
+.sheet>.headline{margin-top:.35em;max-width:44em;font-weight:700;font-size:1.125rem;line-height:1.35;overflow-wrap:break-word}
 .go{display:flex;flex-wrap:wrap;gap:.1rem .4rem;margin-left:-14px}
 .plank{display:inline-flex;align-items:center;justify-content:center;min-height:62px;border:solid transparent;border-width:20px 30px;border-image:url(sign-slip.webp) 40 60 fill/20px 30px;padding:0 .2rem;font:800 1.0625rem/1.15 var(--text);color:#2b190c;text-decoration:none;text-align:center;background:none;cursor:pointer;filter:brightness(var(--bright))}
 .plank:hover{filter:brightness(1.07);text-decoration:underline}

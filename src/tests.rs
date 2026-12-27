@@ -329,6 +329,42 @@ fn news_by_game() {
     assert!(one("").by_game(Lang::En).is_empty());
 }
 
+/// One line above the notes says what a version brings, in the notes' own words.
+#[test]
+fn headlines() {
+    let head = |en: &str, de: &str| {
+        let n = News { text: en.into(), words: if de.is_empty() { Default::default() } else { [("de".to_string(), de.to_string())].into() }, ..Default::default() };
+        (n.headline(Lang::En), n.headline(Lang::De))
+    };
+    let en = |s: &str| head(s, "").0.map(|h| h.0);
+    // the shortest beginning among the first five lines, and the same line in every language
+    let long = "- Help (F1): lists that have only names take the whole width, and whoever plays with a controller sees no keys any more";
+    let (e, d) = head(&format!("{long}\n- The page before a match is simple again: beside the players there is little"), "- Kurz\n- Die Seite vor einer Partie ist wieder einfach: Neben den Spielern steht wenig");
+    assert_eq!((e.unwrap().0.as_str(), d.unwrap().0.as_str()), ("The page before a match is simple again", "Die Seite vor einer Partie ist wieder einfach"));
+    assert_eq!(en("- One, and more, and more\n- Two and more\n- Three and more\n- Four and more\n- Five and more\n- Six").unwrap(), "Two and more");
+    // names alone tell nothing; dots, quotes and brackets in the middle end nothing
+    assert_eq!(en("- The Settlers I and II, and Widelands: the pictures stay crisp. And more").unwrap(), "The Settlers I and II, and Widelands: the pictures stay crisp");
+    assert_eq!(en("- Android: the back button (or gesture) closes windows (new)").unwrap(), "Android: the back button (or gesture) closes windows");
+    assert_eq!(en("- A small online setup (0.6 MB): it is new").unwrap(), "A small online setup (0.6 MB): it is new");
+    assert_eq!(head("- x", "- Zwei Ansichten, z. B. „Holz. Und Stein“, sind neu; mehr davon").1.unwrap().0, "Zwei Ansichten, z. B. „Holz. Und Stein“, sind neu");
+    let pl = News { text: "- x".into(), words: [("pl".to_string(), "- Strona „Która gra? Ta” jest nowa. I jeszcze coś".to_string())].into(), ..Default::default() };
+    assert_eq!(pl.headline(Lang::Pl).unwrap().0, "Strona „Która gra? Ta” jest nowa");
+    // a line that is said in full above is known by its number, one that says more stays in the list
+    assert_eq!(head("- Trees grow.", "").0.unwrap().1, Some(0));
+    assert_eq!(head("- Trees grow. And fall.", "").0.unwrap().1, None);
+    // nothing short, nothing at all: the number stands alone
+    assert_eq!(en(&format!("- {}", "long ".repeat(40))), None);
+    assert_eq!(en("_The macOS version may come later._\n<!-- x -->"), None);
+
+    let mut d = demo::data();
+    d.news[0].text = "- Trees grow.\n- Houses stand still for a long time".into();
+    d.news[0].words.clear();
+    let s = site_with(d, false);
+    let page = html(&get(&s, "/en/news"));
+    assert!(page.contains("<p class=\"headline\">Trees grow</p>") && !page.contains("<li>Trees grow"), "said once");
+    assert!(html(&get(&s, "/en/news.xml")).contains(": Trees grow</title>"));
+}
+
 #[test]
 fn demo_is_not_for_the_public() {
     let mut c = config::Config::load().unwrap();
