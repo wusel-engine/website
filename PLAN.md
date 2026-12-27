@@ -48,6 +48,7 @@ All pictures are the project's own (Blender, `art/`), made from the scripts of t
 - [x] First push, server, online, looked at from outside
 - [x] One good and one bad release on purpose (25 December 2026): the good ones came, the bad one was refused, nobody saw it
 - [x] `/play`: the little game
+- [x] Its last message covers nothing on a phone: the frame gets as much higher as the message needs (looked at with 360 to 768 px)
 - [x] The calm first page, five entries in the menu, pages per game, help with the warnings of browsers and Windows
 - [x] News: one short headline for each version, taken from its first lines (`News::headline`)
 - [ ] Ranked matches: take `soon` out of `site.toml` with the release that has them; tournaments in the form of `kit-cup`

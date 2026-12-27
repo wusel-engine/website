@@ -35,6 +35,7 @@ export class View {
     this.canvas.width = Math.round(this.w * dpr); this.canvas.height = Math.round(this.h * dpr);
     const high = HIGH + SKY + 58;                      // trees reach over the far edge, the near one is as thick as the ground
     const z = this.zoom = Math.max(.2, Math.min(1.5, (this.w - left - right) / (WIDE + 50), (this.h - top - bottom) / high));
+    this.spare = this.h - top - bottom - high * z;     // so much is left over
     this.x = WIDE / 2 - 8 - (left - right) / 2 / z; this.y = this.h / 2 / z - SKY - top / z;
     this.back = getComputedStyle(this.canvas).getPropertyValue('--wg-back').trim() || '#b7c8b4'; this.spots = null;
   }

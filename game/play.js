@@ -58,10 +58,24 @@ async function start(root) {
   }
   const end = make('div.wg-end', { role: 'status' }), top = make('div.wg-top', {}, goal, pauseButton), foot = make('div.wg-foot', {}, hint, end, houses);
   // on a phone held upright the buttons are below the land, else beside it
+  let below = 0, fitted = 0;                           // how high the last message between land and buttons is, and for which width
+  const beside = () => top.getBoundingClientRect().left > root.getBoundingClientRect().left + 40;
   const view = new View(canvas, art, calm, () => {
     const r = root.getBoundingClientRect(), t = top.getBoundingClientRect(), h = houses.getBoundingClientRect();
-    return t.left > r.left + 40 ? [8, r.right - t.left + 8, 8, r.right - t.right] : [t.bottom - r.top + 4, 0, r.bottom - h.top + 4, 0];
+    return beside() ? [8, r.right - t.left + 8, 8, r.right - t.right] : [t.bottom - r.top + 4, 0, r.bottom - h.top + 4 + below, 0];
   });
+  /** The last message covers nothing: the frame gets as much higher as it needs, and the land stays as large as it is. */
+  function makeRoom() {
+    if (!s.won || fitted === root.clientWidth) return;
+    fitted = root.clientWidth; below = 0; root.style.minHeight = '';
+    view.resize();
+    if (beside()) return;
+    const was = end.hidden; end.hidden = false;
+    const high = end.offsetHeight + 8, more = Math.max(0, high - view.spare);
+    end.hidden = was; below = high;
+    root.style.minHeight = Math.ceil(root.getBoundingClientRect().height + more) + 'px';
+    view.resize();
+  }
 
   // ---- what the player does ----
   function setPaused(on) { paused = on; pauseButton.replaceChildren(icon(on ? 'go' : 'pause')); pauseButton.title = say(on ? 'go' : 'pause'); pauseButton.setAttribute('aria-label', pauseButton.title); }
@@ -99,7 +113,11 @@ async function start(root) {
     hint.classList.toggle('wg-off', !now);
   }
   /** One sentence and the way to the real thing; the game goes on. */
-  function won() { end.replaceChildren(make('p', {}, ...rich(say('won', { goal: S.GOAL }))), make('a.wg-get', { href: get }, say('get'))); }
+  function won() {
+    end.replaceChildren(make('p', {}, ...rich(say('won', { goal: S.GOAL }))), make('a.wg-get', { href: get }, say('get')));
+    flashUntil = 0; choose(null); makeRoom();
+    end.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
+  }
 
   // ---- fingers, mouse and keys ----
   const point = e => { const r = canvas.getBoundingClientRect(); return view.point(s, e.clientX - r.left, e.clientY - r.top); };
@@ -129,7 +147,7 @@ async function start(root) {
       for (rest += dt * S.PER_SECOND; rest >= 1; rest--) S.tick(s);
       for (const e of s.$.events.splice(0)) {
         if (e.what === 'ready') told.textContent = say('ready', { house: say(S.houseOf(s, e.house).kind) });
-        else if (e.what === 'won') { won(); choose(null); }
+        else if (e.what === 'won') won();
       }
     }
     view.draw(s, rest, dt, !paused);
@@ -140,6 +158,7 @@ async function start(root) {
   root.setAttribute('role', 'region'); root.setAttribute('aria-label', say('name'));
   root.replaceChildren(canvas, top, foot, told);
   new IntersectionObserver(all => { const now = all[all.length - 1].isIntersecting; if (now !== seen) { seen = now; run(); } }).observe(root);
+  addEventListener('resize', makeRoom);
   new ResizeObserver(() => { view.resize(); view.draw(s, rest, 0, false); }).observe(root);
   setPaused(false); refresh(); view.resize(); run();
   globalThis.wuselGame = { get state() { return s; }, view, S, refresh };   // for the tests and the curious

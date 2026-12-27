@@ -391,8 +391,6 @@ li code,p code{white-space:nowrap}
 .playing .wg{--wg-room:8.5rem;--wg-back:transparent;background:radial-gradient(46% 5% at 18% 71%,#fff9,#fff0),radial-gradient(34% 4% at 30% 73%,#fff8,#fff0),radial-gradient(40% 5% at 88% 84%,#fffa,#fff0),radial-gradient(30% 4% at 76% 86%,#fff8,#fff0),radial-gradient(30% 3% at 92% 12%,#fff7,#fff0),linear-gradient(#7fbfe6,#d6eef4)}
 :root[data-time=night] .playing .wg{background:linear-gradient(#121d38,#3a5078)}
 @media (prefers-color-scheme:dark){:root:not([data-time=day]) .playing .wg{background:linear-gradient(#121d38,#3a5078)}}
-/* at the end it says something and leads on: on a phone it becomes higher for that, so that nothing covers the land */
-@media (max-aspect-ratio:1/1){.playing .wg:has(.wg-end:not([hidden])){height:calc(min(100svh - var(--wg-room),60rem) + 13rem)}}
 .playing .yard{margin-top:2.5rem}
 
 /* ---- the end of every page ---- */

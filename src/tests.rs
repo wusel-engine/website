@@ -253,6 +253,31 @@ fn live_pieces() {
     }
 }
 
+/// Rooms of the engine say their map and games in words; those of older versions have only the name of a file.
+#[test]
+fn rooms_in_words() {
+    let shown = |words: &[(&str, &str)]| {
+        let mut d = demo::data();
+        d.rooms.truncate(1);
+        d.rooms[0].metadata = words.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect();
+        html(&get(&site_with(d, false), "/live/en/rooms"))
+    };
+    let has = |words: &[(&str, &str)], what: &str| {
+        let h = shown(words);
+        assert!(h.contains(what), "{words:?}: {what}\n{h}");
+    };
+    has(&[("game", "0"), ("map", "Vier Inseln 2 × 2")], "The Settlers IV · Map: Vier Inseln 2 × 2 · ");
+    has(&[("game", "2"), ("map", "Bergruh"), ("mixed", "0,2")], "The Settlers II + The Settlers IV · Map: Bergruh · ");
+    has(&[("game", "0"), ("map", "RD_LSGN5SF0"), ("random", "384")], "The Settlers IV · Random map, 384\u{a0}×\u{a0}384 · ");
+    has(&[("game", "0"), ("map", "RD_LSGN5SF0 2 × 2"), ("random", "384")], "Random map, 384\u{a0}×\u{a0}384 (2 × 2) · ");
+    // older versions
+    has(&[("game", "0"), ("map", "RD_LSGN5SF0")], "The Settlers IV · Random map · ");
+    has(&[("game", "3"), ("map", "Zwei_Fluesse")], "The Settlers III · Map: Zwei Fluesse · ");
+    // nonsense harms nothing
+    has(&[("game", "77"), ("map", "RD_x"), ("mixed", ",9,<b>"), ("random", "<b>")], "<p>Map: RD x · ");
+    assert!(!shown(&[]).contains("Map"));
+}
+
 /// Names, rooms and tournaments come from strangers.
 #[test]
 fn strangers_cannot_write_html() {
