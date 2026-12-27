@@ -123,7 +123,95 @@ fn about(line: &str) -> (Option<&'static str>, String) {
     }
 }
 
+/// How long a text looks: a Chinese sign is as wide as two letters.
+fn wide(s: &str) -> usize {
+    s.chars().map(|c| if c as u32 > 0x2e7f { 2 } else { 1 }).sum()
+}
+
+/// A beginning such as "The Settlers I and II, and Widelands" or "Windows" says what a line is about and tells nothing by itself.
+fn only_names(front: &str) -> bool {
+    const NAMES: [&str; 23] = ["the", "settlers", "widelands", "i", "ii", "iii", "iv", "and", "or", "in", "on", "with", "windows", "linux", "macos", "android", "ios", "warpzone", "build", "phones", "tablets", "network", "matches"];
+    front.split(|c: char| !c.is_alphanumeric()).filter(|w| !w.is_empty()).all(|w| NAMES.contains(&w.to_lowercase().as_str()))
+}
+
+/// The beginning of a line of the notes that can stand alone: its first sentence, without what a bracket adds at the end.
+/// A colon ends it too if at least `colon` wide words stand before it. Nothing is ever cut within quotes or brackets.
+fn beginning(line: &str, colon: Option<usize>) -> &str {
+    let mut open: Vec<char> = Vec::new();
+    let mut bracket = None;
+    for (i, c) in line.char_indices() {
+        let (before, after) = (&line[..i], &line[i + c.len_utf8()..]);
+        if open.last() == Some(&c) {
+            open.pop();
+            continue;
+        }
+        let end = match c {
+            '(' => ')',
+            '（' => '）',
+            '„' => '“',
+            '“' => '”',
+            '«' => '»',
+            '「' => '」',
+            '《' => '》',
+            '"' => '"',
+            _ => '\0',
+        };
+        if end != '\0' {
+            if open.is_empty() && "(（".contains(c) {
+                bracket = Some(i);
+            }
+            open.push(end);
+            continue;
+        }
+        if !open.is_empty() {
+            continue;
+        }
+        // (a dot within "0.6 MB" or after "z. B." ends nothing)
+        let word = before.rsplit(' ').next().unwrap_or_default().chars().count();
+        let ends = match c {
+            '.' | '!' | '?' => (after.is_empty() || after.starts_with(' ')) && word > 2,
+            ';' | '。' | '；' | '！' | '？' => true,
+            ':' | '：' => colon.is_some_and(|n| wide(before.trim_end()) >= n),
+            _ => false,
+        };
+        if ends {
+            return without(before, bracket);
+        }
+    }
+    without(line, bracket)
+}
+
+/// A sentence without the bracket it ends with.
+fn without(s: &str, bracket: Option<usize>) -> &str {
+    let s = s.trim_end();
+    match bracket {
+        Some(b) if s.ends_with([')', '）']) && !s[b..].trim_end_matches([')', '）']).contains([')', '）']) && b > 0 => s[..b].trim_end(),
+        _ => s,
+    }
+}
+
 impl News {
+    /// One short line that says what this version brings: the shortest beginning among its first lines, in its own words.
+    /// The English notes choose the line, so that every language has the same one. `None` if nothing there is short enough.
+    /// With it comes the number of the line if the headline is all it says.
+    pub fn headline(&self, l: Lang) -> Option<(String, Option<usize>)> {
+        const FIRST: usize = 5;
+        const LONGEST: usize = 120;
+        let (lines, english) = (self.lines(l), self.lines(Lang::En));
+        let same = lines.len() == english.len();
+        let from = if same { &english } else { &lines };
+        let colon = |s: &str| match beginning(s, Some(32)) {
+            b if same && b.len() < beginning(s, None).len() && !only_names(b) => Some(32),
+            _ => None,
+        };
+        let (at, line) = from.iter().take(FIRST).enumerate().min_by_key(|(_, s)| wide(beginning(s, colon(s))))?;
+        // a translation is cut where the English line is; its words may be shorter
+        let how = if l == Lang::En { colon(line) } else { colon(line).map(|_| 20) };
+        let text = beginning(lines[at], how);
+        let all = text.len() + 3 >= lines[at].len() && lines[at][text.len()..].trim_matches([' ', '.', '。', '!', '！']).is_empty();
+        (!text.is_empty() && wide(text) <= LONGEST).then(|| (text.to_string(), all.then_some(at)))
+    }
+
     /// The lines by the game they are about, those about everything first (`None`). One part alone keeps its lines as they are.
     pub fn by_game(&self, l: Lang) -> Vec<(Option<&'static str>, Vec<String>)> {
         let lines = self.lines(l);
