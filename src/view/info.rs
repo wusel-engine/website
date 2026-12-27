@@ -279,10 +279,9 @@ pub fn game(c: &Ctx, id: &str) -> Page {
                 (shot(c, s, if i == 0 || (i == 1 && all.len() == 2) { "(min-width: 1180px) 1140px, 95vw" } else { "(min-width: 700px) 570px, 95vw" }))
             } }
             (board("works", c.t("gm-works"), &html! {
-                ul { @for s in c.lines(&k("works")) { li { (s) } } }
-                h3 { (c.t("gm-not")) }
                 p { (c.t(&format!("{}-text", state(id)))) }
-                @if !not.is_empty() { ul.not { @for s in not { li { (s) } } } }
+                ul { @for s in c.lines(&k("works")) { li { (s) } } }
+                @if !not.is_empty() { h3 { (c.t("gm-not")) } ul.not { @for s in not { li { (s) } } } }
             }))
             (board("edition", c.t("gm-edition"), &html! {
                 p { @if id == "wl" { (c.t("dl-wl-note")) } @else { (c.t("gm-edition-text")) } }

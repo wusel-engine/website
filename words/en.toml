@@ -108,7 +108,7 @@ state-full = "complete"
 state-young = "experimental"
 state-good = "preview"
 state-full-text = "Complete: all tribes, campaigns and add-ons are in."
-state-good-text = "A preview: you can play it, but some details still differ from the original."
+state-good-text = "A preview: you can play it, but some details still differ from the original. If you find one, tell us."
 state-young-text = "Experimental: playable, but expect mistakes and gaps."
 
 preset-title = "As it was, or a little better"
@@ -307,11 +307,10 @@ All four tribes, and those of The Settlers IV as guests
 Magic, ships and machines of war
 Computer players, random maps and the map editor
 The original interface, and the balancing of monoSettlers if you like"""
-s3-not = "Some details still differ from the original. If you find one, tell us."
+s3-not = ""
 s3-tribes = "Romans, Egyptians, Asians, Amazons; as guests: Vikings, Mayans, Trojans"
 s4-line = "The one this engine began with"
 s4-works = """
-All tribes, all campaigns and all add-ons
 Free games and network games, map scripts, random maps, the map editor
 The Dark Tribe as a tribe you can play
 As many settlers as your land feeds, and big groups of soldiers

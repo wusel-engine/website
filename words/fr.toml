@@ -105,7 +105,7 @@ state-full = "complet"
 state-young = "expérimental"
 state-good = "aperçu"
 state-full-text = "Complet : tous les peuples, campagnes et extensions y sont."
-state-good-text = "Un aperçu : on peut y jouer, mais certains détails diffèrent encore de l’original."
+state-good-text = "Un aperçu : on peut y jouer, mais certains détails diffèrent encore de l’original. Si tu en trouves un, dis-le-nous."
 state-young-text = "Expérimental : jouable, mais attends-toi à des erreurs et à des manques."
 
 preset-title = "Comme autrefois, ou un peu mieux"
@@ -304,11 +304,10 @@ Les quatre peuples, et ceux de The Settlers IV en invités
 La magie, les navires et les machines de guerre
 Des joueurs ordinateur, des cartes aléatoires et l'éditeur de cartes
 L'interface d'origine, et l'équilibrage de monoSettlers si tu veux"""
-s3-not = "Quelques détails diffèrent encore de l'original. Si tu en trouves un, dis-le-nous."
+s3-not = ""
 s3-tribes = "Romains, Égyptiens, Asiatiques, Amazones ; en invités : Vikings, Mayas, Troyens"
 s4-line = "Celui par lequel ce moteur a commencé"
 s4-works = """
-Tous les peuples, toutes les campagnes et toutes les extensions
 Des parties libres et en réseau, des scripts de carte, des cartes aléatoires, l'éditeur de cartes
 Le Peuple des Ténèbres comme peuple jouable
 Autant de colons que ta terre en nourrit, et de grands groupes de soldats

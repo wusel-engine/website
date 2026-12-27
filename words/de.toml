@@ -105,7 +105,7 @@ state-full = "vollständig"
 state-young = "experimentell"
 state-good = "Vorschau"
 state-full-text = "Vollständig: Alle Völker, Kampagnen und Erweiterungen sind dabei."
-state-good-text = "Eine Vorschau: Man kann es spielen, aber manche Einzelheiten weichen noch vom Original ab."
+state-good-text = "Eine Vorschau: Man kann es spielen, aber manche Einzelheiten weichen noch vom Original ab. Wenn dir eine auffällt, sag uns Bescheid."
 state-young-text = "Experimentell: spielbar, aber rechne noch mit Fehlern und Lücken."
 
 preset-title = "Wie damals, oder etwas bequemer"
@@ -304,11 +304,10 @@ Alle vier Völker, und die aus Die Siedler IV als Gäste
 Magie, Schiffe und Kriegsmaschinen
 Computerspieler, Zufallskarten und der Karteneditor
 Die originale Oberfläche, und auf Wunsch das Balancing von monoSettlers"""
-s3-not = "Manche Einzelheiten unterscheiden sich noch vom Original. Wenn dir eine auffällt, sag uns Bescheid."
+s3-not = ""
 s3-tribes = "Römer, Ägypter, Asiaten, Amazonen; als Gäste: Wikinger, Maya, Trojaner"
 s4-line = "Mit diesem Spiel hat die Engine angefangen"
 s4-works = """
-Alle Völker, alle Kampagnen und alle Erweiterungen
 Freie Spiele und Netzwerkspiele, Kartenskripte, Zufallskarten, der Karteneditor
 Das Dunkle Volk als Volk, das du selbst spielen kannst
 So viele Siedler, wie dein Land ernährt, und große Gruppen von Soldaten

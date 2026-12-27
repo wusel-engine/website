@@ -105,7 +105,7 @@ state-full = "completo"
 state-young = "experimental"
 state-good = "vista previa"
 state-full-text = "Completo: están todos los pueblos, campañas y expansiones."
-state-good-text = "Una vista previa: se puede jugar, pero algunos detalles aún difieren del original."
+state-good-text = "Una vista previa: se puede jugar, pero algunos detalles aún difieren del original. Si encuentras uno, cuéntanoslo."
 state-young-text = "Experimental: se puede jugar, pero cuenta con errores y lagunas."
 
 preset-title = "Como entonces, o un poco mejor"
@@ -304,11 +304,10 @@ Los cuatro pueblos, y los de The Settlers IV como invitados
 Magia, barcos y máquinas de guerra
 Jugadores IA, mapas aleatorios y el editor de mapas
 La interfaz original, y el equilibrio de monoSettlers si quieres"""
-s3-not = "Algunos detalles aún difieren del original. Si encuentras uno, cuéntanoslo."
+s3-not = ""
 s3-tribes = "Romanos, egipcios, asiáticos, amazonas; como invitados: vikingos, mayas, troyanos"
 s4-line = "Con el que empezó este motor"
 s4-works = """
-Todos los pueblos, todas las campañas y todas las expansiones
 Partidas libres y en red, guiones de mapa, mapas aleatorios, el editor de mapas
 El Pueblo Oscuro como pueblo jugable
 Tantos colonos como alimente tu tierra, y grandes grupos de soldados
