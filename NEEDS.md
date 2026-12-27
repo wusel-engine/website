@@ -56,8 +56,9 @@ the file and open it themselves.
 1. **Ranked matches cannot be started** in the version that can be downloaded (its page never gets the list of ladders). The
    site says "with one of the next versions" as long as `soon = ["ranked"]` stands in `site.toml`; whoever releases it takes
    the word out.
-2. In the metadata of a room: `map` as a readable name in every case (also of random maps: "Random map, 384 × 384"),
-   `game` (is there), and `mixed=1` when tribes of several games may play.
+2. In the metadata of a room (`games_of`, `map_of` in `src/view/play.rs`): `map` as a readable name, `random=384` (how many
+   points wide) when the map is a random one that grows from its key, `game`, and `mixed=0,2` (numbers as in `game`) when
+   tribes of several games play. The engine writes them with one of its next versions; rooms without them are shown, too.
 3. In `whats-new.json` one line in front of each version's notes as its headline, in all languages: the news and the first
    page would show it.
 4. The five lines "what works, what not yet" for each game (page `/games/…`) are written here by hand. A small table in the

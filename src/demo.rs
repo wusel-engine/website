@@ -109,11 +109,15 @@ pub fn data() -> Data {
         metadata: [(s("game"), s(game)), (s("map"), s(map))].into(),
         ..Room::default()
     };
+    let with = |mut r: Room, k: &str, v: &str| {
+        r.metadata.insert(s(k), s(v));
+        r
+    };
     let watched = |r: Room, n| Room { spectators: s("everyone"), spectator_delay_s: 120, spectator_count: n, ..r };
     d.rooms = vec![
         room("DEMO-1", "Gemütlich bauen, kein Angriff vor 60 Minuten", 5, 2, 4, "0", "Vier Inseln"),
-        room("DEMO-2", "Roads and flags", 14, 1, 2, "2", "Bergruh"),
-        room("DEMO-3", "Новички, заходите!", 21, 3, 6, "3", "384 × 384"),
+        with(room("DEMO-2", "Roads and flags", 14, 1, 2, "2", "Bergruh"), "mixed", "0,2"),
+        with(room("DEMO-3", "Новички, заходите!", 21, 3, 6, "3", "RD_4K2M7QX"), "random", "384"),
         room("DEMO-4", "", 8, 1, 8, "5", "Lake of Tranquility"),
         watched(Room { ranked: true, ..room("DEMO-5", "", 27, 2, 2, "0", "Zwillingstal") }, 14),
         watched(room("DEMO-6", "Halbfinale", 0, 2, 2, "0", "Zwillingstal"), 1),

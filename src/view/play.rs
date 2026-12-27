@@ -413,8 +413,9 @@ fn table(c: &Ctx, r: &Room) -> Markup {
             div {
                 h3 { (title) @if r.ranked { small { " · " (c.t("wt-ranked")) } } }
                 p {
-                    @if let Some(g) = r.metadata.get("game").and_then(|g| game_name(c, g)) { (g) " · " }
-                    @if let Some(m) = r.metadata.get("map").filter(|m| !m.is_empty()) { (c.t("wt-map")) ": " (m) " · " }
+                    @let games = games_of(c, r);
+                    @if !games.is_empty() { (games.join(" + ")) " · " }
+                    @if let Some(m) = map_of(c, r) { (m) " · " }
                     (c.f("wt-players", &[("a", &r.players.to_string()), ("b", &r.max_players.to_string())]))
                     @if r.created > 0 { " · " (c.when(r.created)) }
                 }
@@ -428,6 +429,37 @@ fn table(c: &Ctx, r: &Room) -> Markup {
             p.go { @if r.can_join() { a.red.small href=(to) { span { b { (c.t("wt-join")) } } } } @else if r.can_watch() { (plank(&to, c.t("wt-watch"))) } }
         }
     }
+}
+
+/// The games in a match: the one whose rules it has, then the others whose tribes play too (`mixed`; older rooms do not say it).
+fn games_of(c: &Ctx, r: &Room) -> Vec<&'static str> {
+    let word = |k: &str| r.metadata.get(k).map_or("", String::as_str);
+    let mut all = Vec::new();
+    for g in std::iter::once(word("game")).chain(word("mixed").split(',')).filter_map(|g| game_name(c, g.trim())) {
+        if !all.contains(&g) {
+            all.push(g);
+        }
+    }
+    all
+}
+
+/// The map of a match in words. A random one is named by the key it grows from (`RD_LSGN5SF0`), which says nothing to anybody:
+/// `random` is its width. Older rooms say neither that nor a name without the underlines of a file.
+fn map_of(c: &Ctx, r: &Room) -> Option<String> {
+    let name = r.metadata.get("map").map(|m| m.trim()).filter(|m| !m.is_empty())?;
+    let width = r.metadata.get("random").and_then(|n| n.parse::<u16>().ok());
+    if width.is_none() && !is_key(name) {
+        return Some(format!("{}: {}", c.t("wt-map"), name.replace('_', " ")));
+    }
+    let size = width.map(|n| format!(", {n}\u{a0}×\u{a0}{n}")).unwrap_or_default();
+    // (repeated side by side: `RD_LSGN5SF0 2 × 2`)
+    let times = name.split_once(' ').map(|(_, t)| format!(" ({t})")).unwrap_or_default();
+    Some(format!("{}{size}{times}", c.t("wt-random")))
+}
+
+fn is_key(name: &str) -> bool {
+    let key = name.split(' ').next().and_then(|k| k.strip_prefix("RD_")).unwrap_or("");
+    (6..=10).contains(&key.len()) && key.bytes().all(|b| b.is_ascii_uppercase() || b.is_ascii_digit())
 }
 
 /// The engine writes the number of the game into its rooms.
