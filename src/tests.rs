@@ -530,6 +530,22 @@ fn every_answer_is_locked_down() {
     assert!(!page.contains(" onclick") && !page.contains(" style=\"") && !page.contains("<style"));
 }
 
+/// Widelands is an add-on: its page is there, and one place on the page of the games leads to it.
+#[test]
+fn widelands_stands_in_one_place() {
+    let s = busy();
+    let links = |p: &str| html(&get(&s, p)).matches("/games/widelands\"").count();
+    // (each page also names itself in seven languages in its head, so its own is not asked)
+    for l in ALL {
+        let l = l.tag();
+        for p in ["", "download", "games/settlers-2", "content"] {
+            assert_eq!(links(&format!("/{l}/{p}")), 0, "/{l}/{p}");
+        }
+        assert_eq!(links(&format!("/{l}/games")), 1, "/{l}/games");
+        assert_eq!(get(&s, &format!("/{l}/games/widelands")).status, 200);
+    }
+}
+
 #[test]
 fn for_machines() {
     let s = busy();

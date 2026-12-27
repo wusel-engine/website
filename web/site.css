@@ -151,9 +151,8 @@ code{font:.85em/1.4 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;ove
 .front .under{text-align:center;margin:-.9rem 0 1.3rem;color:var(--quiet)}
 .after{margin-top:1rem;font-weight:800}
 .cards+.after{text-align:center}
-.cards{list-style:none;padding:0;display:grid;gap:1.4rem;grid-template-columns:repeat(6,minmax(0,1fr))}
-.card{position:relative;grid-column:span 2;display:flex;flex-direction:column;background:light-dark(#faf4e3,#2a241d);border:3px solid var(--frame);border-radius:6px;overflow:hidden;box-shadow:0 3px 10px #0003}
-.card:nth-child(-n+2){grid-column:span 3}
+.cards{list-style:none;padding:0;display:grid;gap:1.4rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{position:relative;display:flex;flex-direction:column;background:light-dark(#faf4e3,#2a241d);border:3px solid var(--frame);border-radius:6px;overflow:hidden;box-shadow:0 3px 10px #0003}
 .card img{width:100%;aspect-ratio:16/9;object-fit:cover}
 .card>div{padding:.8rem 1.1rem 1rem}
 .card h3{display:inline;margin-right:.5rem;font:1.5rem/1.2 var(--title)}
@@ -174,7 +173,6 @@ code{font:.85em/1.4 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;ove
 .latest h3 small{font-weight:500;color:var(--quiet)}
 .latest ul{margin-top:.5em;padding-left:1.2em}
 .latest li+li{margin-top:.4em}
-@media (max-width:899.98px){.card,.card:nth-child(-n+2){grid-column:span 3}.card:last-child{grid-column:1/-1}}
 @media (max-width:699.98px){
   .board,.claim{--f:28px}
   .board{padding:28px 24px}
@@ -184,7 +182,6 @@ code{font:.85em/1.4 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;ove
   .claim h1{-webkit-text-stroke-width:5px}
   .claim .one{font-size:1.125rem}
   .cards{grid-template-columns:1fr}
-  .card,.card:nth-child(-n+2),.card:last-child{grid-column:auto}
 }
 .podium{list-style:none;display:grid;gap:.3rem;counter-reset:p}
 .podium li{counter-increment:p;font-weight:800;font-size:1.15rem}

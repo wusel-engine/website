@@ -4,7 +4,7 @@
 # ---- everywhere
 months = "stycznia lutego marca kwietnia maja czerwca lipca sierpnia września października listopada grudnia"
 date = "{d} {month} {y}"
-tagline = "The Settlers od I do IV i Widelands w jednym darmowym silniku o otwartym kodzie. Na Windows, Linuksa, macOS i Androida, z twoimi własnymi kopiami gier."
+tagline = "The Settlers od I do IV w jednym darmowym silniku o otwartym kodzie. Na Windows, Linuksa, macOS i Androida, z twoimi własnymi kopiami gier."
 skip = "Do treści"
 menu = "Menu"
 home = "Strona główna"
@@ -52,7 +52,7 @@ foot-free = "Wolne oprogramowanie na licencji GNU General Public License w wersj
 # ---- first page
 home-title = "Wusel Engine: The Settlers od I do IV na dzisiejszych komputerach i telefonach"
 home-claim = "The Settlers od I do IV na dzisiejsze urządzenia"
-home-lead = "Jeden darmowy silnik dla wszystkich czterech gier i Widelands, osobno lub wymieszanych."
+home-lead = "Jeden darmowy silnik dla wszystkich czterech gier, osobno lub wymieszanych."
 need-games = "**Potrzebujesz oryginalnych gier.** [Gdzie je kupić](/download#own)"
 get-for = "Pobierz: {os}"
 get-any = "Pobierz"
@@ -89,7 +89,7 @@ shot-hd-town = "The Settlers IV z łatką HD, którą stworzył WizzardMaker"
 shot-island = "Wyspa widziana z daleka"
 shot-campaigns = "Kampanie ze wszystkich twoich gier w jednym miejscu"
 shot-campaign = "Kampania i jej misje"
-shot-map-editor = "Jeden edytor map dla wszystkich pięciu gier"
+shot-map-editor = "Jeden edytor map dla wszystkich czterech gier"
 shot-sketch = "Szybki szkic i mapa, która z niego powstała"
 shot-settlers-1 = "The Settlers: zamek i znaki, które pokazują, gdzie jest miejsce na budowę"
 shot-settlers-2 = "The Settlers II: rzymskie miasto po godzinie"
@@ -99,7 +99,7 @@ shot-widelands-iv = "Widelands narysowane obrazami z The Settlers IV"
 shot-menu = "Menu główne: wioska, w której każdy dom to część gry"
 shot-mixed = "Plemiona z kilku gier na jednej mapie"
 
-games-title = "Pięć gier pod jednym dachem"
+games-title = "Cztery gry pod jednym dachem"
 games-all = "Co działa w której grze"
 why-title = "Co jest szczególne"
 state-full = "kompletna"
@@ -120,10 +120,10 @@ preset-vanilla = "A jeśli chcesz, by było dokładnie jak dawniej, z każdym b�
 preset-more = "Na początku ustawiony jest profil {@page-preset-recommended}; w opcjach możesz go w każdej chwili zmienić."
 
 maps-title = "Mapy twojej roboty"
-why-maps = "Naszkicuj ląd i wodę, a powstanie z tego naturalna mapa. Są też losowe mapy i edytor dla wszystkich pięciu gier."
+why-maps = "Naszkicuj ląd i wodę, a powstanie z tego naturalna mapa. Są też losowe mapy i edytor dla wszystkich czterech gier."
 maps-text = "Narysuj szybki szkic lądu, wody i gór, a powstanie z niego naturalnie wyglądająca mapa z wybrzeżami, wzgórzami i lasami. Albo namaluj każde wzgórze samodzielnie w edytorze map i od razu wypróbuj."
 maps-line = "**Losowe mapy** dla The Settlers od I do IV: od małych i przytulnych po 4096 × 4096 punktów"
-maps-line2 = "**Jeden edytor** dla wszystkich pięciu gier, który sprawdza też, czy mapa jest sprawiedliwa"
+maps-line2 = "**Jeden edytor** dla wszystkich czterech gier, który sprawdza też, czy mapa jest sprawiedliwa"
 maps-line3 = "**Powtarzanie mapy** obok siebie: z mapy dla 4 robi się mapa dla 16"
 
 lab-title = "Sprytni przeciwnicy"
@@ -256,15 +256,13 @@ warn-others-lines = """
 **Firefox** może powiedzieć: „Ten plik nie jest często pobierany”. Kliknij strzałkę obok, a potem **Zezwól na pobranie**.
 **Inteligentna kontrola aplikacji** w Windows 11 może całkiem zablokować plik, bez możliwości obejścia. Nie wyłączaj jej z naszego powodu: nie da się w niej zrobić wyjątku dla jednego programu."""
 dl-own = "Potrzebujesz oryginalnych gier"
-dl-own-text = "Silnik nie zawiera niczego z tych gier. Potrzebujesz co najmniej jednej z nich: History Edition od Ubisoftu albo wydania z GOG w przypadku II, III i IV. Widelands jest za darmo i silnik pobierze je za ciebie."
+dl-own-text = "Silnik nie zawiera niczego z tych gier. Potrzebujesz co najmniej jednej z nich: History Edition od Ubisoftu albo wydania z GOG w przypadku II, III i IV."
 dl-own-links = "Gdzie je kupić. To zwykłe linki, nikt nam za nie nie płaci:"
 dl-all = "Wszystkie razem"
-dl-free = "za darmo"
-dl-wl-note = "Wystarczy jedno naciśnięcie w silniku"
 
 # ---- games
 gm-title = "Gry"
-gm-lead = "Pięć gier, każda z własnymi zasadami, grafiką, dźwiękami i interfejsem. Tu przeczytasz, co działa, a czego jeszcze brakuje."
+gm-lead = "Cztery gry, każda z własnymi zasadami, grafiką, dźwiękami i interfejsem. Tu przeczytasz, co działa, a czego jeszcze brakuje."
 gm-works = "Co działa"
 gm-not = "Jeszcze nie"
 gm-tribes = "Plemiona"
@@ -278,10 +276,12 @@ gm-mix-text = "Potrzebujesz plików każdej gry, która bierze udział."
 gm-mix-lines = """
 **Plemiona z II, III i IV na jednej mapie**: każde zachowuje własną gospodarkę, zasady i ekran. Równowaga między grami jest jeszcze młoda.
 **Goście**: Wikingowie, Majowie, Trojanie i Rzymianie z IV jako plemiona w III, a Egipcjanie, Azjaci, Amazonki i Rzymianie z III jako plemiona w IV. Żyją według zasad gry, którą odwiedzają, z własnymi budynkami, napojami, machinami wojennymi i zaklęciami.
-**Plemiona z Widelands na mapach The Settlers II**.
-**Jedna gra z grafiką drugiej**: I, II lub Widelands z grafiką III lub IV, III z grafiką IV i z powrotem w środku rozgrywki.
+**Jedna gra z grafiką drugiej**: I lub II z grafiką III lub IV, III z grafiką IV i z powrotem w środku rozgrywki.
 Jeśli jakaś gra nigdy nie miała budynku, którego potrzebuje taka mieszanka, narysowaliśmy własny."""
 gm-presets = "Tak blisko oryginału, jak chcesz"
+gm-add-on = "Dodatek: Widelands"
+gm-add-on-text = "**Widelands** to wolna gra innych twórców w duchu The Settlers II. Silnik potrafi uruchomić także ją."
+gm-add-on-more = "Więcej o Widelands"
 
 s1-line = "Tu wszystko się zaczęło: drogi, flagi i rycerze"
 s1-works = """
@@ -318,13 +318,14 @@ Tylu osadników, ilu wyżywi twoja ziemia, i duże grupy żołnierzy
 Grafika HD, jeśli masz łatkę HD"""
 s4-not = ""
 s4-tribes = "Rzymianie, Wikingowie, Majowie, Trojanie, Mroczne Plemię; jako goście: Egipcjanie, Azjaci, Amazonki"
-wl-line = "Darmowa gra w duchu The Settlers II"
+wl-line = "Darmowa gra w duchu The Settlers II, jako dodatek"
+wl-on = "Na początku jest wyłączona. W silniku otwórz **{@page-options}**, **{@page-options-tab-general}** i w części **{@page-options-program}** włącz **Widelands**. Strona **{@page-sources}** pobierze potem jej pliki za darmo."
 wl-works = """
 Swobodne gry z pięcioma plemionami i wszystkimi sposobami na zwycięstwo
 Samouczki i kampanie
 Statki, promy, wyprawy i targowiska
 Gracze komputerowi, dźwięki i muzyka, oryginalny interfejs
-Dane gry pobierasz jednym naciśnięciem, prosto ze strony projektu"""
+Jej plemiona na mapach The Settlers II i jej rozgrywki z grafiką III lub IV"""
 wl-not = """
 Bitwy morskie
 Gracze komputerowi, którzy budują statki

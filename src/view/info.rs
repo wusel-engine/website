@@ -9,7 +9,7 @@ use serde::Deserialize;
 use super::*;
 use crate::data::{Release, Texts, said};
 use crate::files::{self, Kind};
-use crate::route::GAMES;
+use crate::route::{ADD_ON, GAMES, with_pages};
 
 fn found(title: impl Into<String>, about: impl Into<String>, body: Markup) -> Page {
     Page { status: 200, head: Head { title: title.into(), about: about.into(), hidden: false }, body }
@@ -188,7 +188,7 @@ fn shops(c: &Ctx) -> Markup {
         html! {
             tr {
                 th scope="row" { (name) }
-                td { @for (i, (e, n, u)) in sellers(game).iter().enumerate() { @if i > 0 { " · " } a href=(u) rel="noopener" { @if game == "wl" { (n) } @else { (e) " (" (n) ")" } } } @if game == "wl" { " (" (c.t("dl-free")) ")" } }
+                td { @for (i, (e, n, u)) in sellers(game).iter().enumerate() { @if i > 0 { " · " } a href=(u) rel="noopener" { (e) " (" (n) ")" } } }
             }
         }
     };
@@ -224,6 +224,7 @@ pub fn games(c: &Ctx) -> Page {
             (sheet("", "", &html!(p { (c.rich("see-text")) })))
             (presets(c))
             (mixing(c))
+            (add_on(c))
             (board("maps", c.t("maps-title"), &html! {
                 p { (c.rich("maps-text")) }
                 ul { @for k in ["maps-line", "maps-line2", "maps-line3"] { li { (c.rich(k)) } } }
@@ -250,6 +251,11 @@ fn mixing(c: &Ctx) -> Markup {
             }
         },
     )
+}
+
+/// The one place that speaks of Widelands, besides its own page.
+fn add_on(c: &Ctx) -> Markup {
+    board("add-on", c.t("gm-add-on"), &html!(p { (c.rich("gm-add-on-text")) } p { (c.rich("wl-on")) } p.go { (plank(&c.to(&format!("/games/{}", ADD_ON.1)), c.t("gm-add-on-more"))) }))
 }
 
 fn presets(c: &Ctx) -> Markup {
@@ -294,8 +300,8 @@ pub fn game(c: &Ctx, id: &str) -> Page {
                 ul { @for s in c.lines(&k("works")) { li { (s) } } }
                 @if !not.is_empty() { h3 { (c.t("gm-not")) } ul.not { @for s in not { li { (s) } } } }
             }))
-            (board("edition", c.t("gm-edition"), &html! {
-                p { @if id == "wl" { (c.t("dl-wl-note")) } @else { (c.t("gm-edition-text")) } }
+            (board("edition", c.t(if id == "wl" { "gm-add-on" } else { "gm-edition" }), &html! {
+                p { @if id == "wl" { (c.rich("wl-on")) } @else { (c.t("gm-edition-text")) } }
                 p.go { @for (e, n, u) in sellers(id) { (plank(&u, &if id == "wl" { n.to_string() } else { format!("{e} ({n})") })) } }
                 h3 { (c.t("gm-tribes")) }
                 p { (c.t(&k("tribes"))) }
@@ -344,7 +350,7 @@ pub fn content(c: &Ctx) -> Page {
             (board("how", c.t("ct-how"), &html!(ol.steps { @for s in c.lines("ct-how-steps") { li { (s) } } })))
             section.market {
                 form.filters {
-                    fieldset { legend { (c.t("ct-game")) } (choice("g", "all", c.t("ct-all"), true)) @for (id, _) in GAMES { @if SOURCES.iter().any(|s| s.games.iter().any(|g| g == id)) { (choice("g", id, c.t(id), false)) } } }
+                    fieldset { legend { (c.t("ct-game")) } (choice("g", "all", c.t("ct-all"), true)) @for (id, _) in with_pages() { @if SOURCES.iter().any(|s| s.games.iter().any(|g| g == id)) { (choice("g", id, c.t(id), false)) } } }
                     fieldset { legend { (c.t("ct-kind")) } (choice("k", "all", c.t("ct-all"), true)) @for k in KINDS { (choice("k", k, c.t(&format!("ct-{}", if k == "campaign" { "campaign" } else { k })), false)) } }
                 }
                 ul.goods { @for k in KINDS { @for s in SOURCES.iter().filter(|s| s.kind == k) { (good(c, s)) } } }

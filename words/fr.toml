@@ -3,7 +3,7 @@
 # ---- partout
 months = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre"
 date = "{d} {month} {y}"
-tagline = "The Settlers I à IV et Widelands dans un seul moteur libre et open source. Pour Windows, Linux, macOS et Android, avec tes propres exemplaires des jeux."
+tagline = "The Settlers I à IV dans un seul moteur libre et open source. Pour Windows, Linux, macOS et Android, avec tes propres exemplaires des jeux."
 skip = "Aller au texte"
 menu = "Menu"
 home = "Accueil"
@@ -51,7 +51,7 @@ foot-free = "Logiciel libre sous la GNU General Public License, version 3 ou ult
 # ---- accueil
 home-title = "Wusel Engine : The Settlers I à IV sur les ordinateurs et téléphones d'aujourd'hui"
 home-claim = "The Settlers I à IV sur les appareils d'aujourd'hui"
-home-lead = "Un moteur libre pour les quatre jeux et Widelands, séparément ou mélangés."
+home-lead = "Un moteur libre pour les quatre jeux, séparément ou mélangés."
 need-games = "**Il te faut les jeux originaux.** [Où les acheter](/download#own)"
 get-for = "Télécharger pour {os}"
 get-any = "Télécharger"
@@ -88,7 +88,7 @@ shot-hd-town = "The Settlers IV avec le patch HD de WizzardMaker"
 shot-island = "Une île vue de très haut"
 shot-campaigns = "Les campagnes de tous tes jeux au même endroit"
 shot-campaign = "Une campagne et ses missions"
-shot-map-editor = "Un éditeur de cartes pour les cinq jeux"
+shot-map-editor = "Un éditeur de cartes pour les quatre jeux"
 shot-sketch = "Une esquisse rapide, et la carte qui en est née"
 shot-settlers-1 = "The Settlers : un château, et des repères qui montrent où il y a la place de construire"
 shot-settlers-2 = "The Settlers II : une ville romaine au bout d'une heure"
@@ -98,7 +98,7 @@ shot-widelands-iv = "Widelands, avec les images de The Settlers IV"
 shot-menu = "Le menu principal : un village où chaque maison est une partie du jeu"
 shot-mixed = "Des peuples de plusieurs jeux sur une même carte"
 
-games-title = "Cinq jeux sous un même toit"
+games-title = "Quatre jeux sous un même toit"
 games-all = "Ce qui marche dans quel jeu"
 why-title = "Ce qui est spécial"
 state-full = "complet"
@@ -119,10 +119,10 @@ preset-vanilla = "Et si tu le veux exactement comme autrefois, avec tous ses dé
 preset-more = "Au départ, c’est {@page-preset-recommended} ; tu peux en changer à tout moment dans les options."
 
 maps-title = "Des cartes de ta main"
-why-maps = "Esquisse la terre et l’eau, et une carte naturelle en sort. Il y a aussi des cartes aléatoires et un éditeur pour les cinq jeux."
+why-maps = "Esquisse la terre et l’eau, et une carte naturelle en sort. Il y a aussi des cartes aléatoires et un éditeur pour les quatre jeux."
 maps-text = "Esquisse à grands traits la terre, l'eau et les montagnes, et cela devient une carte d'aspect naturel, avec des côtes, des collines et des forêts. Ou peins toi-même chaque colline dans l'éditeur de cartes et essaie-la aussitôt."
 maps-line = "**Des cartes aléatoires** pour The Settlers I à IV : de petites et douillettes jusqu'à 4096 × 4096 points"
-maps-line2 = "**Un seul éditeur** pour les cinq jeux, qui vérifie aussi si une carte est équitable"
+maps-line2 = "**Un seul éditeur** pour les quatre jeux, qui vérifie aussi si une carte est équitable"
 maps-line3 = "**Répète une carte** côte à côte : une carte pour 4 en devient une pour 16"
 
 lab-title = "Des adversaires malins"
@@ -254,15 +254,13 @@ warn-others-lines = """
 **Firefox** dit peut-être : « Ce fichier est rarement téléchargé. » Clique sur la flèche à côté, puis sur **Autoriser le téléchargement**.
 **Le contrôle intelligent des applications** de Windows 11 peut bloquer le fichier sans moyen de continuer. Ne le désactive pas à cause de nous : il ne connaît pas d’exception pour un seul programme."""
 dl-own = "Il te faut les jeux originaux"
-dl-own-text = "Le moteur ne contient rien des jeux. Il t'en faut au moins un : la History Edition d'Ubisoft, ou l'édition de GOG pour II, III et IV. Widelands est gratuit, et le moteur le télécharge pour toi."
+dl-own-text = "Le moteur ne contient rien des jeux. Il t'en faut au moins un : la History Edition d'Ubisoft, ou l'édition de GOG pour II, III et IV."
 dl-own-links = "Où les acheter. Ce sont de simples liens, personne ne nous paie pour eux :"
 dl-all = "Tous ensemble"
-dl-free = "gratuit"
-dl-wl-note = "Un seul bouton dans le moteur suffit"
 
 # ---- jeux
 gm-title = "Les jeux"
-gm-lead = "Cinq jeux, chacun avec ses règles, ses images, ses sons et son interface. Voici ce qui marche, et ce qui ne marche pas encore."
+gm-lead = "Quatre jeux, chacun avec ses règles, ses images, ses sons et son interface. Voici ce qui marche, et ce qui ne marche pas encore."
 gm-works = "Ce qui marche"
 gm-not = "Pas encore"
 gm-tribes = "Peuples"
@@ -276,10 +274,12 @@ gm-mix-text = "Il te faut les fichiers de chaque jeu qui participe."
 gm-mix-lines = """
 **Des peuples de II, III et IV sur une même carte** : chacun garde son économie, ses règles et son écran. L'équilibre entre les jeux est encore jeune.
 **Des invités** : les Vikings, Mayas, Troyens et Romains de IV comme peuples de III, et les Égyptiens, Asiatiques, Amazones et Romains de III comme peuples de IV. Ils vivent selon les règles du jeu qu'ils visitent, avec leurs propres bâtiments, boissons, machines de guerre et sorts.
-**Les peuples de Widelands sur des cartes de The Settlers II**.
-**Un jeu avec les images d'un autre** : I, II ou Widelands avec celles de III ou IV, III avec celles de IV, et retour en pleine partie.
+**Un jeu avec les images d'un autre** : I ou II avec celles de III ou IV, III avec celles de IV, et retour en pleine partie.
 Là où un jeu n'avait pas un bâtiment qu'un tel mélange demande, nous l'avons dessiné."""
 gm-presets = "Aussi proche de l'original que tu le souhaites"
+gm-add-on = "Un ajout : Widelands"
+gm-add-on-text = "**Widelands** est un jeu libre créé par d'autres, dans l'esprit de The Settlers II. Le moteur sait aussi y jouer."
+gm-add-on-more = "En savoir plus sur Widelands"
 
 s1-line = "Là où tout a commencé : routes, drapeaux et chevaliers"
 s1-works = """
@@ -316,13 +316,14 @@ Autant de colons que ta terre en nourrit, et de grands groupes de soldats
 Des images HD, si tu as le patch HD"""
 s4-not = ""
 s4-tribes = "Romains, Vikings, Mayas, Troyens, le Peuple des Ténèbres ; en invités : Égyptiens, Asiatiques, Amazones"
-wl-line = "Le jeu libre dans l'esprit de The Settlers II"
+wl-line = "Le jeu libre dans l'esprit de The Settlers II, en complément"
+wl-on = "Au début, il est désactivé. Dans le moteur, ouvre **{@page-options}**, **{@page-options-tab-general}**, et active **Widelands** sous **{@page-options-program}**. La page **{@page-sources}** télécharge ensuite ses fichiers gratuitement."
 wl-works = """
 Des parties libres avec les cinq peuples et toutes les façons de gagner
 Des tutoriels et des campagnes
 Des navires, des bacs, des expéditions et des marchés
 Des joueurs ordinateur, les sons et la musique, l'interface d'origine
-Ses données se téléchargent d'un seul bouton, directement depuis la page du projet"""
+Ses peuples sur des cartes de The Settlers II, et ses parties avec les images de III ou IV"""
 wl-not = """
 Les batailles en mer
 Des joueurs ordinateur qui construisent des navires

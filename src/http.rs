@@ -273,7 +273,7 @@ impl Site {
     pub fn routes(&self) -> Vec<Route> {
         let (d, _) = self.store.now();
         let mut all = vec![Route::Home, Route::Download, Route::Games];
-        all.extend(crate::route::GAMES.map(|g| Route::Game(g.0)));
+        all.extend(crate::route::with_pages().map(|g| Route::Game(g.0)));
         all.extend([Route::Content, Route::News]);
         all.extend(d.news.iter().map(|n| Route::Version(n.version.clone())));
         all.extend([Route::Ladder(None, None), Route::Achievements, Route::Players, Route::Tournaments]);

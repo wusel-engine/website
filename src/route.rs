@@ -27,7 +27,14 @@ pub enum Route {
     Missing,
 }
 
-pub const GAMES: [(&str, &str); 5] = [("s1", "settlers-1"), ("s2", "settlers-2"), ("s3", "settlers-3"), ("s4", "settlers-4"), ("wl", "widelands")];
+pub const GAMES: [(&str, &str); 4] = [("s1", "settlers-1"), ("s2", "settlers-2"), ("s3", "settlers-3"), ("s4", "settlers-4")];
+/// Widelands is an add-on, as in the engine: it has its page, and one place on the page of the games leads there.
+pub const ADD_ON: (&str, &str) = ("wl", "widelands");
+
+/// The games and the add-on: everything that has a page of its own.
+pub fn with_pages() -> impl Iterator<Item = (&'static str, &'static str)> {
+    GAMES.into_iter().chain([ADD_ON])
+}
 
 /// Names from outside (versions, numbers of tournaments and replays) are short and plain, or they are none.
 fn plain(s: &str) -> Option<String> {
@@ -41,7 +48,7 @@ impl Route {
             [""] => Route::Home,
             ["download"] => Route::Download,
             ["games"] => Route::Games,
-            ["games", g] => Route::Game(GAMES.iter().find(|x| x.1 == g)?.0),
+            ["games", g] => Route::Game(with_pages().find(|x| x.1 == g)?.0),
             ["content"] => Route::Content,
             ["news"] => Route::News,
             ["news", v] => Route::Version(plain(v)?),
@@ -68,7 +75,7 @@ impl Route {
             Route::Home | Route::Missing => "/".into(),
             Route::Download => "/download".into(),
             Route::Games => "/games".into(),
-            Route::Game(g) => format!("/games/{}", GAMES.iter().find(|x| x.0 == *g).unwrap().1),
+            Route::Game(g) => format!("/games/{}", with_pages().find(|x| x.0 == *g).unwrap().1),
             Route::Content => "/content".into(),
             Route::News => "/news".into(),
             Route::Version(v) => format!("/news/{v}"),

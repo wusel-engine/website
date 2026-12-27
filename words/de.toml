@@ -3,7 +3,7 @@
 # ---- überall
 months = "Januar Februar März April Mai Juni Juli August September Oktober November Dezember"
 date = "{d}. {month} {y}"
-tagline = "Die Siedler I bis IV und Widelands in einer freien, quelloffenen Engine. Für Windows, Linux, macOS und Android, mit deinen eigenen Ausgaben der Spiele."
+tagline = "Die Siedler I bis IV in einer freien, quelloffenen Engine. Für Windows, Linux, macOS und Android, mit deinen eigenen Ausgaben der Spiele."
 skip = "Zum Text"
 menu = "Menü"
 home = "Startseite"
@@ -51,7 +51,7 @@ foot-free = "Freie Software unter der GNU General Public License, Version 3 oder
 # ---- Startseite
 home-title = "Wusel Engine: Die Siedler I bis IV auf heutigen Rechnern und Handys"
 home-claim = "Die Siedler I bis IV für heutige Geräte"
-home-lead = "Eine freie Engine für alle vier Spiele und Widelands, einzeln oder gemischt."
+home-lead = "Eine freie Engine für alle vier Spiele, einzeln oder gemischt."
 need-games = "**Du brauchst die Originalspiele.** [Hier gibt es sie](/download#own)"
 get-for = "Herunterladen für {os}"
 get-any = "Herunterladen"
@@ -88,7 +88,7 @@ shot-hd-town = "Die Siedler IV mit dem HD-Patch von WizzardMaker"
 shot-island = "Eine Insel aus großer Höhe"
 shot-campaigns = "Die Kampagnen all deiner Spiele an einem Ort"
 shot-campaign = "Eine Kampagne und ihre Missionen"
-shot-map-editor = "Ein Karteneditor für alle fünf Spiele"
+shot-map-editor = "Ein Karteneditor für alle vier Spiele"
 shot-sketch = "Eine grobe Skizze und die Karte, die daraus wird"
 shot-settlers-1 = "Die Siedler: ein Schloss, und Zeichen, die zeigen, wo Platz zum Bauen ist"
 shot-settlers-2 = "Die Siedler II: eine römische Stadt nach einer Stunde"
@@ -98,7 +98,7 @@ shot-widelands-iv = "Widelands, gezeichnet mit den Bildern von Die Siedler IV"
 shot-menu = "Das Hauptmenü: ein Dorf, in dem jedes Haus ein Teil des Spiels ist"
 shot-mixed = "Völker aus mehreren Spielen auf einer Karte"
 
-games-title = "Fünf Spiele unter einem Dach"
+games-title = "Vier Spiele unter einem Dach"
 games-all = "Was in welchem Spiel geht"
 why-title = "Das Besondere"
 state-full = "vollständig"
@@ -119,10 +119,10 @@ preset-vanilla = "Und wer es ganz genau wie damals möchte, mit allen Fehlern un
 preset-more = "Beim ersten Start gilt „{@page-preset-recommended}“, in den Einstellungen wechselst du jederzeit."
 
 maps-title = "Karten aus deiner Hand"
-why-maps = "Skizziere Land und Wasser, und daraus wird eine natürliche Karte. Dazu gibt es Zufallskarten und einen Editor für alle fünf Spiele."
+why-maps = "Skizziere Land und Wasser, und daraus wird eine natürliche Karte. Dazu gibt es Zufallskarten und einen Editor für alle vier Spiele."
 maps-text = "Zeichne grob, wo Land, Wasser und Berge sein sollen, und daraus wird eine natürliche Karte mit Küsten, Hügeln und Wäldern. Oder male jeden Hügel selbst im Karteneditor und probier sie sofort aus."
 maps-line = "**Zufallskarten** für Die Siedler I bis IV: von klein und gemütlich bis 4096 × 4096 Punkte"
-maps-line2 = "**Ein Editor** für alle fünf Spiele, der auch prüft, ob eine Karte gerecht ist"
+maps-line2 = "**Ein Editor** für alle vier Spiele, der auch prüft, ob eine Karte gerecht ist"
 maps-line3 = "**Karten wiederholen**, Seite an Seite: Aus einer Karte für 4 wird eine für 16"
 
 lab-title = "Kluge Gegner"
@@ -254,15 +254,13 @@ warn-others-lines = """
 **Firefox** sagt vielleicht: „Diese Datei wird selten heruntergeladen.“ Klicke auf den Pfeil daneben, dann auf **Download erlauben**.
 **Die intelligente App-Steuerung** in Windows 11 kann die Datei ganz sperren, ohne einen Knopf zum Fortfahren. Schalte sie bitte nicht unseretwegen ab: Ausnahmen für einzelne Programme kennt sie nicht."""
 dl-own = "Du brauchst die Originalspiele"
-dl-own-text = "Die Engine enthält nichts aus den Spielen. Du brauchst mindestens eines davon: die History Edition von Ubisoft, oder für II, III und IV auch die Ausgabe von GOG. Widelands ist frei, die Engine lädt es für dich."
+dl-own-text = "Die Engine enthält nichts aus den Spielen. Du brauchst mindestens eines davon: die History Edition von Ubisoft, oder für II, III und IV auch die Ausgabe von GOG."
 dl-own-links = "Hier gibt es sie. Das sind einfache Links, niemand bezahlt uns dafür:"
 dl-all = "Alle zusammen"
-dl-free = "kostenlos"
-dl-wl-note = "Ein Knopfdruck in der Engine genügt."
 
 # ---- Spiele
 gm-title = "Die Spiele"
-gm-lead = "Fünf Spiele, jedes mit seinen eigenen Regeln, Bildern, Klängen und seiner Oberfläche. Hier steht, was geht und was noch nicht."
+gm-lead = "Vier Spiele, jedes mit seinen eigenen Regeln, Bildern, Klängen und seiner Oberfläche. Hier steht, was geht und was noch nicht."
 gm-works = "Was geht"
 gm-not = "Noch nicht"
 gm-tribes = "Völker"
@@ -276,10 +274,12 @@ gm-mix-text = "Du brauchst die Dateien jedes Spiels, das mitmacht."
 gm-mix-lines = """
 **Völker aus II, III und IV auf einer Karte**: Jedes behält seine eigene Wirtschaft, seine Regeln und seine Oberfläche. Das Gleichgewicht zwischen den Spielen ist noch jung.
 **Gäste**: Wikinger, Maya, Trojaner und Römer aus IV als Völker in III, und Ägypter, Asiaten, Amazonen und Römer aus III als Völker in IV. Sie leben nach den Regeln des Spiels, das sie besuchen, mit eigenen Gebäuden, Getränken, Kriegsmaschinen und Zaubern.
-**Die Stämme von Widelands auf Karten von Die Siedler II**.
-**Ein Spiel mit den Bildern eines anderen**: I, II oder Widelands mit denen von III oder IV, III mit denen von IV, und mitten in der Partie wieder zurück.
+**Ein Spiel mit den Bildern eines anderen**: I oder II mit denen von III oder IV, III mit denen von IV, und mitten in der Partie wieder zurück.
 Hatte ein Spiel ein Gebäude nie, das so eine Mischung braucht, haben wir es gezeichnet."""
 gm-presets = "So nah am Original, wie du magst"
+gm-add-on = "Ein Zusatz: Widelands"
+gm-add-on-text = "**Widelands** ist ein freies Spiel von anderen Machern, im Geist von Die Siedler II. Auch das kann die Engine spielen."
+gm-add-on-more = "Mehr zu Widelands"
 
 s1-line = "Wo alles begann: Straßen, Flaggen und Ritter"
 s1-works = """
@@ -316,13 +316,14 @@ So viele Siedler, wie dein Land ernährt, und große Gruppen von Soldaten
 HD-Bilder, wenn du den HD-Patch hast"""
 s4-not = ""
 s4-tribes = "Römer, Wikinger, Maya, Trojaner, das Dunkle Volk; als Gäste: Ägypter, Asiaten, Amazonen"
-wl-line = "Das freie Spiel im Geist von Die Siedler II"
+wl-line = "Das freie Spiel im Geist von Die Siedler II, als Zusatz"
+wl-on = "Am Anfang ist es ausgeschaltet. Öffne in der Engine **{@page-options}**, **{@page-options-tab-general}** und schalte unter **{@page-options-program}** den Punkt **Widelands** ein. Die Seite **{@page-sources}** lädt dann seine Dateien kostenlos."
 wl-works = """
 Freie Spiele mit allen fünf Stämmen und allen Siegbedingungen
 Einführungen und Kampagnen
 Schiffe, Fähren, Expeditionen und Märkte
 Computerspieler, Klänge und Musik, die originale Oberfläche
-Die Spieldaten lädt ein Knopfdruck, direkt von der Seite des Projekts"""
+Seine Stämme auf Karten von Die Siedler II, und seine Partien mit den Bildern von III oder IV"""
 wl-not = """
 Seeschlachten
 Computerspieler, die Schiffe bauen

@@ -1,7 +1,7 @@
 # The site of Wusel Engine
 
 The source of <https://wusel.warpzone.gg>, the players' site of [Wusel Engine](https://github.com/wusel-engine/wusel-engine):
-an open-source engine for The Settlers I to IV and Widelands.
+an open-source engine for The Settlers I to IV.
 
 It is calm and shows what matters: the download, the games, large pictures, what is special, news. Seven languages, day and night, no cookies, no tracking, nothing loaded from
 anybody else. Without JavaScript everything is there, too.
