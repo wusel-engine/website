@@ -584,6 +584,15 @@ fn the_right_file() {
     ] {
         assert_eq!(files::Kind::of(n), k, "{n}");
     }
+    // one file for a system, or once more under a name with the version and `-wz` as older releases have it: the same one is offered
+    let file = |n: &str| Asset { name: n.into(), ..Asset::default() };
+    let mut one = demo::data();
+    for more in [&[][..], &["wusel-engine-0.5.1-macos-universal.zip", "wusel-engine-wz-0.5.1-macos-universal.zip"]] {
+        one.releases[0].tag_name = "v0.5.1".into();
+        one.releases[0].assets = more.iter().chain(&["Wusel-Engine-macOS.zip"]).map(|n| file(n)).collect();
+        assert_eq!(files::newest(&one, Mac).unwrap().1.name, "Wusel-Engine-macOS.zip");
+        assert_eq!(files::all_of(&one.releases[0]).len(), 1);
+    }
     let s = busy();
     let shown = |agent| html(&s.answer(Ask { method: "GET", path: "/en/", host: s.cfg.host(), agent, ..Ask::default() }));
     // Windows: the small setup that loads the newest version, and the whole one where a release has no small one
