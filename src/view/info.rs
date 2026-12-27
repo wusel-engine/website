@@ -235,7 +235,7 @@ fn mixing(c: &Ctx) -> Markup {
             p { (c.t("gm-mix-text")) }
             div.half {
                 ul { @for s in c.lines("gm-mix-lines") { li { (s) } } }
-                (shot(c, "two-games", "(min-width: 1100px) 480px, 90vw"))
+                (shot(c, "settlers-3-beside-4", "(min-width: 1100px) 480px, 90vw"))
             }
         },
     )
