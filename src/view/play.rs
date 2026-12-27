@@ -24,6 +24,29 @@ fn empty(title: &str, text: &Markup) -> Markup {
     html!(div.empty { h3 { (title) } @if !text.0.is_empty() { p { (text) } } })
 }
 
+/// The pages about playing together, in the order of their menu.
+pub const PLACES: [(&str, &str); 6] = [("nav-watch", "/watch"), ("nav-ladder", "/ladder"), ("nav-achievements", "/achievements"), ("nav-tournaments", "/tournaments"), ("nav-replays", "/replays"), ("nav-players", "/players")];
+
+/// The way from one of them to the others.
+fn places(c: &Ctx) -> Markup {
+    let here = c.route.path();
+    html! {
+        nav.places aria-label=(c.t("nav-online")) {
+            @for (k, p) in PLACES.into_iter().filter(|(_, p)| c.on(&p[1..])) { a href=(c.to(p)) aria-current=[here.starts_with(p).then_some("page")] { (c.t(k)) } }
+        }
+    }
+}
+
+/// One line for the first page: who waits for players. Nothing, if nobody does.
+pub fn now(c: &Ctx) -> Markup {
+    let open: Vec<&Room> = c.data.rooms.iter().filter(|r| r.can_join()).collect();
+    html! {
+        @if c.on("watch") && !open.is_empty() {
+            p.now { b { (c.t("inn-now")) ":" } " " @for (i, r) in open.iter().take(3).enumerate() { @if i > 0 { ", " } (r.name) } @if open.len() > 3 { " …" } " " a href=(c.to("/watch")) { (c.t("inn-all")) } }
+        }
+    }
+}
+
 // ---- ladder ------------------------------------------------------------------------------------------------------------------------
 
 fn table_of<'a>(c: &'a Ctx, queue: &str, season: Option<&str>) -> Option<&'a Standings> {
@@ -43,6 +66,7 @@ pub fn ladder(c: &Ctx, queue: Option<&str>, season: Option<&str>) -> Page {
     let body = html! {
         (room("gate", c.t("ld-title"), &html!(p { (c.t("ld-lead")) }), &html!()))
         div.yard {
+            (places(c))
             (stale(c, "ladder", SILENT))
             @if c.data.queues.len() > 1 { nav.tabs { @for x in &c.data.queues { a.plank href=(c.to(&format!("/ladder/{}", x.id))) aria-current=[(x.id == q).then_some("page")] { (x.name(c.l)) } } } }
             @if let Some(t) = table {
@@ -100,18 +124,6 @@ fn rank(c: &Ctx, s: &Standing) -> Markup {
     }
 }
 
-/// The best three, for the first page.
-pub fn top(c: &Ctx) -> Markup {
-    let best = c.data.queues.iter().filter_map(|q| table_of(c, &q.id, None)).find(|t| !t.standings.is_empty());
-    match best {
-        Some(t) => html! {
-            h3 { (c.t("ld-top")) }
-            ol.podium { @for s in t.standings.iter().take(3) { li { (who(c, &s.username)) " " small { (words::number(c.l, s.rating.max(0) as u64)) } } } }
-        },
-        None => html!(p.quiet { (c.t("arena-none")) }),
-    }
-}
-
 // ---- achievements --------------------------------------------------------------------------------------------------------------------
 
 /// Warpzone's picture of an achievement, through us.
@@ -124,6 +136,7 @@ pub fn achievements(c: &Ctx) -> Page {
     let body = html! {
         (room("treasury", c.t("ac-title"), &html!(p { (c.t("ac-lead")) }), &html!()))
         div.yard {
+            (places(c))
             section.sheet.honours {
                 p.counted { @if e.players == 0 { (c.t("ac-players-zero")) } @else { (c.n("ac-players", e.players)) } }
                 @if c.data.achievements.is_empty() { p { (c.t("ac-none")) } }
@@ -186,7 +199,8 @@ pub fn players(c: &Ctx) -> Page {
     let best: Vec<&Standing> = c.data.queues.iter().filter_map(|q| table_of(c, &q.id, None)).flat_map(|t| t.standings.iter().take(10)).collect();
     let body = html! {
         (room("garden", c.t("pl-title"), &html!(p { (c.t("pl-lead")) }), &finder(c)))
-        div.yard { @if !best.is_empty() { (sheet("", c.t("ld-top"), &html!(ul.crowd { @for s in best { li { (who(c, &s.username)) } } }))) } }
+        div.yard {
+            (places(c)) @if !best.is_empty() { (sheet("", c.t("ld-top"), &html!(ul.crowd { @for s in best { li { (who(c, &s.username)) } } }))) } }
     };
     found(c.t("pl-title"), c.t("pl-lead"), body)
 }
@@ -201,7 +215,8 @@ pub fn player(c: &Ctx, name: &str) -> Page {
     let gone = p.is_some_and(|p| p.username.is_empty());
     let body = html! {
         (room("garden", spelled, &html!(p { @match p { Some(p) if !gone && p.created > 0 => (c.f("pl-since", &[("when", &c.date(&day(p.created)))])), _ => (c.t("pl-lead")) } }), &finder(c)))
-        div.yard { div data-live=(format!("player/{name}")) data-soon[p.is_none()] { (player_body(c, name).unwrap_or_default()) } }
+        div.yard {
+            (places(c)) div data-live=(format!("player/{name}")) data-soon[p.is_none()] { (player_body(c, name).unwrap_or_default()) } }
     };
     // found or not: nobody wants strangers' names in search engines
     Page { status: if gone { 404 } else { 200 }, head: Head { title: spelled.into(), about: c.t("pl-lead").into(), hidden: true }, body }
@@ -250,6 +265,7 @@ pub fn tournaments(c: &Ctx) -> Page {
     let body = html! {
         (room("armoury", c.t("tm-title"), &html!(p { (c.t("tm-lead")) }), &html!()))
         div.yard {
+            (places(c))
             (stale(c, "tournaments", SILENT))
             div data-live="tournaments" { (tournament_list(c)) }
         }
@@ -290,6 +306,7 @@ pub fn tournament(c: &Ctx, id: &str) -> Page {
             p { (facts(c, t)) }
         }, &html!(@if let Some(u) = t.sign_up.as_deref().filter(|u| t.state == "upcoming" && u.starts_with("https://")) { p.go { (plank(u, c.t("tm-sign-up"))) } @if let Some(until) = t.sign_up_until { p.small { (c.with("tm-until", "when", &c.at(until))) } } })))
         div.yard {
+            (places(c))
             @if !t.text(c.l).is_empty() { (sheet("", "", &html!(@for s in t.text(c.l).lines().filter(|s| !s.trim().is_empty()) { p { (s) } }))) }
             div data-live=(format!("tournament/{id}")) { (tournament_body(c, t)) }
         }
@@ -358,21 +375,26 @@ pub fn watch(c: &Ctx) -> Page {
     let body = html! {
         (room("inn", c.t("wt-title"), &html!(p { (c.t("wt-lead")) }), &html!()))
         div.yard {
+            (places(c))
             (stale(c, "rooms", 180))
-            (sheet("open", c.t("wt-open"), &html!(div data-live="rooms" { (open_rooms(c, usize::MAX)) })))
+            (sheet("open", c.t("wt-open"), &html!(div data-live="rooms" { (open_rooms(c)) })))
             (sheet("running", c.t("wt-running"), &html!(div data-live="matches" { (running(c)) })))
-            p.fine { (c.t("wt-need")) }
+            (board("together", c.t("inn-title"), &html! {
+                p { (c.rich("inn-text")) }
+                p { (c.t("wt-need")) }
+                @if !c.cfg.discord.is_empty() { p { (c.t("inn-discord")) } p.go { (plank(&c.cfg.discord, c.t("inn-discord-go"))) } }
+            }))
         }
     };
     found(c.t("wt-title"), c.t("wt-lead"), body)
 }
 
-pub fn open_rooms(c: &Ctx, max: usize) -> Markup {
+pub fn open_rooms(c: &Ctx) -> Markup {
     let all: Vec<&Room> = c.data.rooms.iter().filter(|r| r.can_join()).collect();
     if all.is_empty() {
-        return if max < 9 { html!(p.quiet { (c.t("inn-none")) }) } else { empty(c.t("wt-none"), &c.rich("wt-none-text")) };
+        return empty(c.t("wt-none"), &c.rich("wt-none-text"));
     }
-    html!(ul.rooms { @for r in all.into_iter().take(max) { (table(c, r)) } })
+    html!(ul.rooms { @for r in all { (table(c, r)) } })
 }
 
 pub fn running(c: &Ctx) -> Markup {
@@ -426,6 +448,7 @@ pub fn replays(c: &Ctx) -> Page {
     let body = html! {
         (room("terrace", c.t("rp-title"), &html!(p { (c.t("rp-lead")) }), &html!()))
         div.yard {
+            (places(c))
             (stale(c, "replays", SILENT))
             section.sheet { div data-live="replays" { (replay_list(c, None)) } }
             (board("how", c.t("rp-how"), &html!(ol.steps { @for s in c.lines("rp-how-steps") { li { (s) } } })))
@@ -470,6 +493,7 @@ pub fn replay(c: &Ctx, id: &str) -> Page {
     let body = html! {
         (room("terrace", &title, &html!(p { (length(c, r)) (c.when(r.created)) }), &html!()))
         div.yard {
+            (places(c))
             (sheet("", "", &html! {
                 p.versus { (names(c, r)) }
                 p { (c.f("rp-version", &[("v", &r.version)])) @if r.ranked { " · " (c.t("wt-ranked")) } " · " (c.size(r.size)) }

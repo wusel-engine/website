@@ -83,6 +83,17 @@ pub fn all_of(r: &Release) -> Vec<(Kind, &Asset)> {
         .collect()
 }
 
+/// Where a file is fetched from: an address that stays the same with every release, so that it can be kept and passed on.
+/// A file whose name carries the version, or that the newest release doesn't have (yet), is asked for by its own release.
+/// (What stands beside a checksum has to be `browser_download_url`: the sum belongs to that very file.)
+pub fn address(d: &Data, r: &Release, a: &Asset) -> String {
+    let newest = d.releases.iter().find(|n| n.finished()).is_some_and(|n| n.tag_name == r.tag_name);
+    match a.browser_download_url.split_once("/releases/download/") {
+        Some((home, _)) if newest && !a.name.contains(r.version()) => format!("{home}/releases/latest/download/{}", a.name),
+        _ => a.browser_download_url.clone(),
+    }
+}
+
 pub fn checksum(a: &Asset) -> Option<&str> {
     a.digest.as_deref().and_then(|d| d.strip_prefix("sha256:")).filter(|d| d.len() == 64)
 }

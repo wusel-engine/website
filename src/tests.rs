@@ -169,7 +169,7 @@ fn words_are_used() {
     for f in ["src/view/mod.rs", "src/view/home.rs", "src/view/info.rs", "src/view/play.rs", "src/words.rs"] {
         code += &std::fs::read_to_string(f).unwrap();
     }
-    let made = ["shot-", "dl-kind-", "steps-", "os-", "s1", "s2", "s3", "s4", "wl", "th-", "ct-", "tm-", "state-", "preset-", "nav-"];
+    let made = ["shot-", "dl-kind-", "steps-", "os-", "s1", "s2", "s3", "s4", "wl", "th-", "ct-", "tm-", "state-", "preset-", "nav-", "file-"];
     let unused: Vec<_> = words::table(Lang::En)
         .keys()
         .filter(|k| !made.iter().any(|m| k.starts_with(m)))
@@ -186,7 +186,7 @@ fn every_page(s: &Site, demo: bool) {
     let mut n = 0;
     for l in ALL {
         for p in pages(s) {
-            let systems: &[Os] = if p == "/" || p == "/download" { &SYSTEMS } else { &SYSTEMS[..1] };
+            let systems: &[Os] = if p == "/" || p == "/download" || p.starts_with("/games/") { &SYSTEMS } else { &SYSTEMS[..1] };
             for os in systems {
                 let agent = match os {
                     Os::Windows => "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
@@ -466,6 +466,13 @@ fn the_right_file() {
     assert!(page.contains("wusel-engine-setup.exe\""));
     assert!(shown("X11; Linux x86_64").contains("-linux-x86_64.tar.gz\""));
     assert!(!shown("iPhone").contains(".apk\""));
+    // the address of a button stays the same with every release; beside a checksum stands the file it belongs to
+    let on = |r: usize, n: &str| Asset { name: n.into(), browser_download_url: format!("https://github.com/a/b/releases/download/{}/{n}", d.releases[r].tag_name), ..Asset::default() };
+    let from = |r: usize, n: &str| files::address(&d, &d.releases[r], &on(r, n));
+    assert_eq!(from(0, "Wusel-Engine-Online-Setup.exe"), "https://github.com/a/b/releases/latest/download/Wusel-Engine-Online-Setup.exe");
+    let named = format!("wusel-engine-{}-macos.zip", d.releases[0].version());
+    assert_eq!(from(0, &named), on(0, &named).browser_download_url);
+    assert_eq!(from(1, "Wusel-Engine-Online-Setup.exe"), on(1, "Wusel-Engine-Online-Setup.exe").browser_download_url);
     // a release without a file for macOS: the last one that has one, and said so
     let mut d = demo::data();
     assert!(d.releases.len() > 1 && !shown("Macintosh; Intel Mac OS X").contains("not there for macOS yet"));
@@ -491,11 +498,14 @@ fn an_outage_is_said() {
 #[test]
 fn soon_is_not_now() {
     let mut s = busy();
-    let now = |s: &Site| (html(&get(s, "/en/ladder")).contains("How to take part"), html(&get(s, "/en/")).contains("they come with one of the next versions"));
+    let now = |s: &Site| (html(&get(s, "/en/ladder")).contains("How to take part"), html(&get(s, "/en/ladder")).contains("Ranked matches come with one of the next versions"));
     assert_eq!(now(&s), (true, false));
     let mut cfg = config::Config::load().unwrap();
     cfg.soon = vec!["ranked".into()];
-    s = Site::new(Arc::new(cfg), s.store.clone());
+    // (nobody can stand on it then)
+    let mut d = demo::data();
+    d.ladders.values_mut().for_each(|t| t.standings.clear());
+    s = Site::new(Arc::new(cfg), Arc::new(poll::Store::new(d)));
     assert_eq!(now(&s), (false, true));
 }
 
@@ -549,4 +559,32 @@ fn the_little_game() {
     cfg.off.push("play".into());
     s = Site::new(Arc::new(cfg), s.store.clone());
     assert!(!html(&get(&s, "/en/")).contains("/en/play\"") && get(&s, "/en/play").status == 404);
+}
+
+/// Only what matters: five parts on the first page, at most five entries in the menu, and nothing that walks about.
+#[test]
+fn the_first_page_is_calm() {
+    let s = busy();
+    let page = html(&get(&s, "/en/"));
+    let main = page.split("<main").nth(1).unwrap().split("</main>").next().unwrap();
+    assert_eq!((main.matches("class=\"hero\"").count(), main.matches("<section").count()), (1, 4));
+    let menu = page.split("<nav class=\"parts\"").nth(1).unwrap().split("</nav>").next().unwrap();
+    assert!(menu.matches("<a ").count() < 5, "the download is the fifth");
+    // every place is still one or two steps away
+    for p in ["/ladder", "/achievements", "/tournaments", "/watch", "/replays", "/players", "/play", "/thanks"] {
+        assert!(page.contains(&format!("href=\"/en{p}\"")), "{p}");
+    }
+    assert!(html(&get(&s, "/en/")).contains("Open now") && !html(&get(&quiet(), "/en/")).contains("Open now"));
+}
+
+/// Windows: what the button gives is said in words; the sizes stand with the files that are as large as they say.
+#[test]
+fn the_web_installer_has_no_size() {
+    let s = busy();
+    let page = html(&s.answer(Ask { method: "GET", path: "/de/", host: s.cfg.host(), agent: "Windows NT 10.0", ..Ask::default() }));
+    let red = page.split("class=\"red\"").nth(1).unwrap().split("</a>").next().unwrap();
+    assert!(red.contains("Web-Installer") && !red.contains("kB") && !red.contains("MB"), "{red}");
+    let more = page.split("<details class=\"drop others\"").nth(1).unwrap().split("</details>").next().unwrap();
+    assert!(more.contains("Offline-Installer") && more.contains("ZIP") && more.contains(" MB") && more.contains("/de/download#linux"), "{more}");
+    assert!(page.contains("/de/download#warning") && html(&get(&s, "/de/download")).contains("id=\"warning\""));
 }

@@ -221,7 +221,7 @@ impl Site {
         if let Route::Player(n) = &route {
             self.wish(n);
         }
-        let os = if matches!(route, Route::Home | Route::Download) { os } else { Os::Unknown };
+        let os = if matches!(route, Route::Home | Route::Download | Route::Game(_)) { os } else { Os::Unknown };
         let key = if route == Route::Missing { format!("missing {}", wanted.tag()) } else { format!("{} {} {os:?}", wanted.tag(), route.path()) };
         let mut a = self.keep(&key, || {
             self.with(wanted, os, &route, |c| {

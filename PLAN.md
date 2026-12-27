@@ -6,13 +6,13 @@ The players' site of [Wusel Engine](https://github.com/wusel-engine/wusel-engine
 2. Somebody who plays comes back: what is new, who plays now, ladder, achievements, tournaments, replays.
 3. Somebody who looks for maps, campaigns or HD graphics finds what the engine supports, and the makers' own pages.
 
-## The idea: one village
+## The idea: calm, and only what matters
 
-The first page is one landscape that goes on while one scrolls. A road leads from the building site (where settlers
-put up the name) past the houses down to the harbour and the sea. Every house is a part of the site, with a board
-beside it. Settlers carry goods along the road. By day and by night, as the visitor's device has it.
+Until 26 December 2026 the first page was a landscape with a road, a house for every part, and people walking. Players
+found it too playful and hard to read. Now it has five parts: name and download, the games, large pictures, what is special,
+news. One quiet ground; wood, parchment and lettering stay. The pictures of the village rest in `assets/` (`build.rs`).
 
-Every other page is the inside of its house: the wall carries the title, the floor the content.
+Most other pages begin with a strip of the inside of a house, with the title on its wall.
 
 | Page | House | Page | House |
 |---|---|---|---|
@@ -48,5 +48,6 @@ All pictures are the project's own (Blender, `art/`), made from the scripts of t
 - [x] First push, server, online, looked at from outside
 - [x] One good and one bad release on purpose (25 December 2026): the good ones came, the bad one was refused, nobody saw it
 - [x] `/play`: the little game
+- [x] The calm first page, five entries in the menu, pages per game, help with the warnings of browsers and Windows
 - [ ] Ranked matches: take `soon` out of `site.toml` with the release that has them; tournaments in the form of `kit-cup`
 - [ ] Polish: as somebody who knows nothing, as somebody who plays, on a phone

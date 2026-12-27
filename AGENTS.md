@@ -14,9 +14,11 @@ minutes later, if the tests pass and the server likes it.
 2. For players: what is new, who plays now, ladder, achievements, tournaments, replays.
 3. For those who look for maps, campaigns and HD pictures: what the engine supports and the makers' own pages.
 
-One idea carries the look: **it is a village**. The first page is a landscape with a road; every house is a part of the
-site. Every other page is the inside of its house: `room()` with the title on the wall, below it sheets of paper on the
-meadow. Texts are short, friendly and plain, for players and not for programmers.
+The look is **calm and only what matters** (wishes of players, 26 December 2026): one quiet ground, wood, parchment and the
+engine's lettering for headings, day and night. The first page has five parts and gets no more: name and download, the games,
+large pictures, what is special, news. The menu has at most five entries; everything about playing together stands behind
+"Online" and is joined by `places()`. Other pages begin with `room()`: a strip of a house's inside with the title, the
+lead below it, then boards and sheets. Texts are short, friendly and plain, for players and not for programmers.
 
 ## Rules
 
@@ -68,7 +70,8 @@ third form for numbers (`…-few`), Chinese only `…-other`.
 (demo). It also reports script errors, missing files and pages that are too wide.
 
 **A new page.** An entry in `route.rs` (enum, `parse`, `path`; `part` if it can be switched off), a function in `src/view/`
-that begins with `room(…)`, a line in `page()` in `view/mod.rs`, an entry in `parts()` if it belongs into the menu, the texts.
+that begins with `room(…)`, a line in `page()` in `view/mod.rs`, a link from the page it belongs to (or an entry in
+`play::PLACES`) and in `foot()`, the texts. The menu does not grow.
 Add it to `Site::routes()` in `http.rs`: then the tests, `--check` and the sitemap know it.
 
 **New data from Warpzone.** A struct in `data.rs` (`#[serde(default)]`: fields may be missing), a job in `poll.rs`, something
@@ -78,7 +81,8 @@ in `demo.rs`, then the page. Always say what it looks like when there is nothing
 **A piece that renews itself.** Give its element `data-live="…"` and answer that name in `view::live`.
 
 **A picture.** Put it into `assets/` as `<name>-<width>.avif` (a photo, a render) or `.webp` (few clean colours), each in two
-or three widths; for day and night `<name>-day-…`, `<name>-night-…`. Use it with `picture()` or `scene()`.
+or three widths; for day and night `<name>-day-…`, `<name>-night-…`. Use it with `picture()` or `scene()`; a screenshot with
+`shot()`, which opens it large in the page. Those of the first site (houses, road, coast) rest: `RESTING` in `build.rs`.
 `tools/setup.sh` and `tools/pictures.py` make all of those that exist.
 
 **Another address.** `url` in `site.toml`, then `deploy/README.md`.

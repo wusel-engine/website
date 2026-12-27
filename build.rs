@@ -13,15 +13,16 @@ fn main() {
     println!("cargo::rerun-if-changed=assets");
     println!("cargo::rerun-if-changed=web");
     println!("cargo::rerun-if-changed=game/dist");
-    println!("cargo::rerun-if-changed=data/walkers.json");
     println!("cargo::rerun-if-env-changed=SITE_VERSION");
     println!("cargo::rerun-if-env-changed=SITE_COMMIT");
     let mut files: Vec<(String, Vec<u8>)> = vec![];
+    // pictures of the first site, a village with a road: they stay in the repository for whoever wants them, not in the program
+    const RESTING: [&str; 6] = ["house-", "coast-", "road-", "meadow-", "walk-", "hero-tall-"];
     // game/dist: the little game of /play, if it is there
     for e in fs::read_dir("assets").unwrap().flatten().chain(fs::read_dir("game/dist").into_iter().flatten().flatten()) {
         let name = e.file_name().to_string_lossy().into_owned();
         // (an empty file is one that is being written at this moment)
-        if e.metadata().unwrap().len() > 0 && e.path().is_file() && !name.starts_with('.') && !name.ends_with(".txt") {
+        if e.metadata().unwrap().len() > 0 && e.path().is_file() && !name.starts_with('.') && !name.contains("-bay-") && !RESTING.iter().any(|r| name.starts_with(r)) && !name.ends_with(".txt") {
             files.push((name, fs::read(e.path()).unwrap()));
         }
     }
@@ -47,16 +48,6 @@ fn main() {
                 let u = &rest[..rest.find(')').unwrap()];
                 assert!(u.starts_with("/a/"), "web/{name}: no such file in assets/: {u}");
             }
-        }
-        if name.ends_with("js") {
-            // the people on the road: their sizes (made by tools/pictures.py) and where their pictures are
-            let mut people = fs::read_to_string("data/walkers.json").unwrap();
-            for (n, u) in &urls {
-                if let Some(who) = n.strip_prefix("walk-").and_then(|n| n.strip_suffix(".webp")) {
-                    people = people.replace(&format!("\"{who}\": {{"), &format!("\"{who}\": {{\"u\": \"{u}\", "));
-                }
-            }
-            text = text.replace("WALKERS", people.trim());
         }
         add(&out, &mut table, name, text.as_bytes());
     }
