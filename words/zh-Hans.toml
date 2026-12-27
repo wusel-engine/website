@@ -79,7 +79,7 @@ view-prev = "上一张"
 view-next = "下一张"
 view-close = "关闭"
 shot-town = "工人物语4：一座罗马城镇"
-shot-two-games = "一局比赛，两款游戏：工人物语2的罗马人对阵工人物语4的玛雅人"
+shot-settlers-3-beside-4 = "一局比赛，两款游戏：工人物语3的亚洲人对阵工人物语4的罗马人"
 shot-two-styles = "一座城镇，两种画风：工人物语2使用自己的图像，以及工人物语4的图像"
 shot-settlers-3 = "工人物语3，保留自己的界面，支持任意分辨率"
 shot-split-screen = "四个朋友，一块屏幕：每人都有自己的手柄或鼠标"
@@ -105,7 +105,7 @@ state-full = "完整"
 state-young = "实验性"
 state-good = "预览"
 state-full-text = "完整：包含所有民族、战役和资料片。"
-state-good-text = "预览版：可以玩，但一些细节仍与原版不同。"
+state-good-text = "预览版：可以玩，但一些细节仍与原版不同。如果你发现了，请告诉我们。"
 state-young-text = "实验性：可以玩，但仍会有错误和缺失。"
 
 preset-title = "原汁原味，或者更方便一点"
@@ -231,12 +231,13 @@ warn-edge = "然后在 Microsoft Edge 中"
 warn-edge-says = "{file} 不常被下载。打开前请确保你信任它。"
 warn-edge-delete = "删除"
 warn-edge-keep = "保留"
-warn-edge-more = "显示更多"
+warn-edge-sure = "打开 {file} 前，请确保你信任它。"
+warn-edge-cancel = "取消"
 warn-edge-anyway = "仍然保留"
 warn-edge-steps = """
 把鼠标移到提示上，点击三个点 **…**
 选择**保留**
-在打开的窗口中点击**显示更多**
+在打开的窗口中点击**删除**旁边的小箭头（旧版本中为**显示更多**）
 点击**仍然保留**"""
 warn-win = "以及在 Windows 中启动时"
 warn-win-says = "Windows 已保护你的电脑"
@@ -304,11 +305,10 @@ s3-works = """
 魔法、船只和战争机器
 电脑玩家、随机地图和地图编辑器
 原版界面，也可以选用 monoSettlers 的平衡"""
-s3-not = "一些细节仍与原版不同。如果你发现了，请告诉我们。"
+s3-not = ""
 s3-tribes = "罗马人、埃及人、亚洲人、亚马逊人；客人：维京人、玛雅人、特洛伊人"
 s4-line = "这个引擎由它开始"
 s4-works = """
-全部民族、全部战役和全部资料片
 自由游戏和联机游戏、地图脚本、随机地图、地图编辑器
 可以亲自操控的黑暗部族
 土地养得起多少居民就有多少，还有大规模的士兵编队

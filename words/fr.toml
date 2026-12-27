@@ -79,7 +79,7 @@ view-prev = "Image précédente"
 view-next = "Image suivante"
 view-close = "Fermer"
 shot-town = "The Settlers IV : une ville romaine"
-shot-two-games = "Une partie, deux jeux : les Romains de The Settlers II contre les Mayas de The Settlers IV"
+shot-settlers-3-beside-4 = "Une partie, deux jeux : les Asiatiques de The Settlers III contre les Romains de The Settlers IV"
 shot-two-styles = "Une ville, deux styles : The Settlers II avec ses propres images et avec celles de The Settlers IV"
 shot-settlers-3 = "The Settlers III avec sa propre interface, dans toutes les résolutions"
 shot-split-screen = "Quatre amis, un écran : chacun avec sa manette ou sa souris"
@@ -105,7 +105,7 @@ state-full = "complet"
 state-young = "expérimental"
 state-good = "aperçu"
 state-full-text = "Complet : tous les peuples, campagnes et extensions y sont."
-state-good-text = "Un aperçu : on peut y jouer, mais certains détails diffèrent encore de l’original."
+state-good-text = "Un aperçu : on peut y jouer, mais certains détails diffèrent encore de l’original. Si tu en trouves un, dis-le-nous."
 state-young-text = "Expérimental : jouable, mais attends-toi à des erreurs et à des manques."
 
 preset-title = "Comme autrefois, ou un peu mieux"
@@ -232,12 +232,13 @@ warn-edge = "Ensuite dans Microsoft Edge"
 warn-edge-says = "{file} n’est pas souvent téléchargé. Vérifiez que vous lui faites confiance."
 warn-edge-delete = "Supprimer"
 warn-edge-keep = "Conserver"
-warn-edge-more = "Afficher plus"
+warn-edge-sure = "Vérifiez que vous faites confiance à {file} avant de l’ouvrir."
+warn-edge-cancel = "Annuler"
 warn-edge-anyway = "Conserver quand même"
 warn-edge-steps = """
 Passe la souris sur le message et appuie sur les trois points **…**
 Choisis **Conserver**
-Dans la fenêtre qui s’ouvre, appuie sur **Afficher plus**
+Dans la fenêtre qui s’ouvre, appuie sur la petite flèche à côté de **Supprimer** (dans les anciennes versions : **Afficher plus**)
 Appuie sur **Conserver quand même**"""
 warn-win = "Et au lancement dans Windows"
 warn-win-says = "Windows a protégé votre ordinateur"
@@ -305,11 +306,10 @@ Les quatre peuples, et ceux de The Settlers IV en invités
 La magie, les navires et les machines de guerre
 Des joueurs ordinateur, des cartes aléatoires et l'éditeur de cartes
 L'interface d'origine, et l'équilibrage de monoSettlers si tu veux"""
-s3-not = "Quelques détails diffèrent encore de l'original. Si tu en trouves un, dis-le-nous."
+s3-not = ""
 s3-tribes = "Romains, Égyptiens, Asiatiques, Amazones ; en invités : Vikings, Mayas, Troyens"
 s4-line = "Celui par lequel ce moteur a commencé"
 s4-works = """
-Tous les peuples, toutes les campagnes et toutes les extensions
 Des parties libres et en réseau, des scripts de carte, des cartes aléatoires, l'éditeur de cartes
 Le Peuple des Ténèbres comme peuple jouable
 Autant de colons que ta terre en nourrit, et de grands groupes de soldats

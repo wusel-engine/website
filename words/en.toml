@@ -82,7 +82,7 @@ view-prev = "Previous picture"
 view-next = "Next picture"
 view-close = "Close"
 shot-town = "The Settlers IV: a Roman town"
-shot-two-games = "One match, two games: Romans of The Settlers II against Mayans of The Settlers IV"
+shot-settlers-3-beside-4 = "One match, two games: Asians of The Settlers III against Romans of The Settlers IV"
 shot-two-styles = "One town, two styles: The Settlers II in its own pictures, and with those of The Settlers IV"
 shot-settlers-3 = "The Settlers III with its own interface, at any resolution"
 shot-split-screen = "Four friends, one screen: everybody with a controller or mouse of their own"
@@ -108,7 +108,7 @@ state-full = "complete"
 state-young = "experimental"
 state-good = "preview"
 state-full-text = "Complete: all tribes, campaigns and add-ons are in."
-state-good-text = "A preview: you can play it, but some details still differ from the original."
+state-good-text = "A preview: you can play it, but some details still differ from the original. If you find one, tell us."
 state-young-text = "Experimental: playable, but expect mistakes and gaps."
 
 preset-title = "As it was, or a little better"
@@ -235,12 +235,13 @@ warn-edge = "Then in Microsoft Edge"
 warn-edge-says = "{file} isn't commonly downloaded. Make sure you trust it before you open it."
 warn-edge-delete = "Delete"
 warn-edge-keep = "Keep"
-warn-edge-more = "Show more"
+warn-edge-sure = "Make sure you trust {file} before you open it."
+warn-edge-cancel = "Cancel"
 warn-edge-anyway = "Keep anyway"
 warn-edge-steps = """
 Move the mouse over the message and press the three dots **…**
 Choose **Keep**
-In the window that opens, press **Show more**
+In the window that opens, press the small arrow beside **Delete** (in older versions: **Show more**)
 Press **Keep anyway**"""
 warn-win = "And when Windows starts it"
 warn-win-says = "Windows protected your PC"
@@ -308,11 +309,10 @@ All four tribes, and those of The Settlers IV as guests
 Magic, ships and machines of war
 Computer players, random maps and the map editor
 The original interface, and the balancing of monoSettlers if you like"""
-s3-not = "Some details still differ from the original. If you find one, tell us."
+s3-not = ""
 s3-tribes = "Romans, Egyptians, Asians, Amazons; as guests: Vikings, Mayans, Trojans"
 s4-line = "The one this engine began with"
 s4-works = """
-All tribes, all campaigns and all add-ons
 Free games and network games, map scripts, random maps, the map editor
 The Dark Tribe as a tribe you can play
 As many settlers as your land feeds, and big groups of soldiers

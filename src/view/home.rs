@@ -8,7 +8,7 @@ use crate::files::{self, Kind};
 use crate::route::GAMES;
 
 /// The pictures below the games, the first one large.
-const PICTURES: [&str; 5] = ["two-games", "hd-town", "split-screen", "two-styles", "map-editor"];
+const PICTURES: [&str; 5] = ["settlers-3-beside-4", "hd-town", "split-screen", "two-styles", "map-editor"];
 /// The games, those that are furthest first.
 const ORDER: [&str; 5] = ["s4", "s3", "s2", "s1", "wl"];
 

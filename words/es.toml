@@ -79,7 +79,7 @@ view-prev = "Imagen anterior"
 view-next = "Imagen siguiente"
 view-close = "Cerrar"
 shot-town = "The Settlers IV: una ciudad romana"
-shot-two-games = "Una partida, dos juegos: romanos de The Settlers II contra mayas de The Settlers IV"
+shot-settlers-3-beside-4 = "Una partida, dos juegos: asiáticos de The Settlers III contra romanos de The Settlers IV"
 shot-two-styles = "Una ciudad, dos estilos: The Settlers II con sus propias imágenes y con las de The Settlers IV"
 shot-settlers-3 = "The Settlers III con su propia interfaz, en cualquier resolución"
 shot-split-screen = "Cuatro amigos, una pantalla: cada uno con su mando o su ratón"
@@ -105,7 +105,7 @@ state-full = "completo"
 state-young = "experimental"
 state-good = "vista previa"
 state-full-text = "Completo: están todos los pueblos, campañas y expansiones."
-state-good-text = "Una vista previa: se puede jugar, pero algunos detalles aún difieren del original."
+state-good-text = "Una vista previa: se puede jugar, pero algunos detalles aún difieren del original. Si encuentras uno, cuéntanoslo."
 state-young-text = "Experimental: se puede jugar, pero cuenta con errores y lagunas."
 
 preset-title = "Como entonces, o un poco mejor"
@@ -232,12 +232,13 @@ warn-edge = "Después, en Microsoft Edge"
 warn-edge-says = "{file} no se descarga habitualmente. Asegúrese de que confía en él."
 warn-edge-delete = "Eliminar"
 warn-edge-keep = "Conservar"
-warn-edge-more = "Mostrar más"
+warn-edge-sure = "Asegúrese de que confía en {file} antes de abrirlo."
+warn-edge-cancel = "Cancelar"
 warn-edge-anyway = "Conservar de todos modos"
 warn-edge-steps = """
 Pasa el ratón por el aviso y pulsa los tres puntos **…**
 Elige **Conservar**
-En la ventana que se abre, pulsa **Mostrar más**
+En la ventana que se abre, pulsa la flechita junto a **Eliminar** (en versiones anteriores: **Mostrar más**)
 Pulsa **Conservar de todos modos**"""
 warn-win = "Y al abrirlo en Windows"
 warn-win-says = "Windows protegió su PC"
@@ -305,11 +306,10 @@ Los cuatro pueblos, y los de The Settlers IV como invitados
 Magia, barcos y máquinas de guerra
 Jugadores IA, mapas aleatorios y el editor de mapas
 La interfaz original, y el equilibrio de monoSettlers si quieres"""
-s3-not = "Algunos detalles aún difieren del original. Si encuentras uno, cuéntanoslo."
+s3-not = ""
 s3-tribes = "Romanos, egipcios, asiáticos, amazonas; como invitados: vikingos, mayas, troyanos"
 s4-line = "Con el que empezó este motor"
 s4-works = """
-Todos los pueblos, todas las campañas y todas las expansiones
 Partidas libres y en red, guiones de mapa, mapas aleatorios, el editor de mapas
 El Pueblo Oscuro como pueblo jugable
 Tantos colonos como alimente tu tierra, y grandes grupos de soldados

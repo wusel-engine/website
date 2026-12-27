@@ -79,7 +79,7 @@ view-prev = "Voriges Bild"
 view-next = "Nächstes Bild"
 view-close = "Schließen"
 shot-town = "Die Siedler IV: eine römische Stadt"
-shot-two-games = "Eine Partie, zwei Spiele: Römer aus Die Siedler II gegen Maya aus Die Siedler IV"
+shot-settlers-3-beside-4 = "Eine Partie, zwei Spiele: Asiaten aus Die Siedler III gegen Römer aus Die Siedler IV"
 shot-two-styles = "Eine Stadt, zwei Stile: Die Siedler II mit den eigenen Bildern und mit denen von Die Siedler IV"
 shot-settlers-3 = "Die Siedler III mit der eigenen Oberfläche, in jeder Auflösung"
 shot-split-screen = "Vier Freunde, ein Bildschirm: jeder mit eigenem Controller oder eigener Maus"
@@ -105,7 +105,7 @@ state-full = "vollständig"
 state-young = "experimentell"
 state-good = "Vorschau"
 state-full-text = "Vollständig: Alle Völker, Kampagnen und Erweiterungen sind dabei."
-state-good-text = "Eine Vorschau: Man kann es spielen, aber manche Einzelheiten weichen noch vom Original ab."
+state-good-text = "Eine Vorschau: Man kann es spielen, aber manche Einzelheiten weichen noch vom Original ab. Wenn dir eine auffällt, sag uns Bescheid."
 state-young-text = "Experimentell: spielbar, aber rechne noch mit Fehlern und Lücken."
 
 preset-title = "Wie damals, oder etwas bequemer"
@@ -232,12 +232,13 @@ warn-edge = "Dann in Microsoft Edge"
 warn-edge-says = "{file} wird häufig nicht heruntergeladen. Stellen Sie sicher, dass Sie der Datei vertrauen."
 warn-edge-delete = "Löschen"
 warn-edge-keep = "Beibehalten"
-warn-edge-more = "Mehr anzeigen"
+warn-edge-sure = "Stellen Sie sicher, dass Sie {file} vertrauen, bevor Sie es öffnen."
+warn-edge-cancel = "Abbrechen"
 warn-edge-anyway = "Trotzdem beibehalten"
 warn-edge-steps = """
 Fahre mit der Maus über die Meldung und drücke die drei Punkte **…**
 Wähle **Beibehalten**
-Drücke im neuen Fenster **Mehr anzeigen**
+Drücke im neuen Fenster den kleinen Pfeil neben **Löschen** (in älteren Versionen: **Mehr anzeigen**)
 Drücke **Trotzdem beibehalten**"""
 warn-win = "Und beim Start in Windows"
 warn-win-says = "Der Computer wurde durch Windows geschützt"
@@ -305,11 +306,10 @@ Alle vier Völker, und die aus Die Siedler IV als Gäste
 Magie, Schiffe und Kriegsmaschinen
 Computerspieler, Zufallskarten und der Karteneditor
 Die originale Oberfläche, und auf Wunsch das Balancing von monoSettlers"""
-s3-not = "Manche Einzelheiten unterscheiden sich noch vom Original. Wenn dir eine auffällt, sag uns Bescheid."
+s3-not = ""
 s3-tribes = "Römer, Ägypter, Asiaten, Amazonen; als Gäste: Wikinger, Maya, Trojaner"
 s4-line = "Mit diesem Spiel hat die Engine angefangen"
 s4-works = """
-Alle Völker, alle Kampagnen und alle Erweiterungen
 Freie Spiele und Netzwerkspiele, Kartenskripte, Zufallskarten, der Karteneditor
 Das Dunkle Volk als Volk, das du selbst spielen kannst
 So viele Siedler, wie dein Land ernährt, und große Gruppen von Soldaten

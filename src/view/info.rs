@@ -113,11 +113,13 @@ fn warning(c: &Ctx) -> Markup {
     let file = "Wusel-Engine-Online-Setup.exe";
     let says = c.f("warn-edge-says", &[("file", file)]);
     let button = |key: &str, hit: bool| html!(span.key.hit[hit] { (c.t(key)) });
+    let sure = c.f("warn-edge-sure", &[("file", file)]);
+    let delete = |hit: bool| html!(span.key.main { (c.t("warn-edge-delete")) span.arrow.hit[hit] { "⌄" } });
     let edge = [
         html!(p.say { (says) } span.dots.hit { "…" }),
         html!(p.say { (says) } span.list { (button("warn-edge-delete", false)) (button("warn-edge-keep", true)) }),
-        html!(p.say { (says) } span.link.hit { (c.t("warn-edge-more")) } span.keys { (button("warn-edge-delete", false)) }),
-        html!(p.say { (says) } span.link.hit { (c.t("warn-edge-anyway")) } span.keys { (button("warn-edge-delete", false)) }),
+        html!(p.sure { (sure) } span.keys { (button("warn-edge-cancel", false)) (delete(true)) }),
+        html!(p.sure { (sure) } span.keys { (button("warn-edge-cancel", false)) (delete(false)) } span.list.under { (button("warn-edge-anyway", true)) }),
     ];
     let win = [
         html!(p.big { (c.t("warn-win-says")) } span.link.hit { (c.t("warn-win-more")) } span.keys { (button("warn-win-dont", false)) }),
@@ -235,7 +237,7 @@ fn mixing(c: &Ctx) -> Markup {
             p { (c.t("gm-mix-text")) }
             div.half {
                 ul { @for s in c.lines("gm-mix-lines") { li { (s) } } }
-                (shot(c, "two-games", "(min-width: 1100px) 480px, 90vw"))
+                (shot(c, "settlers-3-beside-4", "(min-width: 1100px) 480px, 90vw"))
             }
         },
     )
@@ -279,10 +281,9 @@ pub fn game(c: &Ctx, id: &str) -> Page {
                 (shot(c, s, if i == 0 || (i == 1 && all.len() == 2) { "(min-width: 1180px) 1140px, 95vw" } else { "(min-width: 700px) 570px, 95vw" }))
             } }
             (board("works", c.t("gm-works"), &html! {
-                ul { @for s in c.lines(&k("works")) { li { (s) } } }
-                h3 { (c.t("gm-not")) }
                 p { (c.t(&format!("{}-text", state(id)))) }
-                @if !not.is_empty() { ul.not { @for s in not { li { (s) } } } }
+                ul { @for s in c.lines(&k("works")) { li { (s) } } }
+                @if !not.is_empty() { h3 { (c.t("gm-not")) } ul.not { @for s in not { li { (s) } } } }
             }))
             (board("edition", c.t("gm-edition"), &html! {
                 p { @if id == "wl" { (c.t("dl-wl-note")) } @else { (c.t("gm-edition-text")) } }
