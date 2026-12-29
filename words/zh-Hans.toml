@@ -164,6 +164,7 @@ dl-check-about = "不看校验和也没关系。它是给想确认文件完好�
 dl-copy = "复制"
 dl-copied = "已复制"
 dl-line = "最快的方法是在终端中输入这一行。它会下载最新版本、进行校验并加入菜单，不需要管理员权限："
+dl-line-macos = "最快的方法是在“终端”中输入这一行。它会下载最新版本、进行校验并放入“应用程序”，不需要管理员权限："
 dl-kind-setup = "Windows，全部在一个文件里：没有网络也能安装"
 dl-kind-online = "Windows，小型安装程序，会下载最新版本"
 dl-kind-windows = "Windows，免安装版"

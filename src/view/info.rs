@@ -36,8 +36,8 @@ pub fn missing(c: &Ctx) -> Page {
 /// The systems and the files that are for them, best one first.
 const WAYS: [(&str, &[Kind]); 5] = [("windows", &[Kind::Online, Kind::Setup, Kind::Windows]), ("linux", &[Kind::Linux, Kind::AppImage]), ("macos", &[Kind::Mac]), ("android", &[Kind::Android]), ("portmaster", &[Kind::PortMaster])];
 
-/// Where one line in a terminal does it all.
-const LINES: [&str; 1] = ["linux"];
+/// Where one line in a terminal does it all, and what is said about it.
+const LINES: [(&str, &str); 2] = [("linux", "dl-line"), ("macos", "dl-line-macos")];
 
 pub fn download(c: &Ctx) -> Page {
     let github = format!("https://github.com/{}/releases", c.cfg.github);
@@ -80,8 +80,8 @@ pub fn download(c: &Ctx) -> Page {
                                 span { b { (c.t(&format!("file-{}", k.id()))) } small { @if *k == Kind::Online { (c.t("file-online-does")) } @else { (c.size(a.size)) " · " (r.version()) } } }
                             } }
                         }
-                        @if LINES.contains(&w) { @if let Some(line) = files::line(c.data) {
-                            p { (c.t("dl-line")) }
+                        @if let Some((_, said)) = LINES.iter().find(|l| l.0 == w) { @if let Some(line) = files::line(c.data) {
+                            p { (c.t(said)) }
                             ul.sums { li { code { (line) } button.copy type="button" data-copy=(line) data-done=(c.t("dl-copied")) { (c.t("dl-copy")) } } }
                         } }
                         @for (h, key) in steps(w) {

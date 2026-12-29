@@ -167,6 +167,7 @@ dl-check-about = "Nikt nie musi patrzeć na sumę kontrolną. Jest dla tych, kt�
 dl-copy = "Kopiuj"
 dl-copied = "Skopiowano"
 dl-line = "Najszybciej działa ten wiersz w terminalu. Pobiera najnowszą wersję, sprawdza ją i dodaje do menu, bez uprawnień administratora:"
+dl-line-macos = "Najszybciej działa ten wiersz w Terminalu. Pobiera najnowszą wersję, sprawdza ją i umieszcza w Aplikacjach, bez uprawnień administratora:"
 dl-kind-setup = "Windows, wszystko w jednym pliku: instaluje się też bez internetu"
 dl-kind-online = "Windows, mały instalator, który pobiera najnowszą wersję"
 dl-kind-windows = "Windows, bez instalacji"

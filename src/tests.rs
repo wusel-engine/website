@@ -626,6 +626,10 @@ fn the_right_file() {
     assert!(page.contains("wusel-engine-setup.exe\""));
     let there = |s: &Site| html(&s.answer(Ask { method: "GET", path: "/en/download", host: s.cfg.host(), agent: "X11; Linux x86_64", ..Ask::default() })).contains("curl -fsSL");
     assert!(there(&s) && !there(&whole));
+    // (on Linux and on a Mac, each with its own words)
+    let page = html(&s.answer(Ask { method: "GET", path: "/en/download", host: s.cfg.host(), agent: "Macintosh; Intel Mac OS X", ..Ask::default() }));
+    assert_eq!(page.matches("data-copy=\"curl -fsSL").count(), 2);
+    assert!(page.contains("into your Applications, without"));
     assert!(shown("X11; Linux x86_64").contains("-linux-x86_64.tar.gz\""));
     assert!(!shown("iPhone").contains(".apk\""));
     // the address of a button stays the same with every release; beside a checksum stands the file it belongs to

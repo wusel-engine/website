@@ -165,6 +165,7 @@ dl-check-about = "Die Prüfsumme muss niemand ansehen. Sie ist für alle, die si
 dl-copy = "Kopieren"
 dl-copied = "Kopiert"
 dl-line = "Am schnellsten geht es mit dieser Zeile in einem Terminal. Sie lädt die neueste Version, prüft sie und trägt sie ins Startmenü ein, ohne Administratorrechte:"
+dl-line-macos = "Am schnellsten geht es mit dieser Zeile im Terminal. Sie lädt die neueste Version, prüft sie und legt sie in deine Programme, ohne Administratorrechte:"
 dl-kind-setup = "Windows, alles in einer Datei: auch ohne Internet zu installieren"
 dl-kind-online = "Windows, kleines Setup, das die neueste Version lädt"
 dl-kind-windows = "Windows, ohne Installation"
