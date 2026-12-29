@@ -166,6 +166,7 @@ dl-check = "Suma kontrolna (SHA-256)"
 dl-check-about = "Nikt nie musi patrzeć na sumę kontrolną. Jest dla tych, którzy chcą się upewnić, że plik dotarł taki, jaki powstał."
 dl-copy = "Kopiuj"
 dl-copied = "Skopiowano"
+dl-line = "Najszybciej działa ten wiersz w terminalu. Pobiera najnowszą wersję, sprawdza ją i dodaje do menu, bez uprawnień administratora:"
 dl-kind-setup = "Windows, wszystko w jednym pliku: instaluje się też bez internetu"
 dl-kind-online = "Windows, mały instalator, który pobiera najnowszą wersję"
 dl-kind-windows = "Windows, bez instalacji"
@@ -226,7 +227,7 @@ warn-title = "Gdy ostrzega przeglądarka lub Windows"
 warn-why = "Ostrzeżenie nie mówi, że coś znaleziono. Mówi, że ten plik pobrało dotąd niewiele osób i że nie ma płatnego podpisu. [Microsoft liczy to osobno dla każdego pliku](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation). Nasz instalator sieciowy rzadko się zmienia, więc jego ostrzeżenie powinno z czasem zniknąć. Instalator offline to przy każdej wersji nowy plik i za każdym razem zaczyna od zera."
 warn-sure = "Najpierw: czy plik jest naprawdę od nas?"
 warn-sure-lines = """
-Zawsze traktuj takie ostrzeżenia poważnie. Pobieraj plik tylko z tej strony lub z [GitHuba](https://github.com/wusel-engine/wusel-engine/releases/latest).
+Zawsze traktuj takie ostrzeżenia poważnie. Pobieraj plik tylko z tej strony lub z [GitHuba](https://github.com/wusel-engine/setup/releases/latest).
 Jeśli chcesz mieć pewność, otwórz terminal w folderze pliku i wpisz `certutil -hashfile Wusel-Engine-Online-Setup.exe SHA256`.
 Porównaj wynik z [sumą kontrolną na tej stronie](/download#files) lub w pliku `SHA256SUMS` na GitHubie. Jeśli są takie same, nikt nie zmienił pliku.
 [Kod źródłowy](https://github.com/wusel-engine/wusel-engine) jest otwarty, a GitHub buduje z niego pliki na oczach wszystkich."""

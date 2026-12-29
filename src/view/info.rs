@@ -36,6 +36,9 @@ pub fn missing(c: &Ctx) -> Page {
 /// The systems and the files that are for them, best one first.
 const WAYS: [(&str, &[Kind]); 5] = [("windows", &[Kind::Online, Kind::Setup, Kind::Windows]), ("linux", &[Kind::Linux, Kind::AppImage]), ("macos", &[Kind::Mac]), ("android", &[Kind::Android]), ("portmaster", &[Kind::PortMaster])];
 
+/// Where one line in a terminal does it all.
+const LINES: [&str; 1] = ["linux"];
+
 pub fn download(c: &Ctx) -> Page {
     let github = format!("https://github.com/{}/releases", c.cfg.github);
     let any = files::newest(c.data, Kind::Linux).or_else(|| files::newest(c.data, Kind::Windows)).is_some();
@@ -77,6 +80,10 @@ pub fn download(c: &Ctx) -> Page {
                                 span { b { (c.t(&format!("file-{}", k.id()))) } small { @if *k == Kind::Online { (c.t("file-online-does")) } @else { (c.size(a.size)) " · " (r.version()) } } }
                             } }
                         }
+                        @if LINES.contains(&w) { @if let Some(line) = files::line(c.data) {
+                            p { (c.t("dl-line")) }
+                            ul.sums { li { code { (line) } button.copy type="button" data-copy=(line) data-done=(c.t("dl-copied")) { (c.t("dl-copy")) } } }
+                        } }
                         @for (h, key) in steps(w) {
                             @if !h.is_empty() { h3 { (c.t(h)) } }
                             ol.steps { @for s in c.lines(&key) { li { (s) } } }

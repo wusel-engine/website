@@ -167,6 +167,7 @@ dl-check = "Checksum (SHA-256)"
 dl-check-about = "Nobody has to look at the checksum. It is there for people who want to make sure that a file arrived as it was made."
 dl-copy = "Copy"
 dl-copied = "Copied"
+dl-line = "Quickest of all is this line in a terminal. It loads the newest version, checks it and puts it into your menu, without an administrator:"
 dl-kind-setup = "Windows, everything in one file: installs without internet, too"
 dl-kind-online = "Windows, small setup that loads the newest version"
 dl-kind-windows = "Windows, without installing"
@@ -227,7 +228,7 @@ warn-title = "If your browser or Windows warns you"
 warn-why = "The warning does not say that something was found. It says that few people have loaded this file so far, and that it has no paid signature. [Microsoft counts for every file on its own](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation). Our web installer rarely changes, so its warning should go away with time. The offline installer is a new file with every version and begins from the start each time."
 warn-sure = "First: is the file really ours?"
 warn-sure-lines = """
-Take such warnings seriously in general. Load the file only from this page or from [GitHub](https://github.com/wusel-engine/wusel-engine/releases/latest).
+Take such warnings seriously in general. Load the file only from this page or from [GitHub](https://github.com/wusel-engine/setup/releases/latest).
 If you want to be certain, open a terminal in the folder of the file and enter `certutil -hashfile Wusel-Engine-Online-Setup.exe SHA256`.
 Compare the result with the [checksum on this page](/download#files) or in the file `SHA256SUMS` on GitHub. If they are the same, nobody has changed the file.
 The [source code](https://github.com/wusel-engine/wusel-engine) is open, and GitHub builds the files from it where everybody can see it."""

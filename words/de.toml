@@ -164,6 +164,7 @@ dl-check = "Prüfsumme (SHA-256)"
 dl-check-about = "Die Prüfsumme muss niemand ansehen. Sie ist für alle, die sichergehen wollen, dass eine Datei so angekommen ist, wie sie gemacht wurde."
 dl-copy = "Kopieren"
 dl-copied = "Kopiert"
+dl-line = "Am schnellsten geht es mit dieser Zeile in einem Terminal. Sie lädt die neueste Version, prüft sie und trägt sie ins Startmenü ein, ohne Administratorrechte:"
 dl-kind-setup = "Windows, alles in einer Datei: auch ohne Internet zu installieren"
 dl-kind-online = "Windows, kleines Setup, das die neueste Version lädt"
 dl-kind-windows = "Windows, ohne Installation"
@@ -224,7 +225,7 @@ warn-title = "Wenn dein Browser oder Windows warnt"
 warn-why = "Die Meldung sagt nicht, dass etwas gefunden wurde. Sie sagt, dass erst wenige diese Datei geladen haben und dass sie keine bezahlte Signatur trägt. [Microsoft zählt für jede Datei einzeln](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation). Unser Web-Installer ändert sich selten, darum sollte seine Warnung mit der Zeit verschwinden. Der Offline-Installer ist mit jeder Version eine neue Datei und fängt jedes Mal von vorn an."
 warn-sure = "Zuerst: Ist die Datei wirklich von uns?"
 warn-sure-lines = """
-Nimm solche Warnungen grundsätzlich ernst. Lade die Datei nur von dieser Seite oder von [GitHub](https://github.com/wusel-engine/wusel-engine/releases/latest).
+Nimm solche Warnungen grundsätzlich ernst. Lade die Datei nur von dieser Seite oder von [GitHub](https://github.com/wusel-engine/setup/releases/latest).
 Willst du ganz sichergehen, öffne im Ordner der Datei ein Terminal und gib `certutil -hashfile Wusel-Engine-Online-Setup.exe SHA256` ein.
 Vergleiche das Ergebnis mit der [Prüfsumme auf dieser Seite](/download#files) oder in der Datei `SHA256SUMS` auf GitHub. Sind sie gleich, hat niemand die Datei verändert.
 Der [Quelltext](https://github.com/wusel-engine/wusel-engine) ist offen, und GitHub baut die Dateien für alle sichtbar daraus."""

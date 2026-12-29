@@ -164,6 +164,7 @@ dl-check = "Somme de contrôle (SHA-256)"
 dl-check-about = "Personne n'a besoin de regarder la somme de contrôle. Elle est là pour qui veut s'assurer qu'un fichier est arrivé tel qu'il a été fait."
 dl-copy = "Copier"
 dl-copied = "Copié"
+dl-line = "Le plus rapide : cette ligne dans un terminal. Elle télécharge la dernière version, la vérifie et l'ajoute à ton menu, sans administrateur :"
 dl-kind-setup = "Windows, tout en un seul fichier : s'installe aussi sans internet"
 dl-kind-online = "Windows, petit installateur qui télécharge la dernière version"
 dl-kind-windows = "Windows, sans installation"
@@ -224,7 +225,7 @@ warn-title = "Si ton navigateur ou Windows t’avertit"
 warn-why = "Le message ne dit pas que quelque chose a été trouvé. Il dit que peu de gens ont téléchargé ce fichier jusqu’ici et qu’il n’a pas de signature payante. [Microsoft compte pour chaque fichier séparément](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation). Notre installateur web change rarement : son avertissement devrait disparaître avec le temps. L’installateur hors ligne est un nouveau fichier à chaque version et repart chaque fois de zéro."
 warn-sure = "D’abord : le fichier vient-il vraiment de nous ?"
 warn-sure-lines = """
-Prends ces avertissements au sérieux en général. Ne télécharge le fichier que depuis cette page ou depuis [GitHub](https://github.com/wusel-engine/wusel-engine/releases/latest).
+Prends ces avertissements au sérieux en général. Ne télécharge le fichier que depuis cette page ou depuis [GitHub](https://github.com/wusel-engine/setup/releases/latest).
 Pour être tout à fait sûr, ouvre un terminal dans le dossier du fichier et tape `certutil -hashfile Wusel-Engine-Online-Setup.exe SHA256`.
 Compare le résultat avec la [somme de contrôle sur cette page](/download#files) ou dans le fichier `SHA256SUMS` sur GitHub. Si elles sont identiques, personne n’a modifié le fichier.
 Le [code source](https://github.com/wusel-engine/wusel-engine) est ouvert, et GitHub en construit les fichiers à la vue de tous."""

@@ -212,7 +212,16 @@ fn one(job: &str, cfg: &Config, store: &Store, web: &mut Web) -> Result<bool, St
             changed
         }
         "releases" => {
-            let Some(mut r) = web.json::<Vec<Release>>(&format!("https://api.github.com/repos/{}/releases?per_page=100", cfg.github))? else { return Ok(false) };
+            let changed = match web.json::<Release>(&format!("https://api.github.com/repos/{}/releases/latest", cfg.setup)) {
+                Ok(Some(s)) => store.change(|d| d.setup = Some(Release { body: None, ..s })),
+                Ok(None) => false,
+                // (the engine's releases don't wait for it, and an older one has a small setup, too)
+                Err(e) => {
+                    eprintln!("{e}");
+                    false
+                }
+            };
+            let Some(mut r) = web.json::<Vec<Release>>(&format!("https://api.github.com/repos/{}/releases?per_page=100", cfg.github))? else { return Ok(changed) };
             r.retain(Release::finished);
             // the notes in all languages come with the newest release that has them
             let words = r.iter().find_map(|r| r.assets.iter().find(|a| a.name == "whats-new.json"));
@@ -232,7 +241,7 @@ fn one(job: &str, cfg: &Config, store: &Store, web: &mut Web) -> Result<bool, St
             news.retain(|n| r.iter().any(|r| r.version() == n.version));
             news.sort_by_key(|n| std::cmp::Reverse(r.iter().find(|r| r.version() == n.version).map(|r| r.published_at.clone())));
             r.iter_mut().for_each(|r| r.body = None);
-            store.change(|d| (d.releases, d.news) = (r, news))
+            changed | store.change(|d| (d.releases, d.news) = (r, news))
         }
         "rooms" => match web.json::<Vec<Room>>(&format!("{api}/rooms?game={}", cfg.game))? {
             Some(r) => store.change(|d| {

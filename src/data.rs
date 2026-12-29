@@ -22,6 +22,8 @@ pub fn said(t: &Texts, l: Lang) -> &str {
 pub struct Data {
     /// Releases on GitHub, newest first.
     pub releases: Vec<Release>,
+    /// The newest release of the small setup, which has a repository of its own.
+    pub setup: Option<Release>,
     /// Release notes in all languages, newest first (`whats-new.json` of the newest release).
     pub news: Vec<News>,
     /// The build for Warpzone's launcher.

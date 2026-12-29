@@ -164,6 +164,7 @@ dl-check = "Suma de comprobación (SHA-256)"
 dl-check-about = "Nadie tiene que mirar la suma de comprobación. Está para quien quiera asegurarse de que un archivo llegó tal como se hizo."
 dl-copy = "Copiar"
 dl-copied = "Copiado"
+dl-line = "Lo más rápido es esta línea en una terminal. Descarga la versión más reciente, la comprueba y la pone en tu menú, sin administrador:"
 dl-kind-setup = "Windows, todo en un archivo: se instala también sin internet"
 dl-kind-online = "Windows, instalador pequeño que descarga la última versión"
 dl-kind-windows = "Windows, sin instalar"
@@ -224,7 +225,7 @@ warn-title = "Si tu navegador o Windows te avisa"
 warn-why = "El aviso no dice que se haya encontrado algo. Dice que hasta ahora poca gente ha descargado este archivo y que no lleva una firma de pago. [Microsoft cuenta cada archivo por separado](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation). Nuestro instalador web cambia pocas veces, así que su aviso debería desaparecer con el tiempo. El instalador sin conexión es un archivo nuevo en cada versión y empieza cada vez de cero."
 warn-sure = "Primero: ¿el archivo es de verdad nuestro?"
 warn-sure-lines = """
-Tómate en serio estos avisos en general. Descarga el archivo solo de esta página o de [GitHub](https://github.com/wusel-engine/wusel-engine/releases/latest).
+Tómate en serio estos avisos en general. Descarga el archivo solo de esta página o de [GitHub](https://github.com/wusel-engine/setup/releases/latest).
 Si quieres estar del todo seguro, abre una terminal en la carpeta del archivo y escribe `certutil -hashfile Wusel-Engine-Online-Setup.exe SHA256`.
 Compara el resultado con la [suma de comprobación de esta página](/download#files) o del archivo `SHA256SUMS` en GitHub. Si coinciden, nadie ha cambiado el archivo.
 El [código fuente](https://github.com/wusel-engine/wusel-engine) es abierto, y GitHub crea los archivos a partir de él a la vista de todos."""

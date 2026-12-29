@@ -63,9 +63,10 @@ impl Kind {
     }
 }
 
-/// The newest file of this kind, with its release: the one for macOS may come a little later than the others.
+/// The newest file of this kind, with its release: the one for macOS may come a little later than the others, and the small
+/// setup comes from its own repository (older releases of the engine have one, too).
 pub fn newest(d: &Data, k: Kind) -> Option<(&Release, &Asset)> {
-    d.releases.iter().filter(|r| !r.prerelease).find_map(|r| {
+    d.setup.iter().filter(|_| k == Kind::Online).chain(&d.releases).filter(|r| !r.prerelease).find_map(|r| {
         let mut all: Vec<&Asset> = r.assets.iter().filter(|a| Kind::of(&a.name) == Some(k)).collect();
         all.sort_by_key(|a| a.name.contains(r.version()));
         all.first().map(|a| (r, *a))
@@ -87,11 +88,19 @@ pub fn all_of(r: &Release) -> Vec<(Kind, &Asset)> {
 /// A file whose name carries the version, or that the newest release doesn't have (yet), is asked for by its own release.
 /// (What stands beside a checksum has to be `browser_download_url`: the sum belongs to that very file.)
 pub fn address(d: &Data, r: &Release, a: &Asset) -> String {
-    let newest = d.releases.iter().find(|n| n.finished()).is_some_and(|n| n.tag_name == r.tag_name);
+    let own = d.setup.as_ref() == Some(r);
+    let newest = own || d.releases.iter().find(|n| n.finished()).is_some_and(|n| n.tag_name == r.tag_name);
     match a.browser_download_url.split_once("/releases/download/") {
-        Some((home, _)) if newest && !a.name.contains(r.version()) => format!("{home}/releases/latest/download/{}", a.name),
+        Some((home, _)) if newest && (own || !a.name.contains(r.version())) => format!("{home}/releases/latest/download/{}", a.name),
         _ => a.browser_download_url.clone(),
     }
+}
+
+/// The line for a terminal that loads and installs the newest version.
+pub fn line(d: &Data) -> Option<String> {
+    let r = d.setup.as_ref()?;
+    let a = r.assets.iter().find(|a| a.name.ends_with(".sh"))?;
+    Some(format!("curl -fsSL {} | sh", address(d, r, a)))
 }
 
 pub fn checksum(a: &Asset) -> Option<&str> {

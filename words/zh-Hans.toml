@@ -163,6 +163,7 @@ dl-check = "校验和（SHA-256）"
 dl-check-about = "不看校验和也没关系。它是给想确认文件完好无损的人准备的。"
 dl-copy = "复制"
 dl-copied = "已复制"
+dl-line = "最快的方法是在终端中输入这一行。它会下载最新版本、进行校验并加入菜单，不需要管理员权限："
 dl-kind-setup = "Windows，全部在一个文件里：没有网络也能安装"
 dl-kind-online = "Windows，小型安装程序，会下载最新版本"
 dl-kind-windows = "Windows，免安装版"
@@ -223,7 +224,7 @@ warn-title = "如果浏览器或 Windows 发出警告"
 warn-why = "这条提示并不是说发现了什么问题，而是说目前下载过这个文件的人还不多，而且它没有付费签名。[微软会对每个文件单独统计](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation)。我们的在线安装程序很少改变，所以它的警告应该会随时间消失。离线安装程序每个版本都是新文件，每次都要从头开始。"
 warn-sure = "首先：这个文件真的来自我们吗？"
 warn-sure-lines = """
-平时请认真对待这类警告。只从本页或 [GitHub](https://github.com/wusel-engine/wusel-engine/releases/latest) 下载文件。
+平时请认真对待这类警告。只从本页或 [GitHub](https://github.com/wusel-engine/setup/releases/latest) 下载文件。
 如果想完全确认，请在文件所在的文件夹打开终端，输入 `certutil -hashfile Wusel-Engine-Online-Setup.exe SHA256`。
 把结果与[本页的校验和](/download#files)或 GitHub 上 `SHA256SUMS` 文件里的进行比较。如果相同，说明文件没有被改动。
 [源代码](https://github.com/wusel-engine/wusel-engine)是公开的，GitHub 由它构建这些文件，所有人都能看到。"""

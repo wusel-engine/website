@@ -613,11 +613,19 @@ fn the_right_file() {
     let shown = |agent| html(&s.answer(Ask { method: "GET", path: "/en/", host: s.cfg.host(), agent, ..Ask::default() }));
     // Windows: the small setup that loads the newest version, and the whole one where a release has no small one
     assert!(shown("Windows NT 10.0").contains("Wusel-Engine-Online-Setup.exe\""));
+    // (it has a repository of its own, and its address is the same for ever)
+    let own = "https://github.com/wusel-engine/setup/releases/latest/download/Wusel-Engine-Online-Setup";
+    assert!(shown("Windows NT 10.0").contains(&format!("href=\"{own}.exe\"")));
+    assert_eq!(files::line(&d), Some(format!("curl -fsSL {own}.sh | sh")));
     let mut whole = demo::data();
+    whole.setup = None;
+    assert!(files::newest(&whole, Online).unwrap().1.browser_download_url.contains("/wusel-engine/releases/"));
     whole.releases.iter_mut().for_each(|r| r.assets.retain(|a| files::Kind::of(&a.name) != Some(Online)));
     let whole = site_with(whole, false);
     let page = html(&whole.answer(Ask { method: "GET", path: "/en/", host: whole.cfg.host(), agent: "Windows NT 10.0", ..Ask::default() }));
     assert!(page.contains("wusel-engine-setup.exe\""));
+    let there = |s: &Site| html(&s.answer(Ask { method: "GET", path: "/en/download", host: s.cfg.host(), agent: "X11; Linux x86_64", ..Ask::default() })).contains("curl -fsSL");
+    assert!(there(&s) && !there(&whole));
     assert!(shown("X11; Linux x86_64").contains("-linux-x86_64.tar.gz\""));
     assert!(!shown("iPhone").contains(".apk\""));
     // the address of a button stays the same with every release; beside a checksum stands the file it belongs to
