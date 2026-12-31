@@ -12,7 +12,7 @@
   "page-ranked": "Ranglistenspiel",
   "page-setup-install-ok": "Installieren",
   "page-sources": "Spiele und Zusätze",
-  "replay-play-on": "Von hier weiterspielen"
+  "replay-play-on": "Weiterspielen"
  },
  "en": {
   "page-door": "Open to",
@@ -27,7 +27,7 @@
   "page-ranked": "Ranked match",
   "page-setup-install-ok": "Install",
   "page-sources": "Games and add-ons",
-  "replay-play-on": "Play on from here"
+  "replay-play-on": "Play on"
  },
  "es": {
   "page-door": "Abierta a",
@@ -42,7 +42,7 @@
   "page-ranked": "Clasificatoria",
   "page-setup-install-ok": "Instalar",
   "page-sources": "Juegos y extras",
-  "replay-play-on": "Seguir jugando desde aquí"
+  "replay-play-on": "Seguir jugando"
  },
  "fr": {
   "page-door": "Ouverte à",
@@ -57,7 +57,7 @@
   "page-ranked": "Partie classée",
   "page-setup-install-ok": "Installer",
   "page-sources": "Jeux et ajouts",
-  "replay-play-on": "Reprendre la partie ici"
+  "replay-play-on": "Reprendre ici"
  },
  "pl": {
   "page-door": "Otwarta dla",
@@ -72,7 +72,7 @@
   "page-ranked": "Mecz rankingowy",
   "page-setup-install-ok": "Zainstaluj",
   "page-sources": "Gry i dodatki",
-  "replay-play-on": "Graj dalej od tego miejsca"
+  "replay-play-on": "Graj dalej"
  },
  "ru": {
   "page-door": "Доступ",
@@ -87,7 +87,7 @@
   "page-ranked": "Рейтинговая игра",
   "page-setup-install-ok": "Установить",
   "page-sources": "Игры и карты",
-  "replay-play-on": "Играть дальше с этого места"
+  "replay-play-on": "Играть дальше"
  },
  "zh-Hans": {
   "page-door": "开放范围",
@@ -102,6 +102,6 @@
   "page-ranked": "排位赛",
   "page-setup-install-ok": "安装",
   "page-sources": "游戏与附加内容",
-  "replay-play-on": "从此继续"
+  "replay-play-on": "继续游戏"
  }
 }
