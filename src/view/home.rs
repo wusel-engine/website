@@ -107,8 +107,8 @@ pub fn get(c: &Ctx) -> Markup {
                 }
             }
             @if c.os == Os::Ios { p.sorry { (c.t("get-ios")) } }
-            // (not every release has a file for every system)
-            @if let Some((_, r, _)) = first && c.data.releases.iter().find(|r| !r.prerelease).is_some_and(|n| n.tag_name != r.tag_name) {
+            // (not every release has a file for every system; the small setup counts its own versions and loads the newest engine)
+            @if let Some((k, r, _)) = first && k != Kind::Online && c.data.releases.iter().find(|r| !r.prerelease).is_some_and(|n| n.tag_name != r.tag_name) {
                 p.sorry { (c.f("get-older", &[("os", os(way)), ("v", r.version())])) }
             }
             @if c.os == Os::Windows && first.is_some() { p.warns { (c.rich("get-warns")) } }

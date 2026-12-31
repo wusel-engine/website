@@ -615,6 +615,8 @@ fn the_right_file() {
     assert!(shown("Windows NT 10.0").contains("Wusel-Engine-Online-Setup.exe\""));
     // (it has a repository of its own, and its address is the same for ever)
     let own = "https://github.com/wusel-engine/setup/releases/latest/download/Wusel-Engine-Online-Setup";
+    // and it counts its versions itself: that is no older engine
+    assert!(!shown("Windows NT 10.0").contains("class=\"sorry\""));
     assert!(shown("Windows NT 10.0").contains(&format!("href=\"{own}.exe\"")));
     assert_eq!(files::line(&d), Some(format!("curl -fsSL {own}.sh | sh")));
     let mut whole = demo::data();
