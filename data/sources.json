@@ -116,7 +116,8 @@
   "kind": "pictures",
   "games": [
    "s2",
-   "s1"
+   "s1",
+   "s4"
   ],
   "name": "The Settlers II: 10th Anniversary",
   "page": "https://www.gog.com/en/game/the_settlers_2_10th_anniversary",
@@ -126,13 +127,13 @@
   "licence": "© Ubisoft",
   "permission": "open",
   "about": {
-   "en": "The people, animals, houses and wares for The Settlers I and II in 3D come from this game of 2006. You need your own copy. If it is installed, it is found by itself.",
-   "de": "Aus diesem Spiel von 2006 kommen Leute, Tiere, Häuser und Waren für Die Siedler I und II in 3D. Du brauchst es selbst. Ist es installiert, wird es von allein gefunden.",
-   "fr": "Les habitants, animaux, maisons et marchandises de The Settlers I et II en 3D viennent de ce jeu de 2006. Il te faut ton propre exemplaire. S'il est installé, il est trouvé tout seul.",
-   "es": "La gente, los animales, las casas y las mercancías de The Settlers I y II en 3D vienen de este juego de 2006. Necesitas tu propia copia. Si está instalado, se encuentra solo.",
-   "ru": "Люди, животные, дома и товары для The Settlers I и II в 3D взяты из этой игры 2006 года. Нужна своя копия. Если игра установлена, она найдётся сама.",
-   "zh-Hans": "《工人物语》1 和 2 的 3D 画面中的人物、动物、房屋和货物来自这款 2006 年的游戏。你需要有自己的一份。如果已经安装，程序会自动找到。",
-   "pl": "Ludzie, zwierzęta, domy i towary w The Settlers I i II w 3D pochodzą z tej gry z 2006 roku. Potrzebujesz własnego egzemplarza. Jeśli gra jest zainstalowana, znajdzie się sama."
+   "en": "The people, animals, houses and wares for The Settlers I, II and IV in 3D come from this game of 2006. You need your own copy. If it is installed, it is found by itself.",
+   "de": "Aus diesem Spiel von 2006 kommen Leute, Tiere, Häuser und Waren für Die Siedler I, II und IV in 3D. Du brauchst es selbst. Ist es installiert, wird es von allein gefunden.",
+   "fr": "Les habitants, animaux, maisons et marchandises de The Settlers I, II et IV en 3D viennent de ce jeu de 2006. Il te faut ton propre exemplaire. S'il est installé, il est trouvé tout seul.",
+   "es": "La gente, los animales, las casas y las mercancías de The Settlers I, II y IV en 3D vienen de este juego de 2006. Necesitas tu propia copia. Si está instalado, se encuentra solo.",
+   "ru": "Люди, животные, дома и товары для The Settlers I, II и IV в 3D взяты из этой игры 2006 года. Нужна своя копия. Если игра установлена, она найдётся сама.",
+   "zh-Hans": "《工人物语》1、2 和 4 的 3D 画面中的人物、动物、房屋和货物来自这款 2006 年的游戏。你需要有自己的一份。如果已经安装，程序会自动找到。",
+   "pl": "Ludzie, zwierzęta, domy i towary w The Settlers I, II i IV w 3D pochodzą z tej gry z 2006 roku. Potrzebujesz własnego egzemplarza. Jeśli gra jest zainstalowana, znajdzie się sama."
   },
   "note": {
    "en": "The land in 3D is painted with The Settlers IV, so that game has to be here, too.",
@@ -150,7 +151,8 @@
   "kind": "pictures",
   "games": [
    "s2",
-   "s1"
+   "s1",
+   "s4"
   ],
   "name": "Wusel Engine: trees and stones",
   "page": "https://github.com/wusel-engine/wusel-engine/tree/main/art/wild",
@@ -165,13 +167,13 @@
   "licence": "GPL-3.0-or-later",
   "permission": "licence",
   "about": {
-   "en": "Trees, stones, plants, ground and a few houses for The Settlers I and II in 3D. They are free for everybody and are loaded once.",
-   "de": "Bäume, Steine, Pflanzen, Boden und ein paar Häuser für Die Siedler I und II in 3D. Sie sind frei für alle und werden einmal geladen.",
-   "fr": "Arbres, rochers, plantes, sols et quelques maisons pour The Settlers I et II en 3D. Ils sont libres pour tous et se téléchargent une seule fois.",
-   "es": "Árboles, piedras, plantas, suelo y algunas casas para The Settlers I y II en 3D. Son libres para todos y se descargan una sola vez.",
-   "ru": "Деревья, камни, растения, земля и несколько домов для The Settlers I и II в 3D. Они свободны для всех и загружаются один раз.",
-   "zh-Hans": "《工人物语》1 和 2 的 3D 画面所用的树木、石头、植物、地面和几座房屋。任何人都可自由使用，只需下载一次。",
-   "pl": "Drzewa, kamienie, rośliny, podłoże i kilka domów do The Settlers I i II w 3D. Są wolne dla wszystkich i pobiera się je tylko raz."
+   "en": "Trees, stones, plants, ground and a few houses for The Settlers I, II and IV in 3D. They are free for everybody and are loaded once.",
+   "de": "Bäume, Steine, Pflanzen, Boden und ein paar Häuser für Die Siedler I, II und IV in 3D. Sie sind frei für alle und werden einmal geladen.",
+   "fr": "Arbres, rochers, plantes, sols et quelques maisons pour The Settlers I, II et IV en 3D. Ils sont libres pour tous et se téléchargent une seule fois.",
+   "es": "Árboles, piedras, plantas, suelo y algunas casas para The Settlers I, II y IV en 3D. Son libres para todos y se descargan una sola vez.",
+   "ru": "Деревья, камни, растения, земля и несколько домов для The Settlers I, II и IV в 3D. Они свободны для всех и загружаются один раз.",
+   "zh-Hans": "《工人物语》1、2 和 4 的 3D 画面所用的树木、石头、植物、地面和几座房屋。任何人都可自由使用，只需下载一次。",
+   "pl": "Drzewa, kamienie, rośliny, podłoże i kilka domów do The Settlers I, II i IV w 3D. Są wolne dla wszystkich i pobiera się je tylko raz."
   },
   "one_press": true
  },

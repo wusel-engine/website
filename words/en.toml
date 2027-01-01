@@ -322,7 +322,7 @@ HD pictures, if you have the HD patch"""
 s4-not = ""
 s4-tribes = "Romans, Vikings, Mayans, Trojans, the Dark Tribe; as guests: Egyptians, Asians, Amazons"
 wl-line = "The free game in the spirit of The Settlers II, as an add-on"
-wl-on = "It is switched off at first. In the engine, open **{@page-options}**, **{@page-options-tab-general}**, and switch on **Widelands** under **{@page-options-program}**. The page **{@page-sources}** then loads its files for free."
+wl-on = "It is switched off at first. In the engine, open **{@page-options}**, **{@page-options-tab-general}**, and switch on **Widelands**. The page **{@page-sources}** then loads its files for free."
 wl-works = """
 Free games with all five tribes and every way to win
 Tutorials and campaigns

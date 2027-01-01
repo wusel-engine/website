@@ -318,7 +318,7 @@ s4-works = """
 s4-not = ""
 s4-tribes = "罗马人、维京人、玛雅人、特洛伊人、黑暗部族；客人：埃及人、亚洲人、亚马逊人"
 wl-line = "秉承工人物语2精神的自由游戏，作为附加内容"
-wl-on = "它一开始是关闭的。在引擎中打开 **{@page-options}**、**{@page-options-tab-general}**，在 **{@page-options-program}** 部分开启 **Widelands**。之后可在 **{@page-sources}** 页面免费下载它的文件。"
+wl-on = "它一开始是关闭的。在引擎中打开 **{@page-options}**、**{@page-options-tab-general}**，开启 **Widelands**。之后可在 **{@page-sources}** 页面免费下载它的文件。"
 wl-works = """
 自由游戏，包含全部五个民族和所有获胜方式
 教程和战役

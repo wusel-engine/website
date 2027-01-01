@@ -319,7 +319,7 @@ HD-Bilder, wenn du den HD-Patch hast"""
 s4-not = ""
 s4-tribes = "Römer, Wikinger, Maya, Trojaner, das Dunkle Volk; als Gäste: Ägypter, Asiaten, Amazonen"
 wl-line = "Das freie Spiel im Geist von Die Siedler II, als Zusatz"
-wl-on = "Am Anfang ist es ausgeschaltet. Öffne in der Engine **{@page-options}**, **{@page-options-tab-general}** und schalte unter **{@page-options-program}** den Punkt **Widelands** ein. Die Seite **{@page-sources}** lädt dann seine Dateien kostenlos."
+wl-on = "Am Anfang ist es ausgeschaltet. Öffne in der Engine **{@page-options}**, **{@page-options-tab-general}** und schalte dort **Widelands** ein. Die Seite **{@page-sources}** lädt dann seine Dateien kostenlos."
 wl-works = """
 Freie Spiele mit allen fünf Stämmen und allen Siegbedingungen
 Einführungen und Kampagnen

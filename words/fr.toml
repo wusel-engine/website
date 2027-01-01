@@ -319,7 +319,7 @@ Des images HD, si tu as le patch HD"""
 s4-not = ""
 s4-tribes = "Romains, Vikings, Mayas, Troyens, le Peuple des Ténèbres ; en invités : Égyptiens, Asiatiques, Amazones"
 wl-line = "Le jeu libre dans l'esprit de The Settlers II, en complément"
-wl-on = "Au début, il est désactivé. Dans le moteur, ouvre **{@page-options}**, **{@page-options-tab-general}**, et active **Widelands** sous **{@page-options-program}**. La page **{@page-sources}** télécharge ensuite ses fichiers gratuitement."
+wl-on = "Au début, il est désactivé. Dans le moteur, ouvre **{@page-options}**, **{@page-options-tab-general}**, et active **Widelands**. La page **{@page-sources}** télécharge ensuite ses fichiers gratuitement."
 wl-works = """
 Des parties libres avec les cinq peuples et toutes les façons de gagner
 Des tutoriels et des campagnes

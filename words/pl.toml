@@ -321,7 +321,7 @@ Grafika HD, jeśli masz łatkę HD"""
 s4-not = ""
 s4-tribes = "Rzymianie, Wikingowie, Majowie, Trojanie, Mroczne Plemię; jako goście: Egipcjanie, Azjaci, Amazonki"
 wl-line = "Darmowa gra w duchu The Settlers II, jako dodatek"
-wl-on = "Na początku jest wyłączona. W silniku otwórz **{@page-options}**, **{@page-options-tab-general}** i w części **{@page-options-program}** włącz **Widelands**. Strona **{@page-sources}** pobierze potem jej pliki za darmo."
+wl-on = "Na początku jest wyłączona. W silniku otwórz **{@page-options}**, **{@page-options-tab-general}** i włącz **Widelands**. Strona **{@page-sources}** pobierze potem jej pliki za darmo."
 wl-works = """
 Swobodne gry z pięcioma plemionami i wszystkimi sposobami na zwycięstwo
 Samouczki i kampanie
