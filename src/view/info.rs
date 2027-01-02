@@ -207,7 +207,7 @@ fn shops(c: &Ctx) -> Markup {
 pub fn state(id: &str) -> &'static str {
     match id {
         "s4" => "state-full",
-        "s3" => "state-good",
+        "s1" | "s2" | "s3" => "state-good",
         _ => "state-young",
     }
 }
